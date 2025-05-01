@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://sh6upx7qrrot" path="res://Scripts/player.gd" id="1_v0iea"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_v0iea"]
+radius = 0.3
 
 [node name="Player" type="RigidBody3D"]
 collision_layer = 2
 collision_mask = 13
 gravity_scale = 0.0
+sleeping = true
 lock_rotation = true
 script = ExtResource("1_v0iea")
 lookaround_speed = 0.001
@@ -15,7 +17,7 @@ acell = 10.0
 damping = 2.0
 
 [node name="Camera Pivot" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.520673, -0.549701)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot"]
 
@@ -24,5 +26,5 @@ transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 
 collision_mask = 8
 
 [node name="Hitbox" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.522219, -0.0429493)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("SphereShape3D_v0iea")

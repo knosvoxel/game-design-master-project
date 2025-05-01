@@ -31,13 +31,18 @@ func _input(event : InputEvent) -> void:
 		pivot.rotate_object_local(Vector3(0, 1, 0), -rot_x)
 		pivot.rotate_object_local(Vector3(1, 0, 0), -rot_y)
 	
-	if event.is_action_pressed("interact") and not seated:
+	if event.is_action_pressed("interact") and sub_chair_in_range and not seated:
 		seated = true
-		freeze = true
+		sleeping = true
+		
+		%Submarine.activate()
 	
 	if event.is_action_pressed("cancel") and seated:
 		seated = false
-		freeze = false
+		sleeping = false
+		
+		%Submarine.deactivate()
+		camera.make_current()
 
 func _physics_process(delta : float) -> void:
 	if raycast.is_colliding():
@@ -63,7 +68,7 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	var movement_dir = (right * movement_input.x + forward * movement_input.y).normalized()
 	
-	if movement_dir.length() > 0 or abs(vertical_input) > 0.01:
+	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.01:
 		var vertical_force = Vector3.UP * vertical_input
 		var force = (movement_dir + vertical_force) * acell
 		state.apply_central_force(force)

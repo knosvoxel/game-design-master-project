@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="1_hyx2r"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_56f38"]
-size = Vector3(5, 0.5, 3)
-
 [sub_resource type="BoxMesh" id="BoxMesh_hyx2r"]
 size = Vector3(1, 0.5, 1)
 
@@ -14,19 +11,24 @@ size = Vector3(1, 0.5, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_74qfh"]
 height = 1.0
 
+[sub_resource type="BoxMesh" id="BoxMesh_56f38"]
+size = Vector3(5, 0.5, 3)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_hyx2r"]
 size = Vector3(5, 0.5, 3)
 
 [node name="Submarine" type="RigidBody3D"]
 collision_layer = 4
-collision_mask = 15
+collision_mask = 7
+mass = 50.0
 gravity_scale = 0.0
 lock_rotation = true
-freeze = true
 script = ExtResource("1_hyx2r")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-mesh = SubResource("BoxMesh_56f38")
+[node name="Camera Pivot" type="Node3D" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="Camera Pivot"]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.41288, 0.823726, 0)
 
 [node name="Chair" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.974992, 0.5, 0)
@@ -34,7 +36,7 @@ mesh = SubResource("BoxMesh_hyx2r")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Chair" groups=["Chair"]]
 collision_layer = 12
-collision_mask = 7
+collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Chair/StaticBody3D"]
 shape = SubResource("BoxShape3D_56f38")
@@ -43,5 +45,11 @@ shape = SubResource("BoxShape3D_56f38")
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -2.70572, 0, 0)
 mesh = SubResource("CylinderMesh_74qfh")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_56f38")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_hyx2r")
+
+[node name="PlayerRoot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.89651, 0.783604, 0)

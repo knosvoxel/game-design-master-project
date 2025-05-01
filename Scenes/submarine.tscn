@@ -30,6 +30,9 @@ script = ExtResource("1_hyx2r")
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot"]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.41288, 0.823726, 0)
 
+[node name="PlayerRoot" type="Node3D" parent="Camera Pivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.89651, 0.783604, 0)
+
 [node name="Chair" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.974992, 0.5, 0)
 mesh = SubResource("BoxMesh_hyx2r")
@@ -50,6 +53,3 @@ mesh = SubResource("BoxMesh_56f38")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_hyx2r")
-
-[node name="PlayerRoot" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.89651, 0.783604, 0)

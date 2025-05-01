@@ -3,7 +3,7 @@ class_name Submarine
 
 @onready var camera = $"Camera Pivot/Camera3D"
 @onready var pivot = $"Camera Pivot"
-@onready var player_root = $PlayerRoot
+@onready var player_root = $"Camera Pivot/PlayerRoot"
 
 @export var acell := 100.0
 @export var damping := 4.0
@@ -60,4 +60,7 @@ func deactivate() -> void:
 	player_seated = false
 	
 	%Player.global_position = player_root.global_position
-	# TODO: Add player rotation
+	
+	var cam_basis = camera.global_transform.basis
+	
+	%Player.sync_camera_rotation(cam_basis)

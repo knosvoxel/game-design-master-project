@@ -42,7 +42,7 @@ func _input(event : InputEvent) -> void:
 		sleeping = false
 		
 		%Submarine.deactivate()
-		camera.make_current()
+
 
 func _physics_process(delta : float) -> void:
 	if raycast.is_colliding():
@@ -77,3 +77,15 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	var damp_factor = exp(-damping * state.get_step())
 	
 	state.set_linear_velocity(current_velocity * damp_factor)
+
+func sync_camera_rotation(basis : Basis):
+	var euler = basis.get_euler()
+	
+	rot_x = -euler.y
+	rot_y = -euler.x
+	
+	pivot.transform.basis = Basis()
+	pivot.rotate_object_local(Vector3(0, 1, 0), -rot_x)
+	pivot.rotate_object_local(Vector3(1, 0, 0), -rot_y)
+	
+	camera.make_current()

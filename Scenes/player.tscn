@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://sh6upx7qrrot" path="res://Scripts/player.gd" id="1_v0iea"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6t5aa"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_v0iea"]
 
 [node name="Player" type="RigidBody3D"]
 collision_layer = 2
@@ -21,6 +21,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.520673, -0.549701)
 
 [node name="RayCast3D" type="RayCast3D" parent="Camera Pivot"]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+collision_mask = 8
 
 [node name="Hitbox" type="CollisionShape3D" parent="."]
-shape = SubResource("CapsuleShape3D_6t5aa")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.522219, -0.0429493)
+shape = SubResource("SphereShape3D_v0iea")

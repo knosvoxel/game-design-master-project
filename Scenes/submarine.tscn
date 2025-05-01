@@ -1,0 +1,44 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwuo2wqpyyeem"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_56f38"]
+size = Vector3(5, 0.5, 3)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hyx2r"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_56f38"]
+size = Vector3(1, 0.5, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_74qfh"]
+height = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hyx2r"]
+size = Vector3(5, 0.5, 3)
+
+[node name="Submarine" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 15
+gravity_scale = 0.0
+lock_rotation = true
+freeze = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_56f38")
+
+[node name="Chair" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.974992, 0.5, 0)
+mesh = SubResource("BoxMesh_hyx2r")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Chair"]
+collision_layer = 12
+collision_mask = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Chair/StaticBody3D"]
+shape = SubResource("BoxShape3D_56f38")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -2.70572, 0, 0)
+mesh = SubResource("CylinderMesh_74qfh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_hyx2r")

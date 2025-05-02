@@ -27,6 +27,9 @@ func _input(event : InputEvent) -> void:
 	if event is InputEventMouseMotion:
 		rot_x += event.relative.x * lookaround_speed
 		rot_y += event.relative.y * lookaround_speed
+		
+		if rot_y > 1.5: rot_y = 1.5
+		if rot_y < -1.5: rot_y = -1.5
 		pivot.transform.basis = Basis()
 		pivot.rotate_object_local(Vector3(0, 1, 0), -rot_x)
 		pivot.rotate_object_local(Vector3(1, 0, 0), -rot_y)

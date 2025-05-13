@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://2gca5qrdeiuh"]
+
+[ext_resource type="Shader" uid="uid://c1wkc3nyf6dgo" path="res://Shaders/underwater.gdshader" id="1_sjj6h"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_74qfh"]
+noise_type = 2
+frequency = 0.0019
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tq48s"]
+seamless = true
+noise = SubResource("FastNoiseLite_74qfh")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_sjj6h")
+shader_parameter/wobble_texture = SubResource("NoiseTexture2D_tq48s")
+shader_parameter/fog_intensity = 0.05
+shader_parameter/wobble_amount = 0.01
+shader_parameter/water_color = Color(0.140192, 0.35636, 0.427368, 1)
+shader_parameter/screen_texture_size = Vector2(16, 9)

@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://c8wunjkvqa55i"]
 
-[ext_resource type="Material" uid="uid://ips8j56tphd" path="res://assets/shader/underwaterCaustics.tres" id="1_1peoi"]
+[ext_resource type="Material" uid="uid://ips8j56tphd" path="res://Materials/underwaterCaustics.tres" id="1_1peoi"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_y3dtj"]
 

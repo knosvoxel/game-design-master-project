@@ -7,12 +7,12 @@
 sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
 ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
 
-[sub_resource type="Sky" id="Sky_8gbba"]
+[sub_resource type="Sky" id="Sky_bo1nx"]
 sky_material = SubResource("ProceduralSkyMaterial_bo1nx")
 
 [sub_resource type="Environment" id="Environment_jjvhh"]
 background_mode = 2
-sky = SubResource("Sky_8gbba")
+sky = SubResource("Sky_bo1nx")
 tonemap_mode = 2
 glow_enabled = true
 

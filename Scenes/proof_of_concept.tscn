@@ -437,6 +437,9 @@ transform = Transform3D(-0.105273, 1.48811, -0.382178, -0.531172, 0.3242, 1.4086
 [node name="rock88" parent="Environment" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.372962, -3.30079, -0.233709, -3.23902, -0.41228, 0.653975, -0.677173, 0.154076, -3.25678, 49.7574, 15.5095, -0.591134)
 
+[node name="rock89" parent="Environment" instance=ExtResource("4_nkwuv")]
+transform = Transform3D(2.34954, 0.21976, -2.34952, -2.33384, -0.273802, -2.35948, -0.348902, 3.31145, -0.0391629, 68.3312, 5.45934, 4.70598)
+
 [node name="Godray4" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.5964, 10.8144, -7.38878)
 mesh = SubResource("CylinderMesh_ci81j")
@@ -511,7 +514,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass2" type="MeshInstance3D" parent="."]
@@ -520,7 +522,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass3" type="MeshInstance3D" parent="."]
@@ -529,7 +530,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass4" type="MeshInstance3D" parent="."]
@@ -538,7 +538,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass5" type="MeshInstance3D" parent="."]
@@ -547,7 +546,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass6" type="MeshInstance3D" parent="."]
@@ -556,7 +554,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass7" type="MeshInstance3D" parent="."]
@@ -565,7 +562,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass7"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass8" type="MeshInstance3D" parent="."]
@@ -574,7 +570,6 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass8"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Grass9" type="MeshInstance3D" parent="."]
@@ -583,5 +578,4 @@ mesh = SubResource("CylinderMesh_37062")
 skeleton = NodePath("../Underwater Filter")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass9"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 multimesh = SubResource("MultiMesh_rb68y")

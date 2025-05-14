@@ -36,7 +36,9 @@ void fragment() {
 	float linear_depth = -view.z;
 	
 	float fog_factor = clamp(linear_depth * fog_intensity, 0.0, 1.0);
-	vec3 fogged_color = mix(water_color, screen_color, fog_factor);
+	
+	//float fog_factor = 1.0 - exp(-linear_depth * fog_intensity);
+	vec3 fogged_color = mix(screen_color, water_color, fog_factor);
 	
 	ALBEDO = fogged_color;
 	//ALBEDO.rgb = vec3(normalized_depth);

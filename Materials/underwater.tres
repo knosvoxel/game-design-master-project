@@ -18,4 +18,4 @@ shader_parameter/wobble_texture = SubResource("NoiseTexture2D_tq48s")
 shader_parameter/fog_intensity = 0.05
 shader_parameter/wobble_amount = 0.01
 shader_parameter/water_color = Color(0.140192, 0.35636, 0.427368, 1)
-shader_parameter/screen_texture_size = Vector2(16, 9)
+shader_parameter/screen_texture_size = Vector2(2560, 1369)

@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, fog_disabled;
+render_mode unshaded, fog_disabled, blend_mix;
 
 uniform sampler2D depth_texture : hint_depth_texture, filter_linear_mipmap;
 uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
@@ -12,10 +12,6 @@ uniform float wobble_amount = 0.01;
 uniform vec3 water_color : source_color;
 
 uniform vec2 screen_texture_size;
-
-void vertex() {
-	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
-}
 
 void fragment() {
 	float wobble_factor_1 = texture(wobble_texture, SCREEN_UV + TIME * 0.2).x;
@@ -37,10 +33,7 @@ void fragment() {
 	
 	float fog_factor = clamp(linear_depth * fog_intensity, 0.0, 1.0);
 	
-	//float fog_factor = 1.0 - exp(-linear_depth * fog_intensity);
 	vec3 fogged_color = mix(screen_color, water_color, fog_factor);
 	
 	ALBEDO = fogged_color;
-	//ALBEDO.rgb = vec3(normalized_depth);
-	//ALBEDO.rgb = vec3(fract(pow(linear_depth, 3) / 500.)) * water_color;
 }

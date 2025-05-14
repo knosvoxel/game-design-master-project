@@ -12,7 +12,7 @@ gradient = SubResource("Gradient_pjof7")
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37062"]
 
 [resource]
-render_priority = 1
+render_priority = 0
 shader = ExtResource("1_kiobe")
 shader_parameter/alpha = 0.3
 shader_parameter/rim_power = 1.531

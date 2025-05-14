@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode  blend_add, depth_draw_opaque, cull_back, diffuse_burley, shadows_disabled;
+render_mode blend_add, depth_prepass_alpha, cull_back, diffuse_burley, shadows_disabled;
 
 uniform float alpha : hint_range(0.0, 1.0) = 0.5;
 uniform float rim_power : hint_range(0.0, 5.0) = 1.0;
@@ -22,7 +22,6 @@ vec2 rotateUV(vec2 uv) {
 void vertex() {
 	base_uv = rotateUV(UV);
 	UV = UV * uv1_scale.xy + uv1_offset.xy;
-	// UV.y += TIME * 0.02; // If you need animation, this needs some work.
 }
 
 void fragment() {

@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://dmogreg1moyst"]
+[gd_scene load_steps=28 format=3 uid="uid://dmogreg1moyst"]
 
 [ext_resource type="PackedScene" uid="uid://wfh76mrlkund" path="res://Scenes/player.tscn" id="1_oi7fn"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
@@ -6,21 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="5_d4v58"]
-[ext_resource type="Material" uid="uid://mkcfbdbe2khg" path="res://Materials/godrays.tres" id="7_ci81j"]
-[ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="8_710ad"]
-[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/underwater_filter.gd" id="9_37062"]
+[ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="9_rb68y"]
 [ext_resource type="Shader" uid="uid://bo8dkqu4pu5eu" path="res://Shaders/test_plant.gdshader" id="10_37062"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pjof7"]
 shader = ExtResource("3_7pm4n")
 shader_parameter/pixel_size = 648.0
-
-[sub_resource type="QuadMesh" id="QuadMesh_rb68y"]
-material = ExtResource("8_710ad")
-flip_faces = true
-size = Vector2(2, 2)
-subdivide_width = 20
-subdivide_depth = 20
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -87,15 +78,6 @@ size = Vector2(500, 500)
 subdivide_width = 50
 subdivide_depth = 50
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_ci81j"]
-material = ExtResource("7_ci81j")
-top_radius = 1.0
-bottom_radius = 1.5
-height = 21.577
-radial_segments = 32
-cap_top = false
-cap_bottom = false
-
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_d4v58"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37062"]
@@ -138,13 +120,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="Underwater Filter" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, -0.126594, 0.00388718, -0.0266304)
-extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_rb68y")
-skeleton = NodePath("../..")
-script = ExtResource("9_37062")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ci81j")
@@ -440,68 +415,26 @@ transform = Transform3D(0.372962, -3.30079, -0.233709, -3.23902, -0.41228, 0.653
 [node name="rock89" parent="Environment" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(2.34954, 0.21976, -2.34952, -2.33384, -0.273802, -2.35948, -0.348902, 3.31145, -0.0391629, 68.3312, 5.45934, 4.70598)
 
-[node name="Godray4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.5964, 10.8144, -7.38878)
-mesh = SubResource("CylinderMesh_ci81j")
+[node name="Godray" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.5964, 10.8144, -7.38878)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray4"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
+[node name="Godray2" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 17.63, 10.8144, -4.66083)
 
-[node name="Godray5" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 17.63, 10.8144, -4.66083)
-mesh = SubResource("CylinderMesh_ci81j")
+[node name="Godray3" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.7367, 9.97013, -1.96371)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray5"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
+[node name="Godray4" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 13.9393, 9.97013, -5.64555)
 
-[node name="Godray6" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.7367, 9.97013, -1.96371)
-mesh = SubResource("CylinderMesh_ci81j")
+[node name="Godray5" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.1408, 9.97013, -2.95571)
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray6"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
+[node name="Godray6" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.1408, 9.97013, -9.27758)
 
-[node name="Godray7" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 13.9393, 9.97013, -5.64555)
-mesh = SubResource("CylinderMesh_ci81j")
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray7"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
-
-[node name="Godray8" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.1408, 9.97013, -2.95571)
-mesh = SubResource("CylinderMesh_ci81j")
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray8"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
-
-[node name="Godray9" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.1408, 9.97013, -9.27758)
-mesh = SubResource("CylinderMesh_ci81j")
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray9"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
-
-[node name="Godray10" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.892948, 0.104128, 0.437951, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 16.0196, 9.97013, -5.87547)
-mesh = SubResource("CylinderMesh_ci81j")
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Godray10"]
-transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
-spot_range = 19.6964
-spot_angle = 10.2911
+[node name="Godray7" parent="." instance=ExtResource("9_rb68y")]
+transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 16.0196, 9.97013, -5.87547)
 
 [node name="TestPlant" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 13.1993, 4.90217, -2.24456)
@@ -511,7 +444,7 @@ mesh = SubResource("PlaneMesh_710ad")
 [node name="Grass" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 14.9802, 2.34368, -7.35577)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -519,7 +452,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.6697, 2.34368, -8.34181)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass2"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -527,7 +460,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass3" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.3092, 2.34368, 5.48967)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass3"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -535,7 +468,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass4" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 20.2968, 1.60976, 4.27558)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass4"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -543,7 +476,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass5" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 15.3505, 1.95611, 5.60353)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass5"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -551,7 +484,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass6" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 27.8513, 1.95611, -4.46825)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass6"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -559,7 +492,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass7" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 24.2652, 2.29274, -6.53231)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass7"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -567,7 +500,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass8" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.995442, 0.0953664, -0.000151186, -0.0950324, 0.991821, -0.0852047, -0.00797573, 0.0848308, 0.996363, 7.81683, 3.14985, -6.80969)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass8"]
 multimesh = SubResource("MultiMesh_rb68y")
@@ -575,7 +508,7 @@ multimesh = SubResource("MultiMesh_rb68y")
 [node name="Grass9" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 11.4678, 2.3273, -5.90848)
 mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("../Underwater Filter")
+skeleton = NodePath("")
 
 [node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass9"]
 multimesh = SubResource("MultiMesh_rb68y")

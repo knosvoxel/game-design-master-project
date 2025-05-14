@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://dwnndxu4e62l0"]
+
+[ext_resource type="Material" uid="uid://mkcfbdbe2khg" path="res://Materials/godrays.tres" id="1_qni34"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ci81j"]
+material = ExtResource("1_qni34")
+top_radius = 1.0
+bottom_radius = 1.5
+height = 21.577
+radial_segments = 32
+cap_top = false
+cap_bottom = false
+
+[node name="Godray4" type="MeshInstance3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_ci81j")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
+spot_range = 19.6964
+spot_angle = 10.2911

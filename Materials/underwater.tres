@@ -12,7 +12,7 @@ seamless = true
 noise = SubResource("FastNoiseLite_74qfh")
 
 [resource]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_sjj6h")
 shader_parameter/wobble_texture = SubResource("NoiseTexture2D_tq48s")
 shader_parameter/fog_intensity = 0.01

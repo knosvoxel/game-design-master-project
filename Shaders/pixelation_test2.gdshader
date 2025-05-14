@@ -37,8 +37,10 @@ void fragment() {
     vec2 iResolution = 1.0 / SCREEN_PIXEL_SIZE;
     vec2 uv = FRAGCOORD.xy / iResolution.xy;
 
+	float aspect = iResolution.x / iResolution.y;
+
     // Calculate velocity
-    vec2 velocity = uv - previous_pos;
+    vec2 velocity = aspect * uv - previous_pos;
 
     // Apply pixelation effect
     uv = floor(uv * pixelSize) / pixelSize;

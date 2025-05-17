@@ -42,8 +42,6 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 		var vertical_force = Vector3.UP * vertical_input
 		var force = (movement_dir + vertical_force) * acell
 		
-		print(force)
-		
 		state.apply_central_force(force)
 	
 	var current_velocity = state.get_linear_velocity()

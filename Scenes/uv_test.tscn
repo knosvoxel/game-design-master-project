@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://dwy8d7wmij4gs"]
+
+[ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="1_a40wo"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_3gayg"]
+material = ExtResource("1_a40wo")
+
+[sub_resource type="BoxMesh" id="BoxMesh_a40wo"]
+size = Vector3(5, 0.1, 5)
+
+[node name="UVTest" type="Node3D"]
+
+[node name="UV Object" type="MeshInstance3D" parent="."]
+layers = 2
+mesh = SubResource("CapsuleMesh_3gayg")
+skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
+
+[node name="UV Light" type="SpotLight3D" parent="."]
+transform = Transform3D(0.594781, 0.212801, -0.775211, 1.49012e-08, 0.964327, 0.264715, 0.803888, -0.157447, 0.573563, -2.85087, 0.95138, 1.97382)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.5, -0.5, 0.707107, 0.707107, 0.707107, 0, -0.5, 0.5, 0.707107, 0.535822, -0.620114, -0.535822)
+mesh = SubResource("BoxMesh_a40wo")

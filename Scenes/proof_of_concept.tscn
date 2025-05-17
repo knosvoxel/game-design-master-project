@@ -150,7 +150,9 @@ size_flags_vertical = 3
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_cull_mask = 4294967293
 shadow_enabled = true
+shadow_caster_mask = 4294967293
 
 [node name="Player" parent="." instance=ExtResource("1_oi7fn")]
 unique_name_in_owner = true
@@ -172,272 +174,354 @@ mesh = SubResource("PlaneMesh_37062")
 
 [node name="Environment" type="Node3D" parent="."]
 
-[node name="rock" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="Rocks" type="Node3D" parent="Environment"]
+
+[node name="rock" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 1.37888, 4.81963, -7.32054)
 
-[node name="rock3" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock3" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.376089, 0.923874, -0.0708129, -0.926492, 0.376026, -0.0147168, 0.013031, 0.0711424, 0.997381, -4.40842, 4.81963, -7.33878)
 
-[node name="rock4" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock4" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.579176, 1.42277, -0.109052, -1.14931, 0.395374, -0.945704, -0.845714, 0.437055, 1.21052, -4.40842, 7.0507, -7.46637)
 
-[node name="rock2" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock2" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.998873, 0.0464452, 0.00973761, -0.0456308, -0.996384, 0.0716675, 0.013031, 0.0711424, 0.997381, -0.49667, 4.81963, -7.19367)
 
-[node name="rock5" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock5" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.966309, 0.0528146, -0.251909, 0.162023, 0.885288, -0.435906, 0.19999, -0.462035, -0.864018, -5.67826, 4.55923, 7.13675)
 
-[node name="rock6" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock6" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.366772, -0.911059, -0.188285, -0.666879, 0.398588, -0.629603, 0.648653, -0.105358, -0.753756, 0.366827, 4.44982, 7.0017)
 
-[node name="rock7" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock7" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.564828, -1.40303, -0.289958, -1.02699, 0.613825, -0.969589, 0.998927, -0.162251, -1.16079, 0.926138, 7.5052, 7.22883)
 
-[node name="rock8" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock8" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.973085, 0.223041, -0.0579566, 0.14286, -0.781188, -0.607731, -0.180824, 0.583094, -0.792026, -2.68518, 4.08018, 7.67506)
 
-[node name="rock9" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock9" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.443666, -0.880263, 0.168222, -0.0604398, 0.216669, 0.974372, -0.894152, 0.422128, -0.149331, -2.8805, 11.0514, -6.00428)
 
-[node name="rock10" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock10" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.603863, -0.696306, 0.387953, -0.344917, 0.210519, 0.914721, -0.718598, -0.686177, -0.113043, -0.748243, 12.3974, -1.33116)
 
-[node name="rock11" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock11" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.929948, -1.07231, 0.597447, -0.531172, 0.3242, 1.40867, -1.10664, -1.05671, -0.174087, -3.34364, 10.4043, 0.792956)
 
-[node name="rock12" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock12" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.485402, 0.82798, 0.280774, -0.00555471, -0.318218, 0.948001, 0.874273, -0.461722, -0.149865, -2.43365, 11.684, -4.02239)
 
-[node name="rock13" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock13" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.928025, -0.0764394, 0.364591, 0, 0.978721, 0.205196, -0.372518, 0.190427, -0.908277, -15.7688, 4.81963, 2.80649)
 
-[node name="rock14" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock14" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.344165, -0.830876, 0.437259, -0.926492, 0.376026, -0.0147168, -0.152193, -0.410182, -0.899215, -10.8234, 4.81963, 6.28726)
 
-[node name="rock15" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock15" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.852534, -1.15755, 0.552142, -1.14931, 0.395374, -0.945704, 0.56909, -0.935604, -1.08277, -10.8709, 7.0507, 6.40566)
 
-[node name="rock16" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock16" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.931834, -0.0166005, 0.362506, -0.0456308, -0.996384, 0.0716675, 0.360005, -0.0833236, -0.929222, -14.3995, 4.81963, 4.6954)
 
-[node name="rock17" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock17" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.971258, -0.22113, -0.0880849, 0.162023, 0.885288, -0.435906, 0.174372, 0.409105, 0.895671, -4.25253, 4.55923, -6.67335)
 
-[node name="rock18" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock18" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.582008, 0.806237, -0.106055, -0.666879, 0.398588, -0.629603, -0.465337, 0.43716, 0.769644, -9.91282, 4.44982, -8.79993)
 
-[node name="rock19" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock19" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.896293, 1.24161, -0.163325, -1.02699, 0.613826, -0.969589, -0.71662, 0.673227, 1.18525, -10.3473, 7.5052, -9.21907)
 
-[node name="rock20" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock20" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.959996, 0.275856, -0.0480768, -0.205223, -0.809944, -0.549432, -0.190503, -0.517586, 0.834155, -6.11943, 4.99535, -8.00281)
 
-[node name="rock21" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock21" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.078645, 0.974156, -0.211742, -0.0604398, 0.216669, 0.974372, 0.995069, -0.0638318, 0.0759177, -11.7442, 11.0514, 4.47963)
 
-[node name="rock22" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock22" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.82809, 0.390576, -0.40214, -0.344917, 0.210519, 0.914721, 0.441927, 0.896176, -0.0396126, -11.6695, 11.5501, -1.43029)
 
-[node name="rock23" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock23" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.27526, 0.601488, -0.619296, -0.531172, 0.3242, 1.40867, 0.680567, 1.38011, -0.0610031, -8.78228, 10.4043, -1.65584)
 
-[node name="rock24" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock24" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.124783, -0.940386, -0.316393, -0.00555473, -0.318218, 0.948001, -0.992169, 0.120052, 0.0344846, -11.4206, 11.684, 2.47393)
 
-[node name="rock25" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock25" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.929948, -1.07231, 0.597447, -0.531172, 0.3242, 1.40867, -1.10664, -1.05671, -0.174087, -7.93338, 10.4043, 3.11142)
 
-[node name="rock26" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock26" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.632769, -1.3842, 0.234942, 1.38547, 0.573885, -0.350338, 0.227342, 0.355317, 1.4811, 4.02764, 7.5052, -7.62002)
 
-[node name="rock27" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock27" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.672319, -1.19232, 0.705659, 1.38547, 0.573885, -0.350338, 0.00827788, 0.787796, 1.32322, 11.5839, 6.3809, -10.4958)
 
-[node name="rock28" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock28" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.672319, -1.19232, 0.705659, 1.38547, 0.573885, -0.350338, 0.00827788, 0.787796, 1.32322, 3.69779, 11.5994, -6.66048)
 
-[node name="rock29" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock29" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.929948, -1.07231, 0.597447, -0.531172, 0.3242, 1.40867, -1.10664, -1.05671, -0.174087, 1.05661, 12.2462, 2.28952)
 
-[node name="rock30" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock30" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.0247031, 1.53866, -0.0593957, 1.17043, 0.0573625, 0.999206, 1.00055, -0.0291137, -1.17033, 11.5628, 4.64961, 9.23665)
 
-[node name="rock31" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock31" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.0620363, 1.53035, -0.160522, 1.17043, 0.0573625, 0.999206, 0.998927, -0.162251, -1.16078, 6.57251, 7.90394, 9.23665)
 
-[node name="rock32" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock32" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.0620363, 1.53035, -0.160522, 1.53764, -0.0677458, -0.0516109, -0.0583487, -0.158197, -1.53074, 6.57251, 10.2285, 6.85536)
 
-[node name="rock33" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock33" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.883777, -0.394726, 0.251256, -0.336377, -0.162712, 0.927564, -0.325251, -0.904277, -0.276578, 3.4466, 12.3974, -1.90428)
 
-[node name="rock34" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock34" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.992219, -0.0255474, 0.121853, 0, 0.978721, 0.205196, -0.124502, 0.2036, -0.971106, 29.2425, 4.81963, 4.46679)
 
-[node name="rock35" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock35" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.37154, -0.907828, 0.194438, -0.926492, 0.376026, -0.0147168, -0.0597534, -0.185613, -0.980805, 34.9101, 4.81963, 6.5768)
 
-[node name="rock36" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock36" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.679963, -1.35728, 0.258915, -1.14931, 0.395374, -0.945704, 0.767025, -0.610791, -1.18752, 34.8942, 7.0507, 6.70339)
 
-[node name="rock37" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock37" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.992724, -0.0372265, 0.114514, -0.0456308, -0.996384, 0.0716675, 0.111432, -0.0763714, -0.990833, 31.0468, 4.81963, 5.9458)
 
-[node name="rock38" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock38" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.983689, -0.109928, 0.142377, 0.162023, 0.885288, -0.435906, -0.0781262, 0.451864, 0.888659, 37.9723, 4.55923, -7.628)
 
-[node name="rock39" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock39" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.616679, 1.19874, 0.702232, 0.277757, 0.646411, -1.34737, -1.36123, 0.674963, 0.0432035, 32.9852, 3.92864, -9.03259)
 
-[node name="rock40" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock40" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.684802, 1.37191, 0.143182, -1.02699, 0.613826, -0.969589, -0.920832, 0.335668, 1.18785, 31.4307, 7.5052, -8.54163)
 
-[node name="rock41" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock41" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.976895, 0.135296, 0.165442, -0.205223, -0.809944, -0.549432, 0.0596627, -0.570689, 0.818996, 35.8288, 4.99535, -8.43949)
 
-[node name="rock42" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock42" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.32889, 0.925969, -0.185505, -0.0604398, 0.216669, 0.974372, 0.942432, -0.309249, 0.127226, 33.5602, 11.0514, 5.06245)
 
-[node name="rock43" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock43" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.688631, 0.605458, -0.399008, -0.344917, 0.210519, 0.914721, 0.637824, 0.76753, 0.0638627, 32.0263, 12.3974, 0.160228)
 
-[node name="rock44" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock44" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.06049, 0.932406, -0.614473, -0.531172, 0.3242, 1.40867, 0.982249, 1.182, 0.0983488, 34.866, 10.4043, -1.62423)
 
-[node name="rock45" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock45" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.372777, -0.879023, -0.297248, -0.00555473, -0.318218, 0.948001, -0.927904, 0.355044, 0.113742, 33.3636, 11.684, 3.04035)
 
-[node name="rock46" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock46" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.317366, -0.875852, -0.363542, 0.814799, 0.447984, -0.367984, 0.485161, -0.179429, 0.855818, 41.437, 4.81963, -4.57183)
 
-[node name="rock47" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock47" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.322539, 0.773343, -0.545811, -0.926492, 0.376026, -0.0147168, 0.193858, 0.510436, 0.837779, 42.9716, 4.81963, -6.14454)
 
-[node name="rock48" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock48" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.916753, 1.03206, -0.682653, -1.14931, 0.395374, -0.945704, -0.45852, 1.07244, 1.0056, 42.7978, 7.0507, -6.25611)
 
-[node name="rock49" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock49" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.879762, 0.00609739, -0.475375, -0.0456308, -0.996384, 0.0716675, -0.473219, 0.0847421, 0.876859, 45.9659, 4.81963, -4.11983)
 
-[node name="rock50" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock50" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.941992, 0.270344, 0.198912, 0.162023, 0.885288, -0.435906, -0.293939, -0.378391, -0.877736, 34.8382, 4.55923, 5.89714)
 
-[node name="rock51" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock51" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.635415, -0.745537, 0.201052, -0.666879, 0.398588, -0.629603, 0.389256, -0.534137, -0.750452, 40.1897, 4.44982, 8.71189)
 
-[node name="rock52" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock52" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.97854, -1.14813, 0.30962, -1.02699, 0.613826, -0.96959, 0.599454, -0.822571, -1.1557, 40.5686, 7.5052, 9.18185)
 
-[node name="rock53" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock53" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.928808, -0.33815, 0.151557, -0.205223, -0.809944, -0.549432, 0.308543, 0.479214, -0.821679, 36.5251, 4.99535, 7.44869)
 
-[node name="rock54" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock54" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.045855, -0.974524, 0.219547, -0.0604398, 0.216669, 0.974372, -0.997118, -0.0579492, -0.0489647, 43.6602, 11.0514, -4.23634)
 
-[node name="rock55" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock55" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.876668, -0.275962, 0.39408, -0.344917, 0.210519, 0.914721, -0.335389, -0.937831, 0.0893716, 42.8503, 11.5501, 1.6183)
 
-[node name="rock56" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock56" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(1.35007, -0.424981, 0.606883, -0.531172, 0.3242, 1.40867, -0.5165, -1.44426, 0.137632, 39.9574, 10.4043, 1.48263)
 
-[node name="rock57" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock57" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.000284955, 0.948015, 0.318225, -0.00555473, -0.318218, 0.948001, 0.999985, -0.00203788, 0.00517526, 43.0894, 11.684, -2.28653)
 
-[node name="rock58" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock58" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.06049, 0.932406, -0.614473, -0.531172, 0.3242, 1.40867, 0.982249, 1.182, 0.0983488, 39.7087, 10.4043, -3.35323)
 
-[node name="rock59" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock59" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.599541, 1.41767, -0.0487141, 1.38547, 0.573885, -0.350338, -0.304354, -0.180217, -1.49883, 26.2909, 6.81386, 7.40258)
 
-[node name="rock60" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock60" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.49843, 1.41517, 0.347062, 1.38547, 0.573885, -0.350338, -0.451274, 0.198847, -1.45891, 18.6492, 7.5052, 7.71824)
 
-[node name="rock61" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock61" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.666057, 1.28113, -0.535425, 1.38547, 0.573885, -0.350338, -0.0919185, -0.63322, -1.40078, 26.9514, 11.5994, 4.89454)
 
-[node name="rock62" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock62" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.06049, 0.932406, -0.614473, -0.531172, 0.3242, 1.40867, 0.982249, 1.182, 0.0983488, 30.6863, 12.2462, -3.657)
 
-[node name="rock63" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock63" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.0628147, -1.53865, 0.014753, 1.17043, 0.0573625, 0.999206, -0.998878, -0.0295436, 1.17174, 21.1268, 4.64961, -11.8581)
 
-[node name="rock64" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock64" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.0628147, -1.53865, 0.014753, 1.17043, 0.0573625, 0.999206, -0.998878, -0.0295436, 1.17174, 26.0782, 7.90394, -11.2368)
 
-[node name="rock65" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock65" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.0688181, -1.53814, -0.0313074, 1.53764, -0.0677458, -0.0516109, 0.050171, -0.0335658, 1.53882, 25.7818, 10.2285, -8.87405)
 
-[node name="rock66" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock66" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.780113, 0.59988, -0.177674, -0.336377, -0.162712, 0.927564, 0.527517, 0.78337, 0.328719, 27.7928, 12.3974, 0.206614)
 
-[node name="rock67" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock67" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.0688181, -1.53814, -0.0313074, 1.53764, -0.0677458, -0.0516109, 0.050171, -0.0335658, 1.53882, 17.6528, 8.04694, -10.2478)
 
-[node name="rock68" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock68" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.0688181, -1.53814, -0.0313074, 1.53764, -0.0677458, -0.0516109, 0.050171, -0.0335658, 1.53882, 9.54649, 11.0033, -10.2478)
 
-[node name="rock69" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock69" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(1.99299, -1.03743, 0.119305, 0.154533, 0.0387676, -2.24435, 1.03277, 1.99618, 0.105591, 6.52126, 15.5217, -1.77194)
 
-[node name="rock70" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock70" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.89536, -0.257012, -1.18493, -1.2104, 0.529897, 1.82116, 0.0710362, 2.17156, -0.584636, 23.4824, 13.4816, -2.66973)
 
-[node name="rock71" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock71" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.511483, 2.18951, -0.0833455, -1.63003, 0.32304, -1.51696, -1.46421, 0.405224, 1.65964, 10.9274, 9.94115, 5.36999)
 
-[node name="rock72" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock72" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(2.34954, 0.21976, -2.34952, -2.33384, -0.273802, -2.35948, -0.348902, 3.31145, -0.0391629, 68.3312, 5.45934, 4.70598)
 
-[node name="rock73" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock73" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.992219, -0.0255474, 0.121853, 0, 0.978721, 0.205196, -0.124502, 0.2036, -0.971106, 29.2425, 4.266, 8.90648)
 
-[node name="rock74" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock74" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(1.35007, -0.424981, 0.606883, -0.531172, 0.3242, 1.40867, -0.5165, -1.44426, 0.137632, 39.9574, 12.039, 6.89701)
 
-[node name="rock75" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock75" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.366244, -0.909997, -0.194348, -0.926492, 0.376026, -0.0147168, 0.0864723, 0.174672, -0.980822, -15.7551, 4.81963, 6.28726)
 
-[node name="rock76" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock76" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.317011, -1.49036, 0.223463, -0.531172, 0.3242, 1.40867, -1.4103, 0.2129, -0.580787, -8.58306, 11.9841, -4.83028)
 
-[node name="rock77" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock77" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.879762, 0.00609739, -0.475375, -0.0456308, -0.996384, 0.0716675, -0.473219, 0.0847421, 0.876859, 65.4159, 4.81963, -2.44667)
 
-[node name="rock78" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock78" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.11555, -0.839196, 0.650318, -1.02699, 0.613826, -0.96959, 0.269151, -1.13603, -1.00429, 44.2972, 3.85141, 13.7328)
 
-[node name="rock79" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock79" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.045855, -0.974524, 0.219547, -0.0604398, 0.216669, 0.974372, -0.997118, -0.0579492, -0.0489647, 62.7544, 11.0514, -2.56318)
 
-[node name="rock80" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock80" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.876668, -0.275962, 0.39408, -0.344917, 0.210519, 0.914721, -0.335389, -0.937831, 0.0893716, 61.9445, 11.5501, 3.29146)
 
-[node name="rock81" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock81" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-1.06049, 0.932406, -0.614473, -0.531172, 0.3242, 1.40867, 0.982249, 1.182, 0.0983488, 58.8029, 10.4043, -1.68007)
 
-[node name="rock82" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock82" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.960015, -1.04286, 0.602006, -0.140181, 0.667888, 1.38053, -1.19596, -0.915404, 0.321422, 65.141, 14.1226, 3.50606)
 
-[node name="rock83" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock83" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.0375671, -1.41084, 0.156621, 1.25038, 0.107057, 0.664451, -0.671971, 0.120333, 1.24514, 51.3443, 4.46752, -4.11983)
 
-[node name="rock84" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock84" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.879762, 0.00609739, -0.475375, -0.0456308, -0.996384, 0.0716675, -0.473219, 0.0847421, 0.876859, 55.9435, 4.9187, -4.11983)
 
-[node name="rock85" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock85" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.456807, 1.38621, -0.49128, -1.47066, -0.427485, 0.161277, 0.00879869, 0.517002, 1.4506, 60.7978, 4.2272, -3.87172)
 
-[node name="rock86" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock86" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.429653, 1.3922, -0.498791, -1.47882, 0.407558, -0.136286, 0.00879869, 0.517002, 1.4506, 60.7978, 7.34242, -3.29163)
 
-[node name="rock87" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock87" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(-0.105273, 1.48811, -0.382178, -0.531172, 0.3242, 1.40867, 1.44166, 0.228119, 0.491111, 50.4781, 7.87739, -3.78352)
 
-[node name="rock88" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock88" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(0.372962, -3.30079, -0.233709, -3.23902, -0.41228, 0.653975, -0.677173, 0.154076, -3.25678, 49.7574, 15.5095, -0.591134)
 
-[node name="rock89" parent="Environment" instance=ExtResource("4_nkwuv")]
+[node name="rock89" parent="Environment/Rocks" instance=ExtResource("4_nkwuv")]
 transform = Transform3D(2.34954, 0.21976, -2.34952, -2.33384, -0.273802, -2.35948, -0.348902, 3.31145, -0.0391629, 68.3312, 5.45934, 4.70598)
+
+[node name="Plants" type="Node3D" parent="Environment"]
+
+[node name="TestPlant" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 13.1993, 4.90217, -2.24456)
+visible = false
+mesh = SubResource("PlaneMesh_710ad")
+skeleton = NodePath("../../..")
+
+[node name="Grass" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 14.9802, 2.34368, -7.35577)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass2" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.6697, 2.34368, -8.34181)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass2"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass3" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.3092, 2.34368, 5.48967)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass3"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass4" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 20.2968, 1.60976, 4.27558)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass4"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass5" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 15.3505, 1.95611, 5.60353)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass5"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass6" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 27.8513, 1.95611, -4.46825)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass6"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass7" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 24.2652, 2.29274, -6.53231)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass7"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass8" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(0.995442, 0.0953664, -0.000151186, -0.0950324, 0.991821, -0.0852047, -0.00797573, 0.0848308, 0.996363, 7.81683, 3.14985, -6.80969)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass8"]
+multimesh = SubResource("MultiMesh_rb68y")
+
+[node name="Grass9" type="MeshInstance3D" parent="Environment/Plants"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 11.4678, 2.3273, -5.90848)
+mesh = SubResource("CylinderMesh_37062")
+skeleton = NodePath("")
+
+[node name="MultiMesh" type="MultiMeshInstance3D" parent="Environment/Plants/Grass9"]
+multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="Godray" parent="." instance=ExtResource("9_rb68y")]
 transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 15.5964, 10.8144, -7.38878)
@@ -459,83 +543,6 @@ transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468
 
 [node name="Godray7" parent="." instance=ExtResource("9_rb68y")]
 transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468126, -0.311062, -0.560521, 0.767501, 16.0196, 9.97013, -5.87547)
-
-[node name="TestPlant" type="MeshInstance3D" parent="."]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 13.1993, 4.90217, -2.24456)
-visible = false
-mesh = SubResource("PlaneMesh_710ad")
-
-[node name="Grass" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 14.9802, 2.34368, -7.35577)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass2" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.6697, 2.34368, -8.34181)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass2"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass3" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 10.3092, 2.34368, 5.48967)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass3"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass4" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 20.2968, 1.60976, 4.27558)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass4"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass5" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 15.3505, 1.95611, 5.60353)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass5"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass6" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 27.8513, 1.95611, -4.46825)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass6"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass7" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.999999, -0.00140654, -0.00025046, 0.00140679, 0.999999, 0.00101377, 0.00024903, -0.00101412, 0.999999, 24.2652, 2.29274, -6.53231)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass7"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass8" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.995442, 0.0953664, -0.000151186, -0.0950324, 0.991821, -0.0852047, -0.00797573, 0.0848308, 0.996363, 7.81683, 3.14985, -6.80969)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass8"]
-multimesh = SubResource("MultiMesh_rb68y")
-
-[node name="Grass9" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 11.4678, 2.3273, -5.90848)
-mesh = SubResource("CylinderMesh_37062")
-skeleton = NodePath("")
-
-[node name="MultiMesh" type="MultiMeshInstance3D" parent="Grass9"]
-multimesh = SubResource("MultiMesh_rb68y")
 
 [node name="TestDecal" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1745, 5.94035, -2.2893)

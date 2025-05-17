@@ -16,5 +16,6 @@ mesh = SubResource("CylinderMesh_ci81j")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 9.51309, 0)
+light_cull_mask = 4294967293
 spot_range = 19.6964
 spot_angle = 10.2911

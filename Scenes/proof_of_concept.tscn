@@ -156,11 +156,11 @@ shadow_caster_mask = 4294967293
 
 [node name="Player" parent="." instance=ExtResource("1_oi7fn")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0051, 5.23806, 1.17789)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0051, 5.23806, 38.5028)
 
 [node name="Submarine" parent="." instance=ExtResource("2_nkwuv")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, -1.20747)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, 32.2711)
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16302, 0)

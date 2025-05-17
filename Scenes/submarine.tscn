@@ -41,7 +41,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.974992, 0.5, 0)
 mesh = SubResource("BoxMesh_hyx2r")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Chair" groups=["Chair"]]
-collision_layer = 12
+collision_layer = 8
 collision_mask = 3
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Chair/StaticBody3D"]

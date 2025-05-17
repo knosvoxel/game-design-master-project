@@ -3,7 +3,7 @@ class_name Submarine
 
 @onready var camera = $"Camera Pivot/Camera3D"
 @onready var pivot = $"Camera Pivot"
-@onready var player_root = $"Camera Pivot/PlayerRoot"
+@onready var player_root = $"PlayerRoot"
 
 @export var acell := 100.0
 @export var damping := 4.0
@@ -18,9 +18,6 @@ var rot_x := 0.0
 var rot_y := 0.0
 
 var player_seated := false
-
-func _ready() -> void:
-	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	if not player_seated: return
@@ -44,6 +41,9 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.0:
 		var vertical_force = Vector3.UP * vertical_input
 		var force = (movement_dir + vertical_force) * acell
+		
+		print(force)
+		
 		state.apply_central_force(force)
 	
 	var current_velocity = state.get_linear_velocity()
@@ -54,12 +54,16 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 func activate() -> void:
 	player_seated = true
 	
+	sleeping = false;
+	
 	camera.make_current()
 
 func deactivate() -> void:
 	player_seated = false
 	
 	%Player.global_position = player_root.global_position
+	
+	sleeping = true
 	
 	var cam_basis = camera.global_transform.basis
 	

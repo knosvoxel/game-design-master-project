@@ -12,7 +12,7 @@ class_name Submarine
 @export var rotation_strength := 0.01
 
 # MOVEMENT
-var movement_input := Vector2.ZERO
+var movement_input := 0.0
 var y_rot_input := 0.0
 var vertical_input := 0.0
 var forward := Vector3.FORWARD
@@ -41,10 +41,7 @@ func _unhandled_input(event : InputEvent) -> void:
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
-	movement_input = Vector2(
-		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
-		Input.get_action_strength("move_backward") - Input.get_action_strength("move_forward")
-	).normalized()
+	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
 	vertical_input = Input.get_action_strength("move_up") - Input.get_action_strength("move_down")
 
@@ -53,10 +50,9 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength)
 	
 	var basis = global_transform.basis
-	var forward = -basis.x.normalized()
-	var right = basis.z.normalized()
+	var forward = basis.x.normalized()
 	
-	var movement_dir = (right * movement_input.x + forward * movement_input.y).normalized()
+	var movement_dir = (forward * movement_input).normalized()
 	
 	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.0:
 		var vertical_force = Vector3.UP * vertical_input

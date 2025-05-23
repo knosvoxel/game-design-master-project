@@ -6,4 +6,4 @@ func _ready() -> void:
 	
 	var screen_size : Vector2 = get_tree().root.size
 
-	get_surface_override_material(0).set_shader_parameter("screen_texture_size", screen_size)
+	get_active_material(0).set_shader_parameter("screen_texture_size", screen_size)

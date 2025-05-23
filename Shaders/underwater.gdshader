@@ -13,6 +13,10 @@ uniform vec3 water_color : source_color;
 
 uniform vec2 screen_texture_size;
 
+void vertex() {
+	POSITION = vec4(VERTEX.xy, 1.0, 1.0);
+}
+
 void fragment() {
 	float wobble_factor_1 = texture(wobble_texture, SCREEN_UV + TIME * 0.2).x;
 	float wobble_factor_2 = texture(wobble_texture, vec2(1.0) - SCREEN_UV + TIME * 0.1).x;

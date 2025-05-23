@@ -1,9 +1,11 @@
 extends RigidBody3D
 class_name Submarine
 
-@onready var camera = $"Camera Pivot/Camera3D"
-@onready var pivot = $"Camera Pivot"
-@onready var player_root = $"PlayerRoot"
+@onready var camera = %Camera3D
+@onready var pivot = %"Camera Pivot"
+
+@export_range(0.0, 1.0) var mouse_sensitivity = 0.01
+@export var tilt_limit = deg_to_rad(75)
 
 @export var acell := 100.0
 @export var damping := 4.0
@@ -17,10 +19,28 @@ var forward := Vector3.FORWARD
 var rot_x := 0.0
 var rot_y := 0.0
 
-var player_seated := false
+var closest_interactable : Interactable
+var interactables_in_range : Array[Interactable]
+
+func _ready():
+	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+
+
+func _process(delta):
+	_find_closest_interactable()
+
+func _unhandled_input(event : InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		pivot.rotation.x -= event.relative.y * mouse_sensitivity
+		pivot.rotation.x = clampf(pivot.rotation.x, -tilt_limit, tilt_limit)
+		pivot.rotation.y += -event.relative.x * mouse_sensitivity
+		
+	if event.is_action_pressed("interact"):
+		if closest_interactable:
+			closest_interactable.interact()
+
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
-	if not player_seated: return
 	movement_input = Vector2(
 		Input.get_action_strength("move_right") - Input.get_action_strength("move_left"),
 		Input.get_action_strength("move_backward") - Input.get_action_strength("move_forward")
@@ -32,9 +52,9 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength)
 	
-	var camera_basis = camera.global_transform.basis
-	var forward = camera_basis.z.normalized()
-	var right = camera_basis.x.normalized()
+	var basis = global_transform.basis
+	var forward = -basis.x.normalized()
+	var right = basis.z.normalized()
 	
 	var movement_dir = (right * movement_input.x + forward * movement_input.y).normalized()
 	
@@ -49,20 +69,26 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	state.set_linear_velocity(current_velocity * damp_factor)
 
-func activate() -> void:
-	player_seated = true
-	
-	sleeping = false;
-	
-	camera.make_current()
 
-func deactivate() -> void:
-	player_seated = false
-	
-	%Player.global_position = player_root.global_position
-	
-	sleeping = true
-	
-	var cam_basis = camera.global_transform.basis
-	
-	%Player.sync_camera_rotation(cam_basis)
+func _find_closest_interactable() -> void:
+	if interactables_in_range.is_empty(): closest_interactable = null
+	var closest_dist = INF
+	var closest_this_frame : Interactable
+		
+	for interactable : Interactable in interactables_in_range:
+		var dist_to_interactable = interactable.global_position.distance_to(global_position)
+		if dist_to_interactable < closest_dist:
+			closest_dist = dist_to_interactable
+			closest_this_frame = interactable
+			
+	closest_interactable = closest_this_frame
+
+
+func _on_interaction_box_body_entered(body):
+	if body is Interactable:
+		interactables_in_range.append(body)
+
+
+func _on_interaction_box_body_exited(body):
+	if body is Interactable && interactables_in_range.has(body):
+		interactables_in_range.erase(body)

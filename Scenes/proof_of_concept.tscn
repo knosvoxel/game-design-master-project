@@ -1,7 +1,6 @@
-[gd_scene load_steps=32 format=3 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=39 format=3 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Shader" uid="uid://jewwie5h3lin" path="res://Shaders/pixelation_test2.gdshader" id="1_37062"]
-[ext_resource type="PackedScene" uid="uid://wfh76mrlkund" path="res://Scenes/player.tscn" id="1_oi7fn"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
@@ -10,6 +9,9 @@
 [ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="9_rb68y"]
 [ext_resource type="Shader" uid="uid://bo8dkqu4pu5eu" path="res://Shaders/test_plant.gdshader" id="10_37062"]
 [ext_resource type="Texture2D" uid="uid://depnna2i7v1ke" path="res://icon.svg" id="10_mlett"]
+[ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="11_rb68y"]
+[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/underwater_filter.gd" id="12_3gayg"]
+[ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -25,6 +27,7 @@ sky_material = SubResource("ProceduralSkyMaterial_7pm4n")
 background_mode = 2
 sky = SubResource("Sky_8gbba")
 tonemap_mode = 2
+glow_enabled = true
 volumetric_fog_density = 0.4107
 adjustment_enabled = true
 adjustment_contrast = 1.4
@@ -44,10 +47,18 @@ shader_parameter/use_lens_distortion = true
 shader_parameter/overlay_color = Color(1, 1, 1, 10)
 shader_parameter/lens_distortion_strength = 0.0
 
+[sub_resource type="QuadMesh" id="QuadMesh_3gayg"]
+material = ExtResource("11_rb68y")
+flip_faces = true
+size = Vector2(2, 2)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_d4v58"]
 size = Vector2(200, 200)
 subdivide_width = 50
 subdivide_depth = 50
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3gayg"]
+points = PackedVector3Array(101.567, 1.58699, 101.567, -101.567, -1.58699, -101.567, -101.567, 1.58699, -101.567, 101.567, -1.58699, -101.567, -101.567, -1.58699, 101.567, -101.567, 1.58699, 101.567, 101.567, 1.58699, -101.567, 101.567, -1.58699, 101.567)
 
 [sub_resource type="Gradient" id="Gradient_ci81j"]
 offsets = PackedFloat32Array(0.513072, 1)
@@ -136,17 +147,38 @@ material = SubResource("ShaderMaterial_4eva7")
 radius = 7.167
 height = 7.667
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gayg"]
+emission_enabled = true
+emission = Color(0.62, 0.62, 0.62, 1)
+emission_energy_multiplier = 4.73
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3gayg"]
+material = SubResource("StandardMaterial3D_3gayg")
+bottom_radius = 1.0
+height = 0.942
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_mlett"]
+points = PackedVector3Array(0, -0.471, -1, -0.0980814, -0.471, -0.995301, 0, -0.282618, -0.900157, 0.0978857, -0.471, -0.995301, -0.0882929, -0.282618, -0.89585, -0.195184, -0.471, -0.980814, 0, 0.471, -0.5, 0.0587314, 0.282526, -0.597298, 0.0880971, -0.282618, -0.89585, -0.0589272, 0.282526, -0.597298, 0.194988, -0.471, -0.980814, -0.145262, 0.471, -0.478661, -0.0976899, 0.471, -0.490407, -0.290329, -0.471, -0.957126, -0.0491386, 0.471, -0.497651, 0.0489428, 0.471, -0.497651, 0.0974941, 0.471, -0.490407, 0.145067, 0.471, -0.478661, 0.290133, -0.471, -0.957126, -0.191464, 0.471, -0.46202, -0.382733, -0.471, -0.924041, -0.344558, -0.282618, -0.831637, 0.191269, 0.471, -0.46202, 0.344362, -0.282618, -0.831637, 0.382537, -0.471, -0.924041, -0.235709, 0.471, -0.441073, -0.424432, -0.282618, -0.793853, -0.471417, -0.471, -0.88195, 0.235513, 0.471, -0.441073, 0.424237, -0.282618, -0.793853, 0.471222, -0.471, -0.88195, -0.388998, 0.0941447, -0.582224, -0.2778, 0.471, -0.415818, -0.555599, -0.471, -0.831637, -0.500196, -0.282618, -0.748434, 0.277604, 0.471, -0.415818, 0.388802, 0.0941447, -0.582224, 0.5, -0.282618, -0.748434, 0.555403, -0.471, -0.831637, -0.317345, 0.471, -0.386648, -0.634495, -0.471, -0.773101, 0.31715, 0.471, -0.386648, 0.634299, -0.471, -0.773101, -0.424432, 0.282526, -0.424432, -0.353563, 0.471, -0.353563, -0.707126, -0.471, -0.707126, 0.353367, 0.471, -0.353563, 0.424237, 0.282526, -0.424432, 0.70693, -0.471, -0.707126, -0.386648, 0.471, -0.317345, -0.773101, -0.471, -0.634495, 0.386453, 0.471, -0.317345, 0.772905, -0.471, -0.634495, -0.415818, 0.471, -0.2778, -0.748434, -0.282618, -0.500196, -0.582224, 0.0941447, -0.388998, -0.831637, -0.471, -0.555599, 0.415623, 0.471, -0.2778, 0.582028, 0.0941447, -0.388998, 0.748238, -0.282618, -0.500196, 0.831441, -0.471, -0.555599, -0.441073, 0.471, -0.235709, -0.793853, -0.282618, -0.424432, -0.88195, -0.471, -0.471417, 0.440877, 0.471, -0.235709, 0.793657, -0.282618, -0.424432, 0.881754, -0.471, -0.471417, -0.46202, 0.471, -0.191464, -0.924041, -0.471, -0.382733, -0.831637, -0.282618, -0.344558, 0.461825, 0.471, -0.191464, 0.831441, -0.282618, -0.344558, 0.923845, -0.471, -0.382733, -0.478661, 0.471, -0.145262, -0.957126, -0.471, -0.290329, 0.478465, 0.471, -0.145262, 0.95693, -0.471, -0.290329, -0.980814, -0.471, -0.195184, -0.490407, 0.471, -0.0976899, 0.490211, 0.471, -0.0976899, 0.980619, -0.471, -0.195184, -0.995301, -0.471, -0.0980814, -0.89585, -0.282618, -0.0882929, -0.597298, 0.282526, -0.0589272, -0.497651, 0.471, -0.0491386, 0.497455, 0.471, -0.0491386, 0.597103, 0.282526, -0.0589272, 0.895654, -0.282618, -0.0882929, 0.995106, -0.471, -0.0980814, -1, -0.471, 0, -0.900157, -0.282618, 0, -0.5, 0.471, 0, 0.5, 0.471, 0, 1, -0.471, 0, -0.995301, -0.471, 0.0978857, -0.89585, -0.282618, 0.0880971, -0.597298, 0.282526, 0.0587314, -0.497651, 0.471, 0.0489428, 0.497455, 0.471, 0.0489428, 0.597103, 0.282526, 0.0587314, 0.895654, -0.282618, 0.0880971, 0.995106, -0.471, 0.0978857, -0.980814, -0.471, 0.194988, -0.490407, 0.471, 0.0974941, 0.490211, 0.471, 0.0974941, 0.980619, -0.471, 0.194988, -0.957126, -0.471, 0.290133, -0.478661, 0.471, 0.145067, 0.478465, 0.471, 0.145067, 0.95693, -0.471, 0.290133, -0.924041, -0.471, 0.382537, -0.831637, -0.282618, 0.344362, -0.46202, 0.471, 0.191269, 0.831441, -0.282618, 0.344362, 0.923845, -0.471, 0.382537, 0.461825, 0.471, 0.191269, -0.88195, -0.471, 0.471222, -0.793853, -0.282618, 0.424237, -0.441073, 0.471, 0.235513, 0.793657, -0.282618, 0.424237, 0.881754, -0.471, 0.471222, 0.440877, 0.471, 0.235513, -0.831637, -0.471, 0.555403, -0.748434, -0.282618, 0.5, -0.582224, 0.0941447, 0.388802, -0.415818, 0.471, 0.277604, 0.582028, 0.0941447, 0.388802, 0.748238, -0.282618, 0.5, 0.831441, -0.471, 0.555403, 0.415623, 0.471, 0.277604, -0.773101, -0.471, 0.634299, -0.386648, 0.471, 0.31715, 0.386453, 0.471, 0.31715, 0.772905, -0.471, 0.634299, -0.707126, -0.471, 0.70693, -0.424432, 0.282526, 0.424237, -0.353563, 0.471, 0.353367, 0.353367, 0.471, 0.353367, 0.424237, 0.282526, 0.424237, 0.70693, -0.471, 0.70693, -0.634495, -0.471, 0.772905, -0.317345, 0.471, 0.386453, 0.31715, 0.471, 0.386453, 0.634299, -0.471, 0.772905, -0.555599, -0.471, 0.831441, -0.500196, -0.282618, 0.748238, -0.388998, 0.0941447, 0.582028, -0.2778, 0.471, 0.415623, 0.277604, 0.471, 0.415623, 0.388802, 0.0941447, 0.582028, 0.5, -0.282618, 0.748238, 0.555403, -0.471, 0.831441, -0.471417, -0.471, 0.881754, -0.424432, -0.282618, 0.793657, -0.235709, 0.471, 0.440877, 0.235513, 0.471, 0.440877, 0.424237, -0.282618, 0.793657, 0.471222, -0.471, 0.881754, -0.382733, -0.471, 0.923845, -0.344558, -0.282618, 0.831441, -0.191464, 0.471, 0.461825, 0.191269, 0.471, 0.461825, 0.344362, -0.282618, 0.831441, 0.382537, -0.471, 0.923845, -0.290329, -0.471, 0.95693, -0.145262, 0.471, 0.478465, 0.145067, 0.471, 0.478465, 0.290133, -0.471, 0.95693, -0.195184, -0.471, 0.980619, -0.0976899, 0.471, 0.490211, 0.0974941, 0.471, 0.490211, 0.194988, -0.471, 0.980619, -0.0980814, -0.471, 0.995106, -0.0882929, -0.282618, 0.895654, -0.0589272, 0.282526, 0.597103, -0.0491386, 0.471, 0.497455, 0.0489428, 0.471, 0.497455, 0.0587314, 0.282526, 0.597103, 0.0880971, -0.282618, 0.895654, 0.0978857, -0.471, 0.995106, 0, -0.471, 1, 0, 0.471, 0.5)
+
 [node name="ProofOfConcept" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ci81j")
 
 [node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
 material = SubResource("ShaderMaterial_0w54p")
 offset_right = 1152.0
 offset_bottom = 648.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="UnderwaterEffect" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_3gayg")
+script = ExtResource("12_3gayg")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
@@ -154,18 +186,19 @@ light_cull_mask = 4294967293
 shadow_enabled = true
 shadow_caster_mask = 4294967293
 
-[node name="Player" parent="." instance=ExtResource("1_oi7fn")]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.0051, 5.23806, 0.811769)
-
 [node name="Submarine" parent="." instance=ExtResource("2_nkwuv")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, -1.75992)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, 25.8326)
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16302, 0)
 mesh = SubResource("PlaneMesh_d4v58")
 surface_material_override/0 = ExtResource("5_7pm4n")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_3gayg")
 
 [node name="Water Surface" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.4572, 0)
@@ -546,4 +579,16 @@ transform = Transform3D(0.892948, 0.104128, 0.437952, -0.325399, 0.821568, 0.468
 
 [node name="TestDecal" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1745, 5.94035, -2.2893)
+visible = false
 mesh = SubResource("SphereMesh_181ey")
+
+[node name="TestInteract" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.67409, 29.0472)
+script = ExtResource("12_mlett")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TestInteract"]
+transform = Transform3D(1, 0, 0, 0, 0.994054, -0.108884, 0, 0.108884, 0.994054, 0, 0.115282, 0.300326)
+mesh = SubResource("CylinderMesh_3gayg")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestInteract"]
+shape = SubResource("ConvexPolygonShape3D_mlett")

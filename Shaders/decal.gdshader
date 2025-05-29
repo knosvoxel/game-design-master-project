@@ -4,7 +4,6 @@ uniform vec4 albedo : source_color;
 uniform sampler2D texture_albedo : source_color;
 uniform sampler2D DEPTH_TEXTURE: hint_depth_texture;
 uniform float cube_half_size = 1.0;
-uniform float time_scale = 1.0;
 
 varying mat4 INV_MODEL_MATRIX;
 
@@ -34,5 +33,5 @@ void fragment() {
 	if (abs(test_pos.x) > cube_half_size ||abs(test_pos.y) > cube_half_size || abs(test_pos.z) > cube_half_size) {
 		discard;
 	}
-	ALBEDO = texture(texture_albedo, (test_pos.xz) + TIME * time_scale).rgb * albedo.rgb;
+	ALBEDO = texture(texture_albedo, (test_pos.xz) + 0.5).rgb * albedo.rgb;
 }

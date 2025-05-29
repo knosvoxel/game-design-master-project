@@ -1,15 +1,16 @@
 extends RigidBody3D
 class_name Submarine
 
-@onready var camera = %Camera3D
-@onready var pivot = %"Camera Pivot"
-
-@export_range(0.0, 1.0) var mouse_sensitivity = 0.01
-@export var tilt_limit = deg_to_rad(75)
+@onready var cam_pivot = %"Camera Pivot"
+@onready var beam = $TractorBeam
+@onready var holding_position = $TractorBeam/HoldingPosition
 
 @export var acell := 100.0
 @export var damping := 4.0
 @export var rotation_strength := 0.01
+
+@export var beam_travel_speed = 1.0
+@export var liftable_distance_tolerance = 0.5
 
 # MOVEMENT
 var movement_input := 0.0
@@ -22,22 +23,46 @@ var rot_y := 0.0
 var closest_interactable : Interactable
 var interactables_in_range : Array[Interactable]
 
+var interact_held := false
+var liftable_on_beam := false
+var held_liftable : Liftable
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	beam.visible = false
 
 
 func _process(delta):
+	cam_pivot.global_position = global_position
+	
 	_find_closest_interactable()
+	
+	_update_beam_state()
+	
+	if liftable_on_beam:
+		var distance_to_liftable = held_liftable.global_position - holding_position.global_position
+		
+		if distance_to_liftable.length() >= liftable_distance_tolerance:
+			held_liftable.global_position -= (distance_to_liftable).normalized() * beam_travel_speed
+	
+		else:
+			held_liftable.global_position = holding_position.global_position
 
 func _unhandled_input(event : InputEvent) -> void:
-	if event is InputEventMouseMotion:
-		pivot.rotation.x -= event.relative.y * mouse_sensitivity
-		pivot.rotation.x = clampf(pivot.rotation.x, -tilt_limit, tilt_limit)
-		pivot.rotation.y += -event.relative.x * mouse_sensitivity
-		
 	if event.is_action_pressed("interact"):
+		interact_held = true
+		
 		if closest_interactable:
+			_interact(closest_interactable)
 			closest_interactable.interact()
+	
+	if event.is_action_released("interact"):
+		interact_held = false
+		
+		if held_liftable:
+			liftable_on_beam = false
+			held_liftable = null
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
@@ -79,6 +104,20 @@ func _find_closest_interactable() -> void:
 			
 	closest_interactable = closest_this_frame
 
+func _interact(interactable : Interactable) -> void:
+	if interactable is Liftable:
+		held_liftable = interactable
+		liftable_on_beam = true
+		interactable.lifted()
+
+func _update_beam_state():
+	if interact_held && liftable_on_beam:
+		beam.visible = true
+	
+		beam.update_beam(held_liftable)
+	else:
+		beam.visible = false
+		
 
 func _on_interaction_box_body_entered(body):
 	if body is Interactable:
@@ -87,4 +126,8 @@ func _on_interaction_box_body_entered(body):
 
 func _on_interaction_box_body_exited(body):
 	if body is Interactable && interactables_in_range.has(body):
+		if body == held_liftable:
+			held_liftable = null
+			liftable_on_beam = false
+		
 		interactables_in_range.erase(body)

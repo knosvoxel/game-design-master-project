@@ -37,7 +37,6 @@ emission = Color(0.99, 0.1089, 0.1089, 1)
 emission_energy_multiplier = 10.0
 
 [node name="Submarine" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 
 [node name="Camera Pivot" type="Node3D" parent="."]
 unique_name_in_owner = true

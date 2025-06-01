@@ -1,0 +1,381 @@
+[gd_scene load_steps=29 format=3 uid="uid://548bnrywdis3"]
+
+[ext_resource type="Shader" uid="uid://jewwie5h3lin" path="res://Shaders/pixelation_test2.gdshader" id="1_wcdb0"]
+[ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="2_trmu5"]
+[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/underwater_filter.gd" id="3_1rlj1"]
+[ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="4_j2vl0"]
+[ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_3h4rp"]
+[ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="6_6o3mx"]
+[ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="7_trmu5"]
+[ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="8_1rlj1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8j7ob"]
+sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
+sky_horizon_color = Color(0.151639, 0.300213, 0.411885, 1)
+sky_curve = 0.243675
+sky_energy_multiplier = 2.0
+sun_angle_max = 60.0
+
+[sub_resource type="Sky" id="Sky_8gbba"]
+sky_material = SubResource("ProceduralSkyMaterial_8j7ob")
+
+[sub_resource type="Environment" id="Environment_35n77"]
+background_mode = 2
+sky = SubResource("Sky_8gbba")
+tonemap_mode = 2
+glow_enabled = true
+volumetric_fog_density = 0.4107
+adjustment_enabled = true
+adjustment_contrast = 1.4
+adjustment_saturation = 1.2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g8fdg"]
+shader = ExtResource("1_wcdb0")
+shader_parameter/shake = 0.015
+shader_parameter/noiseQuality = 250.0
+shader_parameter/noiseIntensity = 0.001
+shader_parameter/offsetIntensity = 0.0
+shader_parameter/colorOffsetIntensity = 0.1
+shader_parameter/pixelSize = 320.0
+shader_parameter/grainIntensity = 0.03
+shader_parameter/use_overlay = true
+shader_parameter/use_lens_distortion = true
+shader_parameter/overlay_color = Color(1, 1, 1, 10)
+shader_parameter/lens_distortion_strength = 0.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_5ciqn"]
+material = ExtResource("2_trmu5")
+flip_faces = true
+size = Vector2(2, 2)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_gmg0q"]
+size = Vector2(200, 200)
+subdivide_width = 50
+subdivide_depth = 50
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pbu35"]
+points = PackedVector3Array(101.567, 1.58699, 101.567, -101.567, -1.58699, -101.567, -101.567, 1.58699, -101.567, 101.567, -1.58699, -101.567, -101.567, -1.58699, 101.567, -101.567, 1.58699, 101.567, 101.567, 1.58699, -101.567, 101.567, -1.58699, 101.567)
+
+[sub_resource type="Gradient" id="Gradient_ci81j"]
+offsets = PackedFloat32Array(0.513072, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pjof7"]
+noise_type = 2
+frequency = 0.0095
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gqsmu"]
+seamless = true
+color_ramp = SubResource("Gradient_ci81j")
+noise = SubResource("FastNoiseLite_pjof7")
+
+[sub_resource type="Gradient" id="Gradient_37062"]
+offsets = PackedFloat32Array(0.5, 1)
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_rb68y"]
+noise_type = 2
+seed = 105
+frequency = 0.0036
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tfakx"]
+seamless = true
+color_ramp = SubResource("Gradient_37062")
+noise = SubResource("FastNoiseLite_rb68y")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mlett"]
+render_priority = 0
+shader = ExtResource("6_6o3mx")
+shader_parameter/water_speed = 0.01
+shader_parameter/water_noise = SubResource("NoiseTexture2D_gqsmu")
+shader_parameter/water_noise_2 = SubResource("NoiseTexture2D_tfakx")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_pv7oh"]
+material = SubResource("ShaderMaterial_mlett")
+flip_faces = true
+size = Vector2(500, 500)
+subdivide_width = 50
+subdivide_depth = 50
+
+[sub_resource type="BoxMesh" id="BoxMesh_wcdb0"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j2vl0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1rlj1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_j2vl0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3h4rp"]
+
+[node name="Level1Test" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_35n77")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+z_index = -1
+material = SubResource("ShaderMaterial_g8fdg")
+offset_right = 1152.0
+offset_bottom = 648.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="UnderwaterEffect" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
+visible = false
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_5ciqn")
+script = ExtResource("3_1rlj1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_cull_mask = 4294967293
+shadow_enabled = true
+shadow_caster_mask = 4294967293
+
+[node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5304, 23.6777, 25.8326)
+
+[node name="Floor2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)
+mesh = SubResource("PlaneMesh_gmg0q")
+surface_material_override/0 = ExtResource("5_3h4rp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor2"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor2/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_pbu35")
+
+[node name="Floor" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16302, 0)
+mesh = SubResource("PlaneMesh_gmg0q")
+surface_material_override/0 = ExtResource("5_3h4rp")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_pbu35")
+
+[node name="Water Surface" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 28.4572, 0)
+visible = false
+mesh = SubResource("PlaneMesh_pv7oh")
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="Start" type="Node3D" parent="Environment"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(19.2355, 0, 0, 0, 1, 0, 0, 0, 12.1448, -21.1635, 7.84962, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(-8.40809e-07, 1, 0, -19.2355, -4.37114e-08, 0, 0, 0, 12.1448, -30.9239, 16.8635, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(-3.15852e-14, -4.37114e-08, -27.6698, -19.2355, -4.37114e-08, 0, -8.40809e-07, 1, -1.20949e-06, -25.3897, 16.8635, 19.9849)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(-3.15852e-14, -4.37114e-08, -27.6698, -19.2355, -4.37114e-08, 0, -8.40809e-07, 1, -1.20949e-06, -25.3897, 16.8635, 31.505)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(19.2355, 0, 0, 0, 1, 0, 0, 0, 12.1448, -21.1635, 26.5743, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(19.2355, 0, 0, 0, 1, 0, 0, 0, 12.1448, -2.47668, 7.84962, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(-3.15852e-14, -4.37114e-08, -27.6698, -19.2355, -4.37114e-08, 0, -8.40809e-07, 1, -1.20949e-06, -6.70286, 16.8635, 19.9849)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(-3.15852e-14, -4.37114e-08, -27.6698, -19.2355, -4.37114e-08, 0, -8.40809e-07, 1, -1.20949e-06, -6.70286, 16.8635, 31.505)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Environment/Start"]
+transform = Transform3D(19.2355, 0, 0, 0, 1, 0, 0, 0, 12.1448, -2.47668, 26.5743, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="Rocks" type="Node3D" parent="Environment/Start"]
+
+[node name="rock" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.10337, 10.9758, 21.7999)
+
+[node name="rock2" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 10.9758, 23.9778)
+
+[node name="rock3" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 10.9758, 26.89)
+
+[node name="rock4" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 10.9758, 29.0588)
+
+[node name="rock5" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 18.3265, 21.8089)
+
+[node name="rock8" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 18.3265, 29.0588)
+
+[node name="rock9" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 24.0646, 21.8089)
+
+[node name="rock10" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 24.0646, 23.9778)
+
+[node name="rock11" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 24.0646, 26.89)
+
+[node name="rock12" parent="Environment/Start/Rocks" instance=ExtResource("7_trmu5")]
+transform = Transform3D(1, 0, 0, 0, 0.978721, 0.205196, 0, -0.205196, 0.978721, 7.05005, 24.0646, 29.0588)
+
+[node name="Second_Part" type="Node3D" parent="Environment"]
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Environment/Second_Part"]
+transform = Transform3D(44.2747, 0.255487, 0, -9.04964, 1.24995, 0, 0, 0, 65.3347, 29.4852, 5.68391, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Environment/Second_Part"]
+transform = Transform3D(-6.10033e-07, 0.230422, -49.4679, -32.8322, -2.36952e-08, 0, -1.29903e-06, 0.490672, 23.2304, 28.7822, 16.8635, 8.22369)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Environment/Second_Part"]
+transform = Transform3D(74.7706, 0, 0, 0, 1, 0, 0, 0, 61.3935, 16.5743, 26.5743, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Environment/Second_Part"]
+transform = Transform3D(6.04677e-07, -0.228399, -49.5632, -32.8322, -2.36952e-08, 0, -1.30153e-06, 0.491617, -23.0264, 28.7822, 16.8635, 42.2274)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Second_Part"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38.9612, 5.11558, 25.0042)
+mesh = SubResource("CapsuleMesh_j2vl0")
+
+[node name="Godrays" type="Node3D" parent="Environment/Second_Part"]
+
+[node name="Godray" parent="Environment/Second_Part/Godrays" instance=ExtResource("8_1rlj1")]
+transform = Transform3D(0.634346, 0.180266, 0.620417, -0.231162, 1.42229, 0.663162, -0.220977, -0.970371, 1.08727, 39.4508, 13.4772, 18.3019)
+
+[node name="Third_Part" type="Node3D" parent="Environment"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(58.4521, 0, 0, 0, 30.4287, 0, 0, 0, 1, 81.6344, 16.226, -3.3932)
+mesh = SubResource("BoxMesh_1rlj1")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(58.4521, 0, 0, 0, 30.4287, 0, 0, 0, 1, 81.6344, 16.226, 53.9139)
+mesh = SubResource("BoxMesh_1rlj1")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(74.7706, 0, 0, 0, 1, 0, 0, 0, 61.3935, 73.4673, 26.5743, 25.7258)
+mesh = SubResource("BoxMesh_wcdb0")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.83197, 0, 0, 0, 35.4965, 0, 0, 0, 2.83197, 55.6379, 8.9181, 35.9095)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.83197, 0, 0, 0, 30.3467, 1.46911, 0, -18.4141, 2.42111, 55.6379, 28.6009, 26.749)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(-2.58956, 0, -1.1464, 0, 35.4965, 0, 1.1464, 0, -2.58956, 50.2933, 8.9181, 8.25797)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(-2.58956, 7.45414, -0.980083, 0, 30.3467, 1.46911, 1.1464, 16.8379, -2.21387, 54.0015, 28.6009, 16.6344)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.29723, 0, -9.74422, 0, 35.4965, 0, 1.65614, 0, 13.5162, 50.6276, 8.9181, 43.629)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.21337, 0, 6.34807, 0, 35.4965, 0, -0.401839, 0, 34.9659, 79.3162, 8.9181, 3.77159)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.82898, 0, 0.765445, 0, 35.4965, 0, -0.130096, 0, 16.6448, 109.136, 8.9181, 45.5536)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.82898, 0, 0.765445, 0, 35.4965, 0, -0.130096, 0, 16.6448, 109.136, 8.9181, 29.7491)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.82898, 0, 0.765445, 0, 35.4965, 0, -0.130096, 0, 16.6448, 109.136, 8.9181, 14.9866)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(2.82898, 0, 0.765445, 0, 35.4965, 0, -0.130096, 0, 16.6448, 109.136, 29.3786, 1.73449)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Environment/Third_Part"]
+transform = Transform3D(-2.58956, 7.45414, -0.980083, 0, 30.3467, 1.46911, 1.1464, 16.8379, -2.21387, 85.4605, 28.6009, 27.2118)
+mesh = SubResource("BoxMesh_j2vl0")
+
+[node name="Fourth_Part" type="Node3D" parent="Environment"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, 148.313, 0, 0, 0, 1, 157.297, 8.55163, 53.834)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(49.708, 0, 0.847178, 0, 162.18, 0, -79.2598, 0, 0.53131, 134.761, 8.55164, -43.2878)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(-4.08953e-06, 0, -1, 0, 148.313, 0, 93.5575, 0, -4.37114e-08, 110.239, 99.6642, 31.7122)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, 148.313, 0, 0, 0, 1, 246.109, 8.55163, 53.834)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, 148.313, 0, 0, 0, 1, 201, 8.55163, -77.238)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, 148.313, 0, 0, 0, 1, 277.584, 8.55163, -77.238)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(-4.08953e-06, 0, -1, 0, 148.313, 0, 93.5575, 0, -4.37114e-08, 293.092, 8.55163, -42.6729)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(-4.08953e-06, 0, -1, 0, 148.313, 0, 93.5575, 0, -4.37114e-08, 293.092, 8.55163, 34.2426)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D9" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, -6.48295e-06, 1, 0, -148.313, -4.37114e-08, 251.844, 81.983, -8.10822)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, -6.48295e-06, 1, 0, -148.313, -4.37114e-08, 164.407, 81.983, -8.10822)
+mesh = SubResource("BoxMesh_3h4rp")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Environment/Fourth_Part"]
+transform = Transform3D(93.5575, 0, 0, 0, -6.48295e-06, 1, 0, -148.313, -4.37114e-08, 128.01, 81.983, -8.10822)
+mesh = SubResource("BoxMesh_3h4rp")

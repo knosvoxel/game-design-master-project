@@ -22,12 +22,12 @@ sky_curve = 0.243675
 sky_energy_multiplier = 2.0
 sun_angle_max = 60.0
 
-[sub_resource type="Sky" id="Sky_8gbba"]
+[sub_resource type="Sky" id="Sky_wxadp"]
 sky_material = SubResource("ProceduralSkyMaterial_7pm4n")
 
 [sub_resource type="Environment" id="Environment_ci81j"]
 background_mode = 2
-sky = SubResource("Sky_8gbba")
+sky = SubResource("Sky_wxadp")
 tonemap_mode = 2
 glow_enabled = true
 volumetric_fog_density = 0.4107
@@ -62,34 +62,34 @@ subdivide_depth = 50
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3gayg"]
 points = PackedVector3Array(101.567, 1.58699, 101.567, -101.567, -1.58699, -101.567, -101.567, 1.58699, -101.567, 101.567, -1.58699, -101.567, -101.567, -1.58699, 101.567, -101.567, 1.58699, 101.567, 101.567, 1.58699, -101.567, 101.567, -1.58699, 101.567)
 
-[sub_resource type="Gradient" id="Gradient_ci81j"]
+[sub_resource type="Gradient" id="Gradient_miblw"]
 offsets = PackedFloat32Array(0.513072, 1)
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_pjof7"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pbs8b"]
 noise_type = 2
 frequency = 0.0095
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_710ad"]
 seamless = true
-color_ramp = SubResource("Gradient_ci81j")
-noise = SubResource("FastNoiseLite_pjof7")
+color_ramp = SubResource("Gradient_miblw")
+noise = SubResource("FastNoiseLite_pbs8b")
 
-[sub_resource type="Gradient" id="Gradient_37062"]
+[sub_resource type="Gradient" id="Gradient_bqmb7"]
 offsets = PackedFloat32Array(0.5, 1)
 colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_rb68y"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ub4hi"]
 noise_type = 2
 seed = 105
 frequency = 0.0036
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3gayg"]
 seamless = true
-color_ramp = SubResource("Gradient_37062")
-noise = SubResource("FastNoiseLite_rb68y")
+color_ramp = SubResource("Gradient_bqmb7")
+noise = SubResource("FastNoiseLite_ub4hi")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_mlett"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfwwi"]
 render_priority = 0
 shader = ExtResource("5_d4v58")
 shader_parameter/water_speed = 0.01
@@ -97,7 +97,7 @@ shader_parameter/water_noise = SubResource("NoiseTexture2D_710ad")
 shader_parameter/water_noise_2 = SubResource("NoiseTexture2D_3gayg")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_37062"]
-material = SubResource("ShaderMaterial_mlett")
+material = SubResource("ShaderMaterial_sfwwi")
 flip_faces = true
 size = Vector2(500, 500)
 subdivide_width = 50

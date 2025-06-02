@@ -40,14 +40,19 @@ func _process(delta):
 	
 	_update_beam_state()
 	
-	if liftable_on_beam:
-		var distance_to_liftable = held_liftable.global_position - holding_position.global_position
+	if liftable_on_beam and held_liftable:
+		var to_target = holding_position.global_position - held_liftable.global_position
+		var distance = to_target.length()
 		
-		if distance_to_liftable.length() >= liftable_distance_tolerance:
-			held_liftable.global_position -= (distance_to_liftable).normalized() * beam_travel_speed
-	
-		else:
+		if distance < liftable_distance_tolerance:
+			# Lock it in place
+			held_liftable.linear_velocity = Vector3.ZERO
+			held_liftable.angular_velocity = Vector3.ZERO
 			held_liftable.global_position = holding_position.global_position
+		else:
+			var force = to_target.normalized() * beam_travel_speed
+			#held_liftable.apply_central_force(force)
+			held_liftable.global_position += force
 
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
@@ -62,6 +67,7 @@ func _unhandled_input(event : InputEvent) -> void:
 		
 		if held_liftable:
 			liftable_on_beam = false
+			held_liftable.let_go()
 			held_liftable = null
 
 

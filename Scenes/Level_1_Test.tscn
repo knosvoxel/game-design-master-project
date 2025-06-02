@@ -123,7 +123,6 @@ mouse_filter = 2
 
 [node name="UnderwaterEffect" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
-visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_5ciqn")
 script = ExtResource("3_1rlj1")

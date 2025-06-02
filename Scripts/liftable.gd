@@ -7,7 +7,7 @@ func interact():
 	print("lift")
 
 func lifted():
-	pass
+	self.freeze = true
 
 func let_go():
-	pass
+	self.freeze = false

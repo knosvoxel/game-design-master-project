@@ -1,7 +1,7 @@
-[gd_scene load_steps=12 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=13 format=3 uid="uid://bwuo2wqpyyeem"]
 
-[ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="1_hyx2r"]
 [ext_resource type="PackedScene" uid="uid://bfo860tukiq0l" path="res://Scenes/temp_window.tscn" id="2_74qfh"]
+[ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scenes/tractor_beam.gd" id="3_ue3ij"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
@@ -31,6 +31,9 @@ height = 0.01
 cap_top = false
 cap_bottom = false
 
+[sub_resource type="BoxMesh" id="BoxMesh_je60v"]
+size = Vector3(0.2, 0.2, 2)
+
 [node name="Submarine" type="Node3D"]
 
 [node name="Camera Pivot" type="Node3D" parent="."]
@@ -46,16 +49,17 @@ spring_length = 5.0
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D"]
 unique_name_in_owner = true
 
-[node name="Submarine" type="RigidBody3D" parent="."]
+[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights")]
 transform = Transform3D(1, -0.000806392, 0.000502227, 0.000806608, 1, -0.000440395, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 15
 mass = 50.0
 gravity_scale = 0.0
 lock_rotation = true
-script = ExtResource("1_hyx2r")
+script = ExtResource("2_je60v")
 acell = 200.0
 damping = 1.5
+lights = [NodePath("WhiteLight"), NodePath("RedLight"), NodePath("BlueLight"), NodePath("GreenLight")]
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Model" type="Node3D" parent="Submarine"]
@@ -104,6 +108,38 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.05807e-10, -3.77705, 2.0372
 mesh = SubResource("CylinderMesh_ue3ij")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("5_je60v")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Submarine"]
+transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, 2.13567, 1.15986, 0.000560591)
+mesh = SubResource("BoxMesh_je60v")
+skeleton = NodePath("../..")
+
+[node name="RedLight" type="SpotLight3D" parent="Submarine"]
+transform = Transform3D(-0.000501915, 0.266401, -0.963862, 0.0004408, 0.963862, 0.266401, 1, -0.000291149, -0.000601211, 2.25042, 1.16038, 0.475959)
+light_color = Color(1, 0, 0, 1)
+light_energy = 10.0
+spot_range = 12.6087
+spot_angle = 23.0369
+
+[node name="WhiteLight" type="SpotLight3D" parent="Submarine"]
+transform = Transform3D(-0.000501915, 0.266401, -0.963862, 0.0004408, 0.963862, 0.266401, 1, -0.000291149, -0.000601211, 2.25058, 1.16024, 0.148671)
+light_energy = 10.0
+spot_range = 12.6087
+spot_angle = 23.0369
+
+[node name="BlueLight" type="SpotLight3D" parent="Submarine"]
+transform = Transform3D(-0.000501915, 0.266401, -0.963862, 0.0004408, 0.963862, 0.266401, 1, -0.000291148, -0.000601209, 2.25074, 1.16009, -0.176074)
+light_color = Color(0, 0, 1, 1)
+light_energy = 10.0
+spot_range = 12.6087
+spot_angle = 23.0369
+
+[node name="GreenLight" type="SpotLight3D" parent="Submarine"]
+transform = Transform3D(-0.000501915, 0.266401, -0.963862, 0.0004408, 0.963862, 0.266401, 1, -0.000291149, -0.000601211, 2.25091, 1.15995, -0.503363)
+light_color = Color(0, 1, 0, 1)
+light_energy = 10.0
+spot_range = 12.6087
+spot_angle = 23.0369
 
 [connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_exited"]

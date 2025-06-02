@@ -12,6 +12,9 @@ class_name Submarine
 @export var beam_travel_speed = 1.0
 @export var liftable_distance_tolerance = 0.5
 
+@export var lights : Array[SpotLight3D]
+var current_light_state = 0
+
 # MOVEMENT
 var movement_input := 0.0
 var y_rot_input := 0.0
@@ -29,6 +32,9 @@ var held_liftable : Liftable
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+	
+	for light in lights:
+		light.visible = false
 	
 	beam.visible = false
 
@@ -69,6 +75,16 @@ func _unhandled_input(event : InputEvent) -> void:
 			liftable_on_beam = false
 			held_liftable.let_go()
 			held_liftable = null
+			
+	if event.is_action_pressed("light_switch"):
+		if current_light_state - 1 != -1:
+			lights[current_light_state - 1].visible = false
+		
+		var new_light_state = (current_light_state + 1) % (lights.size() + 1)
+		current_light_state = new_light_state
+		
+		if current_light_state - 1 != -1:
+			lights[current_light_state - 1].visible = true
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:

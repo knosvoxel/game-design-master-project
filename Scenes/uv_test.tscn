@@ -28,13 +28,15 @@ mesh = SubResource("CapsuleMesh_3gayg")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
 
 [node name="UV Light" type="SpotLight3D" parent="."]
-transform = Transform3D(0.594781, 0.212801, -0.775211, 1.49012e-08, 0.964327, 0.264715, 0.803888, -0.157447, 0.573563, -2.84208, 0.991206, 1.96732)
+transform = Transform3D(0.594781, 0.212801, -0.775211, 1.49012e-08, 0.964327, 0.264715, 0.803888, -0.157447, 0.573563, -2.90603, 0.991206, 1.88089)
+light_cull_mask = 4293918724
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.5, -0.5, 0.707107, 0.707107, 0.707107, 0, -0.5, 0.5, 0.707107, 0.535822, -0.620114, -0.535822)
+layers = 4
 mesh = SubResource("BoxMesh_a40wo")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.707107, -0.5, -0.5, 0, 0.707107, -0.707107, 0.707107, 0.5, 0.5, 0.124783, -1.01228, 0.0254869)
-layers = 2
+layers = 4
 mesh = SubResource("PlaneMesh_ow5s8")

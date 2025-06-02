@@ -1,4 +1,4 @@
-[gd_scene load_steps=44 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=52 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Shader" uid="uid://jewwie5h3lin" path="res://Shaders/pixelation_test2.gdshader" id="1_37062"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
 [ext_resource type="Material" uid="uid://uecn3wsfoa1q" path="res://Materials/rock.tres" id="13_mlett"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_wxadp"]
+[ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -197,7 +198,54 @@ shadow_mesh = SubResource("ArrayMesh_8qevb")
 radius = 0.556583
 height = 2.96394
 
-[node name="ProofOfConcept" type="Node3D"]
+[sub_resource type="Shader" id="Shader_pbs8b"]
+code = "shader_type spatial;
+
+uniform vec4 color: source_color = vec4(0, 1, 1, 1);
+uniform float energy: hint_range(0, 16) = 1;
+
+void fragment() {
+	EMISSION = color.rgb * energy;
+	ALPHA = 0.0;
+}
+
+void light() {
+	DIFFUSE_LIGHT = vec3(0.0);
+	SPECULAR_LIGHT = vec3(0.0);
+	ALPHA = ATTENUATION;
+	if (ATTENUATION == 1.0) {
+		ALPHA = 0.0;
+	}
+}"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bqmb7"]
+render_priority = 0
+shader = SubResource("Shader_pbs8b")
+shader_parameter/color = Color(1, 0.203922, 0.203922, 1)
+shader_parameter/energy = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ub4hi"]
+material = SubResource("ShaderMaterial_bqmb7")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xokg2"]
+render_priority = 0
+shader = ExtResource("15_miblw")
+shader_parameter/color = Color(0.372549, 1, 0.45098, 1)
+shader_parameter/energy = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_g4jmt"]
+material = SubResource("ShaderMaterial_xokg2")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_43i28"]
+render_priority = 0
+shader = ExtResource("15_miblw")
+shader_parameter/color = Color(0, 1, 1, 1)
+shader_parameter/energy = 1.0
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_84jpd"]
+material = SubResource("ShaderMaterial_43i28")
+
+[node name="Test Sandbox" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ci81j")
@@ -646,3 +694,21 @@ skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LiftableTest"]
 shape = SubResource("CapsuleShape3D_miblw")
+
+[node name="UV Object R" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0155, 4.23328, 23.9257)
+layers = 2
+mesh = SubResource("CapsuleMesh_ub4hi")
+skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
+
+[node name="UV Object G" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0155, 4.23328, 25.3896)
+layers = 4
+mesh = SubResource("CapsuleMesh_g4jmt")
+skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
+
+[node name="UV Object B" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0155, 4.23328, 26.5933)
+layers = 8
+mesh = SubResource("CapsuleMesh_84jpd")
+skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")

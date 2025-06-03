@@ -135,7 +135,7 @@ shadow_caster_mask = 4294967293
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5304, 23.6777, 25.8326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.5304, 20.0005, 25.8326)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)

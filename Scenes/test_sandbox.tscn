@@ -669,6 +669,8 @@ mesh = SubResource("SphereMesh_181ey")
 
 [node name="TestInteract" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.67409, 29.0472)
+collision_layer = 8
+collision_mask = 9
 script = ExtResource("12_mlett")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="TestInteract"]

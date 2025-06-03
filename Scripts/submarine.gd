@@ -3,7 +3,7 @@ class_name Submarine
 
 @onready var cam_pivot = %"Camera Pivot"
 @onready var beam = $TractorBeam
-@onready var holding_position = $TractorBeam/HoldingPosition
+@onready var holding_position = $HoldingPosition
 
 @export var acell := 100.0
 @export var damping := 4.0
@@ -26,9 +26,13 @@ var rot_y := 0.0
 var closest_interactable : Interactable
 var interactables_in_range : Array[Interactable]
 
-var interact_held := false
-var liftable_on_beam := false
+#var interact_held := false
+#var liftable_on_beam := false
 var held_liftable : Liftable
+var starting_pos_lift 
+var starting_rot_lift
+var lift_progress = 0.0
+@export var lift_duration := 1.0
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -44,37 +48,23 @@ func _process(delta):
 	
 	_find_closest_interactable()
 	
-	_update_beam_state()
-	
-	if liftable_on_beam and held_liftable:
-		var to_target = holding_position.global_position - held_liftable.global_position
-		var distance = to_target.length()
+	if held_liftable:
+		beam.update_beam(held_liftable)
 		
-		if distance < liftable_distance_tolerance:
-			# Lock it in place
-			held_liftable.linear_velocity = Vector3.ZERO
-			held_liftable.angular_velocity = Vector3.ZERO
-			held_liftable.global_position = holding_position.global_position
+		var lift_state = lift_progress / lift_duration
+		if lift_state <= 1.0:
+			held_liftable.global_position = lerp(starting_pos_lift, holding_position.global_position, lift_state)
+			held_liftable.rotation = lerp(starting_rot_lift, held_liftable.rotation, lift_state)
 		else:
-			var force = to_target.normalized() * beam_travel_speed
-			#held_liftable.apply_central_force(force)
-			held_liftable.global_position += force
+			held_liftable.global_position = holding_position.global_position
+		held_liftable.rotation = rotation
+	
+		lift_progress += delta
+
 
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
-		interact_held = true
-		
-		if closest_interactable:
-			_interact(closest_interactable)
-			closest_interactable.interact()
-	
-	if event.is_action_released("interact"):
-		interact_held = false
-		
-		if held_liftable:
-			liftable_on_beam = false
-			held_liftable.let_go()
-			held_liftable = null
+		_interact()
 			
 	if event.is_action_pressed("light_switch"):
 		if current_light_state - 1 != -1:
@@ -94,7 +84,11 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 
 	y_rot_input = Input.get_action_strength("rotate_right") - Input.get_action_strength("rotate_left")
 	
-	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength)
+	var steer_mult = 1.0
+	if movement_input < 0.0:
+		steer_mult = -1.0
+	
+	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)
 	
 	var basis = global_transform.basis
 	var forward = basis.x.normalized()
@@ -126,20 +120,27 @@ func _find_closest_interactable() -> void:
 			
 	closest_interactable = closest_this_frame
 
-func _interact(interactable : Interactable) -> void:
-	if interactable is Liftable:
-		held_liftable = interactable
-		liftable_on_beam = true
-		interactable.lifted()
 
-func _update_beam_state():
-	if interact_held && liftable_on_beam:
-		beam.visible = true
-	
-		beam.update_beam(held_liftable)
-	else:
+func _interact() -> void:
+	if !closest_interactable: return
+	# Liftables
+	if held_liftable:
+		held_liftable.let_go()
+		held_liftable = null
 		beam.visible = false
-		
+		return
+	if closest_interactable is Liftable:
+		held_liftable = closest_interactable
+		starting_pos_lift = closest_interactable.global_position
+		starting_rot_lift = closest_interactable.rotation
+		lift_progress = 0.0
+		closest_interactable.interact()
+		closest_interactable.lifted()
+		beam.visible = true
+	# Interactables
+	else:
+		closest_interactable.interact()
+
 
 func _on_interaction_box_body_entered(body):
 	if body is Interactable:
@@ -148,8 +149,4 @@ func _on_interaction_box_body_entered(body):
 
 func _on_interaction_box_body_exited(body):
 	if body is Interactable && interactables_in_range.has(body):
-		if body == held_liftable:
-			held_liftable = null
-			liftable_on_beam = false
-		
 		interactables_in_range.erase(body)

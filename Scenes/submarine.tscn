@@ -59,7 +59,7 @@ lock_rotation = true
 script = ExtResource("2_je60v")
 acell = 200.0
 damping = 1.5
-lights = [NodePath("../Lights/WhiteLight"), NodePath("../Lights/RedLight"), NodePath("../Lights/GreenLight"), NodePath("../Lights/BlueLight")]
+lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Model" type="Node3D" parent="Submarine"]
@@ -109,14 +109,15 @@ mesh = SubResource("CylinderMesh_ue3ij")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("5_je60v")
 
-[node name="Lights" type="Node3D" parent="."]
+[node name="Lights" type="Node3D" parent="Submarine"]
+transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, 0, 0, 0)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Submarine/Lights"]
 transform = Transform3D(1, -3.3387e-10, 5.23869e-10, 7.77334e-12, 1, 2.03727e-10, 0, -2.91038e-10, 1, 2.13473, 1.16158, -1.16415e-09)
 mesh = SubResource("BoxMesh_je60v")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="RedLight" type="SpotLight3D" parent="Lights"]
+[node name="RedLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.475341)
 light_color = Color(1, 0, 0, 1)
 light_energy = 10.0
@@ -124,14 +125,14 @@ light_cull_mask = 4294967283
 spot_range = 12.6087
 spot_angle = 23.0369
 
-[node name="WhiteLight" type="SpotLight3D" parent="Lights"]
+[node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.148053)
 light_energy = 10.0
 light_cull_mask = 4294967281
 spot_range = 12.6087
 spot_angle = 23.0369
 
-[node name="BlueLight" type="SpotLight3D" parent="Lights"]
+[node name="BlueLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16198, -0.176692)
 light_color = Color(0, 0, 1, 1)
 light_energy = 10.0
@@ -139,7 +140,7 @@ light_cull_mask = 4294967289
 spot_range = 12.6087
 spot_angle = 23.0369
 
-[node name="GreenLight" type="SpotLight3D" parent="Lights"]
+[node name="GreenLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, -0.503981)
 light_color = Color(0, 1, 0, 1)
 light_energy = 10.0

@@ -1,7 +1,7 @@
-[gd_scene load_steps=52 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=56 format=4 uid="uid://cj831dxntpvg2"]
 
-[ext_resource type="Shader" uid="uid://jewwie5h3lin" path="res://Shaders/pixelation_test2.gdshader" id="1_37062"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
+[ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Scenes/wobble_pixelation.gdshader" id="4_4lh05"]
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="5_d4v58"]
@@ -10,8 +10,9 @@
 [ext_resource type="Shader" uid="uid://bo8dkqu4pu5eu" path="res://Shaders/test_plant.gdshader" id="10_37062"]
 [ext_resource type="Texture2D" uid="uid://depnna2i7v1ke" path="res://icon.svg" id="10_mlett"]
 [ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="11_rb68y"]
-[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/underwater_filter.gd" id="12_3gayg"]
+[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/wobble.gd" id="12_3gayg"]
 [ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
+[ext_resource type="Shader" uid="uid://ispttyrgarf7" path="res://Shaders/highlight.gdshader" id="13_4yaau"]
 [ext_resource type="Material" uid="uid://uecn3wsfoa1q" path="res://Materials/rock.tres" id="13_mlett"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_wxadp"]
 [ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
@@ -36,8 +37,17 @@ adjustment_enabled = true
 adjustment_contrast = 1.4
 adjustment_saturation = 1.2
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0w54p"]
-shader = ExtResource("1_37062")
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_74qfh"]
+noise_type = 2
+frequency = 0.0019
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bcq1p"]
+seamless = true
+noise = SubResource("FastNoiseLite_74qfh")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2hmo4"]
+shader = ExtResource("4_4lh05")
 shader_parameter/shake = 0.015
 shader_parameter/noiseQuality = 250.0
 shader_parameter/noiseIntensity = 0.001
@@ -46,9 +56,12 @@ shader_parameter/colorOffsetIntensity = 0.1
 shader_parameter/pixelSize = 320.0
 shader_parameter/grainIntensity = 0.03
 shader_parameter/use_overlay = true
-shader_parameter/use_lens_distortion = true
+shader_parameter/use_lens_distortion = false
 shader_parameter/overlay_color = Color(1, 1, 1, 10)
-shader_parameter/lens_distortion_strength = 0.0
+shader_parameter/lens_distortion_strength = 0.05
+shader_parameter/wobble_texture = SubResource("NoiseTexture2D_bcq1p")
+shader_parameter/wobble_amount = 0.02
+shader_parameter/screen_texture_size = Vector2(0, 0)
 
 [sub_resource type="QuadMesh" id="QuadMesh_3gayg"]
 material = ExtResource("11_rb68y")
@@ -149,13 +162,20 @@ material = SubResource("ShaderMaterial_4eva7")
 radius = 7.167
 height = 7.667
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3gayg"]
-emission_enabled = true
-emission = Color(0.62, 0.62, 0.62, 1)
-emission_energy_multiplier = 4.73
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4yaau"]
+render_priority = 0
+shader = ExtResource("13_4yaau")
+shader_parameter/shine_color = Color(1, 1, 1, 1)
+shader_parameter/cycle_interval = 2.0
+shader_parameter/shine_speed = 3.0
+shader_parameter/shine_width = 30.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bcq1p"]
+next_pass = SubResource("ShaderMaterial_4yaau")
+albedo_color = Color(1, 0.482353, 0.541176, 1)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_3gayg"]
-material = SubResource("StandardMaterial3D_3gayg")
+material = SubResource("StandardMaterial3D_bcq1p")
 bottom_radius = 1.0
 height = 0.942
 
@@ -250,20 +270,19 @@ material = SubResource("ShaderMaterial_43i28")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ci81j")
 
-[node name="ColorRect" type="ColorRect" parent="."]
-z_index = -1
-material = SubResource("ShaderMaterial_0w54p")
+[node name="WobblePixelation" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_2hmo4")
 offset_right = 1152.0
 offset_bottom = 648.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2
+script = ExtResource("12_3gayg")
 
-[node name="UnderwaterEffect" type="MeshInstance3D" parent="."]
+[node name="UnderwaterFog" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_3gayg")
-script = ExtResource("12_3gayg")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)

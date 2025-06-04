@@ -2,7 +2,7 @@
 
 [ext_resource type="Shader" uid="uid://jewwie5h3lin" path="res://Shaders/pixelation_test2.gdshader" id="1_wcdb0"]
 [ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="2_trmu5"]
-[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/underwater_filter.gd" id="3_1rlj1"]
+[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/wobble.gd" id="3_1rlj1"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="4_j2vl0"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_3h4rp"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="6_6o3mx"]

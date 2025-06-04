@@ -15,8 +15,6 @@ class_name Submarine
 @export var lights : Array[SpotLight3D]
 var current_light_state = 0
 
-@export var highlight_mat : Material
-
 # MOVEMENT
 var movement_input := 0.0
 var y_rot_input := 0.0
@@ -110,8 +108,9 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 
 
 func _find_closest_interactable() -> void:
+	if held_liftable: return
 	if closest_interactable:
-		closest_interactable.mat.next_pass = null
+		closest_interactable.mesh.set_layer_mask_value(6, false)
 		closest_interactable = null
 	
 	if interactables_in_range.is_empty(): return
@@ -127,8 +126,7 @@ func _find_closest_interactable() -> void:
 			
 	if closest_this_frame:
 		closest_interactable = closest_this_frame
-		closest_interactable.mat.next_pass = highlight_mat
-
+		closest_interactable.mesh.set_layer_mask_value(6, true)
 
 
 func _interact() -> void:

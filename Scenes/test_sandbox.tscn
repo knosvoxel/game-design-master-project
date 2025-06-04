@@ -1,5 +1,7 @@
-[gd_scene load_steps=54 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=58 format=4 uid="uid://cj831dxntpvg2"]
 
+[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_4yaau"]
+[ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Scenes/wobble_pixelation.gdshader" id="4_4lh05"]
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="4_nkwuv"]
@@ -34,6 +36,16 @@ volumetric_fog_density = 0.4107
 adjustment_enabled = true
 adjustment_contrast = 1.4
 adjustment_saturation = 1.2
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
+viewport_path = NodePath("HighlightOutlines/StencilViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bcq1p"]
+resource_local_to_scene = true
+shader = ExtResource("1_l223m")
+shader_parameter/lineWeight = 3.0
+shader_parameter/outlineColor = Color(1, 1, 1, 0.8)
+shader_parameter/stencilMask = SubResource("ViewportTexture_bcq1p")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_74qfh"]
 noise_type = 2
@@ -259,9 +271,33 @@ shader_parameter/energy = 1.0
 material = SubResource("ShaderMaterial_43i28")
 
 [node name="Test Sandbox" type="Node3D"]
+script = ExtResource("1_4yaau")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ci81j")
+
+[node name="HighlightOutlines" type="Node3D" parent="."]
+
+[node name="StencilViewport" type="SubViewport" parent="HighlightOutlines"]
+transparent_bg = true
+handle_input_locally = false
+use_hdr_2d = true
+size = Vector2i(640, 480)
+size_2d_override_stretch = true
+
+[node name="Camera3D" type="Camera3D" parent="HighlightOutlines/StencilViewport"]
+cull_mask = 1047584
+
+[node name="OutlineStencil" type="ColorRect" parent="HighlightOutlines"]
+material = SubResource("ShaderMaterial_bcq1p")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
 
 [node name="WobblePixelation" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_2hmo4")

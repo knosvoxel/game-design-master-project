@@ -1,7 +1,7 @@
 extends CanvasItem
 
 func _ready() -> void:
-	#visible = true
+	visible = true
 	
 	var screen_size : Vector2 = get_tree().root.size
 

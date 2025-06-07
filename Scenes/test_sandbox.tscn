@@ -1,4 +1,4 @@
-[gd_scene load_steps=62 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=66 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -18,6 +18,8 @@
 [ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="18_2hmo4"]
 [ext_resource type="PackedScene" uid="uid://b051v2o7ambir" path="res://Scenes/rotateable_statue.tscn" id="18_4lh05"]
+[ext_resource type="Script" uid="uid://bv5jnn4dsn0hq" path="res://Scripts/button.gd" id="19_fjxwk"]
+[ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="20_qgxqc"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -277,6 +279,14 @@ size = Vector3(1, 1.27612, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4lh05"]
 size = Vector3(1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfct7"]
+albedo_color = Color(0.411765, 0.435294, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fjxwk"]
+material = SubResource("StandardMaterial3D_xfct7")
+bottom_radius = 1.0
+height = 0.942
 
 [node name="Test Sandbox" type="Node3D"]
 script = ExtResource("1_4yaau")
@@ -799,3 +809,21 @@ shape = SubResource("BoxShape3D_xfct7")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlacementAreaTest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21179, 0)
 mesh = SubResource("BoxMesh_4lh05")
+
+[node name="TestButton" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.14683, 35.41)
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("19_fjxwk")
+mesh = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="TestButton"]
+transform = Transform3D(1, 0, 0, 0, 0.994054, -0.108884, 0, 0.108884, 0.994054, 0, 0.115282, 0.300326)
+mesh = SubResource("CylinderMesh_fjxwk")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestButton"]
+shape = SubResource("ConvexPolygonShape3D_mlett")
+
+[node name="fence_gate" parent="." node_paths=PackedStringArray("connected_button") instance=ExtResource("20_qgxqc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8217, 2.81874, 39.7483)
+connected_button = NodePath("../TestButton")

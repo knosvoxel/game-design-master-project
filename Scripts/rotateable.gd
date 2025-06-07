@@ -5,7 +5,6 @@ class_name Rotateable
 @export var angle_addition := 90.0
 ## duration in seconds
 @export var rotation_duration := 1.0
-## if "locked" is true object can't rotate
 
 var rotating := false
 

@@ -12,7 +12,7 @@ data = PackedVector3Array(-0.4462, 3.6218, 0.73, -0.1821, 2.5414, 0.9028, -0.882
 surface_material_override/0 = ExtResource("2_bky83")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Sphere" index="0"]
-collision_mask = 6
+collision_mask = 14
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Sphere/StaticBody3D" index="0"]
 shape = SubResource("ConcavePolygonShape3D_pjkuh")

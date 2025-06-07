@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="4_j2vl0"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_3h4rp"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="6_6o3mx"]
-[ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="7_trmu5"]
+[ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Scenes/Mesh Scenes/rock.tscn" id="7_trmu5"]
 [ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="8_1rlj1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_8j7ob"]

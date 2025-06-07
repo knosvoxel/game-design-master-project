@@ -1,0 +1,51 @@
+[gd_scene load_steps=10 format=3 uid="uid://d14gkk14hqik6"]
+
+[ext_resource type="PackedScene" uid="uid://ba7xi316j4pdl" path="res://Meshes/rock_2.blend" id="1_fd1ha"]
+[ext_resource type="Shader" uid="uid://botu7ow3y2j11" path="res://Shaders/rock.gdshader" id="2_nkdh0"]
+
+[sub_resource type="Gradient" id="Gradient_tfacy"]
+offsets = PackedFloat32Array(0, 0.52649)
+colors = PackedColorArray(0.703808, 0.703808, 0.703808, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ets0l"]
+frequency = 0.0213
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q3xyb"]
+seamless = true
+color_ramp = SubResource("Gradient_tfacy")
+noise = SubResource("FastNoiseLite_ets0l")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ytsgf"]
+frequency = 0.0213
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ag7ui"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_ytsgf")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7whx"]
+render_priority = 0
+shader = ExtResource("2_nkdh0")
+shader_parameter/albedo = Color(0.567666, 0.613579, 0.556927, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_q3xyb")
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.503
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_ag7ui")
+shader_parameter/normal_scale = 0.723001
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.003, 0.003, 0.003)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hqgia"]
+points = PackedVector3Array(75.6255, -23.1942, -243.484, -135.921, 69.5916, -23.9183, -136.387, 69.8286, -5.72921, -92.3743, -144.994, 4.07177, 142.77, -45.5355, -7.2613, 77.4155, 140.879, -5.98046, -72.9167, 51.2494, -275.647, 63.7551, 126.885, -174.788, -134.647, 95.3384, -135, -54.5302, -75.1931, -230.415, 46.5299, -144.725, -0.719688, 130.761, -45.9632, -197.204, -43.0494, 141.946, -4.9974, 23.6512, 81.4084, -274.688, -42.4814, 140.215, -130.564, -73.6692, -139.107, -90.6077, 75.7766, 137.7, -135.026, -112.383, -32.2357, -108.647, -32.8695, -40.5528, -265.222, 143.013, -54.403, -143.783, -137.876, 97.5933, -4.33571, -85.1666, 15.8971, -248.117, 145.641, -64.4164, -4.57351, 54.5037, 108.252, -222.798, 50.0845, -10.2647, -266.604, -131.967, 25.2373, -1.24348, -7.13055, -144.421, 3.50759, -105.31, -55.0325, 3.38862, -41.6085, -75.3202, -230.576, 140.855, -62.2902, -135.029, 142.084, -45.3177, -130.604, -64.8537, 29.596, -277.111)
+
+[node name="rock_2" instance=ExtResource("1_fd1ha")]
+
+[node name="rock_2" parent="." index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_b7whx")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="rock_2" index="0"]
+collision_mask = 14
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="rock_2/StaticBody3D" index="0"]
+shape = SubResource("ConvexPolygonShape3D_hqgia")

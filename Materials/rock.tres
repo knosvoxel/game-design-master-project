@@ -31,6 +31,6 @@ shader_parameter/point_size = 0.0
 shader_parameter/roughness = 0.503
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_ag7ui")
 shader_parameter/normal_scale = 0.723001
-shader_parameter/uv1_blend_sharpness = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
 shader_parameter/uv1_scale = Vector3(0.1, 0.1, 0.1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)

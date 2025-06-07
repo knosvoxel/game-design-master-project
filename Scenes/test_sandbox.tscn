@@ -1,10 +1,10 @@
-[gd_scene load_steps=58 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=59 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Scenes/wobble_pixelation.gdshader" id="4_4lh05"]
-[ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Meshes/rock.tscn" id="4_nkwuv"]
+[ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Scenes/Mesh Scenes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="5_d4v58"]
 [ext_resource type="Shader" uid="uid://elh4ltyd4a1t" path="res://Shaders/decal.gdshader" id="9_3gayg"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_wxadp"]
 [ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
+[ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="17_bcq1p"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -762,3 +763,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.0155, 4.23328, 26.5933)
 layers = 8
 mesh = SubResource("CapsuleMesh_84jpd")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
+
+[node name="crystal_1" parent="." instance=ExtResource("17_bcq1p")]
+transform = Transform3D(0.0495296, 0, 0.998773, 0, 1, 0, -0.998773, 0, 0.0495296, 8.33859, 2.75001, 36.6855)

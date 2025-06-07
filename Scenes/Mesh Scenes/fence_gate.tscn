@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxvmt0nfhsia7"]
+
+[ext_resource type="PackedScene" uid="uid://bkpt6hvhbmvaf" path="res://Meshes/fence_gate.blend" id="1_7f0rv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dchmf"]
+size = Vector3(5.00806, 5.61084, 0.0609131)
+
+[node name="fence_gate" instance=ExtResource("1_7f0rv")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="fence_gate" index="0"]
+collision_mask = 14
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="fence_gate/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.50037, 2.80347, -0.0145874)
+shape = SubResource("BoxShape3D_dchmf")

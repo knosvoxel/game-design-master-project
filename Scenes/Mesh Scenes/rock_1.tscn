@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://e1tt0p0mhfa4"]
+
+[ext_resource type="PackedScene" uid="uid://dr6boefakc72s" path="res://Meshes/rock_1.blend" id="1_ikwse"]
+[ext_resource type="Material" uid="uid://uecn3wsfoa1q" path="res://Materials/rock.tres" id="2_eypuh"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_p4agv"]
+points = PackedVector3Array(0.59454, 5.77784, 0.532759, -3.0285, 0.065238, -0.466347, -2.13662, 0.0432236, -2.28941, 1.61634, 0.108236, 1.09274, 1.50687, 3.59446, -2.3818, -1.69637, 4.70877, -2.22272, -2.02417, 2.59854, 1.50984, 1.51266, 0.0334999, -2.38786, 1.95522, 3.5926, 0.985415, -2.05272, 0.579138, 1.8182, 0.865136, 5.86357, -1.28511, -0.766786, 5.82938, 0.432006, 2.06915, 0.666365, -0.835422, -2.06718, 0.00290681, 1.19123, 2.03994, 3.591, -0.829171, 0.938874, 3.31567, 1.32922, -2.02598, 3.67559, -2.3541, -2.98284, 0.916383, -0.374369, -1.21196, 5.1895, 0.78586, 1.86978, 0.590441, 1.17066, -0.768971, 5.85269, -1.28097, -2.06912, -0.000749441, -2.41248, 1.04699, 5.22792, -1.83012, 0.853376, 5.83849, 0.434283, 0.947754, 0.699862, 1.42991, 0.596055, 5.59963, 0.716104, -3.07141, 0.0162123, -0.194155, -0.586462, 3.31307, 1.40696, 1.84265, 3.5867, 1.15397, 1.49526, 0.0588137, 1.16327, -2.00011, 3.04494, 1.39318, 2.06958, 0.665974, 0.0801343)
+
+[node name="rock_1" instance=ExtResource("1_ikwse")]
+
+[node name="rock_1" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_eypuh")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="rock_1" index="0"]
+collision_mask = 14
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="rock_1/StaticBody3D" index="0"]
+shape = SubResource("ConvexPolygonShape3D_p4agv")

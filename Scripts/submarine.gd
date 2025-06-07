@@ -22,6 +22,7 @@ var vertical_input := 0.0
 var forward := Vector3.FORWARD
 var rot_x := 0.0
 var rot_y := 0.0
+var steer_mult = 1.0
 
 var closest_interactable : Interactable
 var interactables_in_range : Array[Interactable]
@@ -84,9 +85,10 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 
 	y_rot_input = Input.get_action_strength("rotate_right") - Input.get_action_strength("rotate_left")
 	
-	var steer_mult = 1.0
 	if movement_input < 0.0:
 		steer_mult = -1.0
+	if movement_input > 0.0:
+		steer_mult = 1.0
 	
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)
 	
@@ -131,13 +133,14 @@ func _find_closest_interactable() -> void:
 
 func _interact() -> void:
 	if !closest_interactable: return
+	
 	# Liftables
 	if held_liftable:
 		held_liftable.let_go()
 		held_liftable = null
 		beam.visible = false
 		return
-	if closest_interactable is Liftable:
+	if closest_interactable is Liftable and closest_interactable.locked == false:
 		held_liftable = closest_interactable
 		starting_pos_lift = closest_interactable.global_position
 		starting_rot_lift = closest_interactable.rotation

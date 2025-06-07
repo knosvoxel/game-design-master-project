@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://b051v2o7ambir"]
+
+[ext_resource type="Script" uid="uid://dnstkm3jjskxm" path="res://Scripts/rotateable_statue.gd" id="1_o7wbv"]
+[ext_resource type="Script" uid="uid://dojndh51hnr5x" path="res://Scripts/rotateable.gd" id="2_onhxn"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_o7wbv"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_onhxn"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_o7wbv"]
+left_to_right = 1.0
+
+[node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh")]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_o7wbv")
+mesh = NodePath("Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_o7wbv")
+
+[node name="Rotateable" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_onhxn")
+mesh = NodePath("../Mesh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_onhxn")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("PrismMesh_o7wbv")
+skeleton = NodePath("")

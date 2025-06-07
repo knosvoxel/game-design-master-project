@@ -1,9 +1,9 @@
-[gd_scene load_steps=59 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=62 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
-[ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Scenes/wobble_pixelation.gdshader" id="4_4lh05"]
+[ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="4_4lh05"]
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Scenes/Mesh Scenes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
 [ext_resource type="Shader" uid="uid://xx1t5ksc5343" path="res://Shaders/water_surface.gdshader" id="5_d4v58"]
@@ -16,7 +16,8 @@
 [ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_wxadp"]
 [ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
-[ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="17_bcq1p"]
+[ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="18_2hmo4"]
+[ext_resource type="PackedScene" uid="uid://b051v2o7ambir" path="res://Scenes/rotateable_statue.tscn" id="18_4lh05"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -271,6 +272,12 @@ shader_parameter/energy = 1.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_84jpd"]
 material = SubResource("ShaderMaterial_43i28")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_xfct7"]
+size = Vector3(1, 1.27612, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4lh05"]
+size = Vector3(1, 0.1, 1)
+
 [node name="Test Sandbox" type="Node3D"]
 script = ExtResource("1_4yaau")
 
@@ -311,6 +318,7 @@ script = ExtResource("12_3gayg")
 
 [node name="UnderwaterFog" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
+visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_3gayg")
 
@@ -716,11 +724,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.1745, 5.94035, -2.2893)
 visible = false
 mesh = SubResource("SphereMesh_181ey")
 
-[node name="TestInteract" type="StaticBody3D" parent="."]
+[node name="TestInteract" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.67409, 29.0472)
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("12_mlett")
+mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="TestInteract"]
 transform = Transform3D(1, 0, 0, 0, 0.994054, -0.108884, 0, 0.108884, 0.994054, 0, 0.115282, 0.300326)
@@ -729,7 +738,7 @@ mesh = SubResource("CylinderMesh_3gayg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestInteract"]
 shape = SubResource("ConvexPolygonShape3D_mlett")
 
-[node name="LiftableTest" type="RigidBody3D" parent="."]
+[node name="LiftableTest" type="RigidBody3D" parent="." node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 0, 0, 0, 0.83405, -0.55169, 0, 0.55169, 0.83405, 9.20528, 10.7442, 34.6149)
 collision_layer = 8
 collision_mask = 9
@@ -737,6 +746,7 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_wxadp")
+mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="LiftableTest"]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
@@ -764,5 +774,29 @@ layers = 8
 mesh = SubResource("CapsuleMesh_84jpd")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
 
-[node name="crystal_1" parent="." instance=ExtResource("17_bcq1p")]
-transform = Transform3D(0.0495296, 0, 0.998773, 0, 1, 0, -0.998773, 0, 0.0495296, 8.33859, 2.75001, 36.6855)
+[node name="RotateableStatue" parent="." instance=ExtResource("18_4lh05")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34374, 3.23913, 25.7597)
+gravity_scale = 0.1
+
+[node name="PlacementAreaTest" type="Node3D" parent="." node_paths=PackedStringArray("placement_position", "area", "placeable_objects", "valid_objects")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05101, 3.76352, 32.4075)
+script = ExtResource("18_2hmo4")
+placement_position = NodePath("PlacementPosition")
+area = NodePath("PlacementArea")
+apply_rotation = true
+placeable_objects = [NodePath("../RotateableStatue")]
+valid_objects = [NodePath("../RotateableStatue")]
+
+[node name="PlacementArea" type="Area3D" parent="PlacementAreaTest"]
+collision_layer = 16
+collision_mask = 40
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementAreaTest/PlacementArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.138062, 0)
+shape = SubResource("BoxShape3D_xfct7")
+
+[node name="PlacementPosition" type="Node3D" parent="PlacementAreaTest"]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PlacementAreaTest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21179, 0)
+mesh = SubResource("BoxMesh_4lh05")

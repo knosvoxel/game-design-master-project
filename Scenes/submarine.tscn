@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bfo860tukiq0l" path="res://Scenes/temp_window.tscn" id="2_74qfh"]
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
-[ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scenes/tractor_beam.gd" id="3_ue3ij"]
+[ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scripts/tractor_beam.gd" id="3_ue3ij"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
 
@@ -80,6 +80,7 @@ shape = SubResource("ConvexPolygonShape3D_ue3ij")
 
 [node name="InteractionBox" type="Area3D" parent="Submarine"]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 2.86404, -7.37828e-11, 1.16415e-10)
+collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Submarine/InteractionBox"]

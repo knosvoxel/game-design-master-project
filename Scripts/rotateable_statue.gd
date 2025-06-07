@@ -14,6 +14,8 @@ var correct_rotation := false
 @export var rotation_duration := 1.0
 
 func _ready():
+	super._ready()
+	
 	if rotateable_locked:
 		rotateable.lock()
 		rotateable.disable_collision()

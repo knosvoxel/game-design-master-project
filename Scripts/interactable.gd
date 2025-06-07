@@ -1,11 +1,15 @@
 extends CollisionObject3D
 class_name Interactable
 
-# interactable's own mesh, used for highlights
+## Set this to interactable's own mesh, used for highlight outlines
 @export var mesh : MeshInstance3D
 
 ## if "locked" is true object doesn't react to input
 @export var locked := false
+
+func _ready():
+	if !mesh:
+		printerr("No mesh attached to interactable '", self.name, "'")
 
 func interact():
 	pass

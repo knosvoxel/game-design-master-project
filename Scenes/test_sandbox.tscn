@@ -318,7 +318,6 @@ script = ExtResource("12_3gayg")
 
 [node name="UnderwaterFog" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
-visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_3gayg")
 

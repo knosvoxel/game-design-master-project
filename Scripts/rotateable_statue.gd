@@ -10,6 +10,9 @@ extends Liftable
 @export var expected_rotation := 90.0
 var correct_rotation := false
 
+@export var angle_addition := 90.0
+@export var rotation_duration := 1.0
+
 func _ready():
 	if rotateable_locked:
 		rotateable.lock()
@@ -18,6 +21,10 @@ func _ready():
 	if liftable_locked:
 		lock()
 		disable_collision()
+		
+	rotateable.angle_addition = angle_addition
+	rotateable.rotation_duration = rotation_duration
+	
 
 func _process(delta):
 	if fmod(floor(rad_to_deg(rotateable.mesh.rotation.y)), 360) == expected_rotation:

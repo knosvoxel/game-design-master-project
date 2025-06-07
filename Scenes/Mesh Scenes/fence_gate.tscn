@@ -1,11 +1,19 @@
-[gd_scene load_steps=3 format=3 uid="uid://bxvmt0nfhsia7"]
+[gd_scene load_steps=4 format=3 uid="uid://bxvmt0nfhsia7"]
 
 [ext_resource type="PackedScene" uid="uid://bkpt6hvhbmvaf" path="res://Meshes/fence_gate.blend" id="1_7f0rv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_455kd"]
+albedo_color = Color(0.647756, 0.51121, 0.31857, 1)
+metallic = 1.0
+roughness = 0.5
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dchmf"]
 size = Vector3(5.00806, 5.61084, 0.0609131)
 
 [node name="fence_gate" instance=ExtResource("1_7f0rv")]
+
+[node name="fence_gate" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_455kd")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="fence_gate" index="0"]
 collision_mask = 14

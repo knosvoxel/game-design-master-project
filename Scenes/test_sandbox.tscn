@@ -1,6 +1,6 @@
 [gd_scene load_steps=66 format=4 uid="uid://cj831dxntpvg2"]
 
-[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_4yaau"]
+[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="4_4lh05"]

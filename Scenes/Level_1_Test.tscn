@@ -1,6 +1,6 @@
 [gd_scene load_steps=43 format=4 uid="uid://548bnrywdis3"]
 
-[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_g8fdg"]
+[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="2_3h4rp"]
 [ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="2_trmu5"]
@@ -959,7 +959,7 @@ transform = Transform3D(0.822009, -0.392646, -0.412468, -0.133201, 0.571636, -0.
 transform = Transform3D(1, 0, 0, 0, 0.916181, -0.400765, 0, 0.400765, 0.916181, -15.4777, 6.77995, 5.93236)
 
 [node name="LiftableTest" type="RigidBody3D" parent="Environment_Rocks/First_Part" node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 0.83405, -0.55169, 0, 0.55169, 0.83405, 21.712, 7.87357, 7.61089)
+transform = Transform3D(1, 0, 0, 0, 0.83405, -0.55169, 0, 0.55169, 0.83405, 20.7631, 8.08541, 7.75101)
 collision_layer = 8
 collision_mask = 9
 mass = 0.5
@@ -970,11 +970,12 @@ start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest"]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.555, 0, 0, 0, 0.207484, 0.514757, 0, -0.514757, 0.207484, 0, 0.297445, -0.737944)
 mesh = SubResource("ArrayMesh_g8fdg")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/First_Part/LiftableTest"]
+transform = Transform3D(0.555, 0, 0, 0, 0.207484, 0.514757, 0, -0.514757, 0.207484, 0, 0.297445, -0.737944)
 shape = SubResource("CapsuleShape3D_5ciqn")
 
 [node name="LiftableTest2" type="RigidBody3D" parent="Environment_Rocks/First_Part" node_paths=PackedStringArray("mesh")]
@@ -989,15 +990,16 @@ start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest2"]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.465, 0, 0, 0, 0.137411, -0.444233, 0, 0.444233, 0.137411, -0.225347, -0.521429, 1.10849)
 mesh = SubResource("ArrayMesh_g8fdg")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/First_Part/LiftableTest2"]
+transform = Transform3D(0.465, 0, 0, 0, 0.137411, -0.444233, 0, 0.444233, 0.137411, -1.91482, -1.7381, 3.69498)
 shape = SubResource("CapsuleShape3D_5ciqn")
 
 [node name="LiftableTest3" type="RigidBody3D" parent="Environment_Rocks/First_Part" node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 0.83405, -0.55169, 0, 0.55169, 0.83405, 20.0984, 7.65519, 8.11013)
+transform = Transform3D(1, 0, 0, 0, 0.997262, 0.0739517, 0, -0.0739517, 0.997262, 20.9882, 7.65519, 8.11013)
 collision_layer = 8
 collision_mask = 9
 mass = 0.5
@@ -1008,15 +1010,16 @@ start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest3"]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, 0, 0, 0.648074)
 mesh = SubResource("ArrayMesh_g8fdg")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/First_Part/LiftableTest3"]
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, 0, 0, 0.648074)
 shape = SubResource("CapsuleShape3D_5ciqn")
 
 [node name="LiftableTest4" type="RigidBody3D" parent="Environment_Rocks/First_Part" node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 0.397693, -0.917519, 0, 0.917519, 0.397693, 19.1432, 8.17483, 7.15125)
+transform = Transform3D(1, 0, 0, 0, 0.397693, -0.917519, 0, 0.917519, 0.397693, 19.5792, 8.39081, 6.27157)
 collision_layer = 8
 collision_mask = 9
 mass = 0.5
@@ -1027,11 +1030,12 @@ start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest4"]
-transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
+transform = Transform3D(0.5, 0, 0, 0, 0.476719, 0.150794, 0, -0.150794, 0.476719, -0.00889134, -0.192325, -0.608016)
 mesh = SubResource("ArrayMesh_g8fdg")
 skeleton = NodePath("")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/First_Part/LiftableTest4"]
+transform = Transform3D(0.5, 0, 0, 0, 0.476719, 0.150794, 0, -0.150794, 0.476719, -0.00889134, -0.192325, -0.608016)
 shape = SubResource("CapsuleShape3D_5ciqn")
 
 [node name="rock_combined" parent="Environment_Rocks/First_Part" instance=ExtResource("10_8j7ob")]

@@ -1,5 +1,6 @@
-[gd_scene load_steps=42 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=43 format=4 uid="uid://548bnrywdis3"]
 
+[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/test_sandbox.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="2_3h4rp"]
 [ext_resource type="Material" uid="uid://2gca5qrdeiuh" path="res://Materials/underwater.tres" id="2_trmu5"]
@@ -174,6 +175,7 @@ radius = 0.556583
 height = 2.96394
 
 [node name="Level1Test" type="Node3D"]
+script = ExtResource("1_g8fdg")
 
 [node name="WorldEnvironment2" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_8j7ob")
@@ -212,7 +214,6 @@ script = ExtResource("3_1rlj1")
 
 [node name="UnderwaterFog" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
-visible = false
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_gmg0q")
 
@@ -965,6 +966,7 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
+start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest"]
@@ -983,6 +985,7 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
+start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest2"]
@@ -1001,6 +1004,7 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
+start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest3"]
@@ -1019,6 +1023,7 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
+start_frozen = true
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest4"]

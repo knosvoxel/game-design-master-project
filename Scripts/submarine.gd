@@ -87,7 +87,7 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	if movement_input < 0.0:
 		steer_mult = -1.0
-	if movement_input > 0.0:
+	if movement_input >= 0.0:
 		steer_mult = 1.0
 	
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)

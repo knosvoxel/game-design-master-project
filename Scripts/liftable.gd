@@ -7,15 +7,19 @@ var hovered_placement_area : PlacementArea
 
 var valid_placement := false
 
-var disabled := false
+@export var start_frozen := false
+
+func _ready():
+	if start_frozen:
+		self.freeze = true
 
 func lifted():
-	self.sleeping = true
+	self.freeze = true
 	held_by_submarine = true
 	valid_placement = false
 
 func let_go():
-	self.sleeping = false
+	self.freeze = false
 	held_by_submarine = false
 	
 	if in_placement_area:

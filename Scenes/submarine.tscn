@@ -46,7 +46,8 @@ spring_length = 7.5
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D"]
 unique_name_in_owner = true
 
-[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights")]
+[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "unlocked_lights")]
+unique_name_in_owner = true
 transform = Transform3D(1, -0.000806392, 0.000502227, 0.000806608, 1, -0.000440395, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 15
@@ -57,6 +58,7 @@ script = ExtResource("2_je60v")
 acell = 200.0
 damping = 1.5
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
+unlocked_lights = [NodePath("Lights/WhiteLight")]
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Model" type="Node3D" parent="Submarine"]

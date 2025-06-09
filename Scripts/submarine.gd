@@ -13,6 +13,7 @@ class_name Submarine
 @export var liftable_distance_tolerance = 0.5
 
 @export var lights : Array[SpotLight3D]
+@export var unlocked_lights : Array[SpotLight3D]
 var current_light_state = 0
 
 # MOVEMENT
@@ -69,13 +70,13 @@ func _unhandled_input(event : InputEvent) -> void:
 			
 	if event.is_action_pressed("light_switch"):
 		if current_light_state - 1 != -1:
-			lights[current_light_state - 1].visible = false
+			unlocked_lights[current_light_state - 1].visible = false
 		
-		var new_light_state = (current_light_state + 1) % (lights.size() + 1)
+		var new_light_state = (current_light_state + 1) % (unlocked_lights.size() + 1)
 		current_light_state = new_light_state
 		
 		if current_light_state - 1 != -1:
-			lights[current_light_state - 1].visible = true
+			unlocked_lights[current_light_state - 1].visible = true
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
@@ -161,3 +162,6 @@ func _on_interaction_box_body_entered(body):
 func _on_interaction_box_body_exited(body):
 	if body is Interactable && interactables_in_range.has(body):
 		interactables_in_range.erase(body)
+
+func unlock_lens(type : Unlocks.LensType):
+	unlocked_lights.push_back(lights[int(type) + 1])

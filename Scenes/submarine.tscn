@@ -39,6 +39,7 @@ unique_name_in_owner = true
 transform = Transform3D(-4.37114e-08, 0.34202, -0.939693, 0, 0.939693, 0.34202, 1, 1.49502e-08, -4.10753e-08, 0, 0, 0)
 script = ExtResource("4_ue3ij")
 mouse_sensitivity = 0.002
+scroll_add_amount = 0.2
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
 transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
@@ -141,7 +142,7 @@ light_cull_mask = 4294967269
 spot_range = 12.6087
 spot_angle = 23.0369
 
-[node name="HoldingPosition" type="Node3D" parent="Submarine"]
+[node name="HoldingPosition" type="Marker3D" parent="Submarine"]
 transform = Transform3D(-4.37452e-08, -1, 0, 1, -4.3675e-08, 2.91038e-11, 0, 0, 1, 6.02385, 1.30929e-07, 2.32831e-10)
 
 [node name="ButtonPrompt" type="Sprite3D" parent="."]

@@ -66,6 +66,8 @@ func _process(delta):
 		held_liftable.rotation = rotation
 	
 		lift_progress += delta
+		
+		button_prompt.visible = false
 
 
 func _unhandled_input(event : InputEvent) -> void:
@@ -137,7 +139,6 @@ func _find_closest_interactable() -> void:
 		closest_interactable.mesh.set_layer_mask_value(6, true)
 		button_prompt.visible = true
 		button_prompt.global_position = closest_interactable.position + button_prompt_offset
-
 
 func _interact() -> void:
 	if !closest_interactable: return

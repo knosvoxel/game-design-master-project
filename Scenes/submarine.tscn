@@ -91,7 +91,7 @@ shape = SubResource("CapsuleShape3D_ue3ij")
 
 [node name="TractorBeam" type="RayCast3D" parent="Submarine"]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.2468, -3.37656e-08, -2.91038e-11)
-target_position = Vector3(0, -5, 0)
+target_position = Vector3(0, -10, 0)
 collision_mask = 8
 script = ExtResource("3_ue3ij")
 

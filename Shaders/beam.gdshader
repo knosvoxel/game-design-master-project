@@ -16,6 +16,13 @@ uniform int num_loops : hint_range(0, 25, 1) = 5;
 uniform sampler2D noise;
 uniform float noise_impact : hint_range(0.0, 1.0, 0.1);
 uniform float noise_time_scale = 0.5;
+uniform float noise_displacement_scale = 1.0;
+
+void vertex(){
+	vec4 noise_tex = texture(noise, UV + TIME * noise_time_scale);
+	VERTEX += noise_tex.xyz * noise_displacement_scale;
+	
+}
 
 void fragment() {
 	vec4 noise_tex = texture(noise, UV + TIME * noise_time_scale);

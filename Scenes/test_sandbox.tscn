@@ -1,4 +1,4 @@
-[gd_scene load_steps=67 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=73 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -21,6 +21,9 @@
 [ext_resource type="Script" uid="uid://bv5jnn4dsn0hq" path="res://Scripts/button.gd" id="19_fjxwk"]
 [ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="20_qgxqc"]
 [ext_resource type="PackedScene" uid="uid://cagux815pos43" path="res://Scenes/lens_unlock.tscn" id="21_fjxwk"]
+[ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="22_qgxqc"]
+[ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="23_ug5fp"]
+[ext_resource type="Script" uid="uid://12r7ov7oop32" path="res://Scripts/laser_destination.gd" id="24_ug5fp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -288,6 +291,15 @@ albedo_color = Color(0.411765, 0.435294, 1, 1)
 material = SubResource("StandardMaterial3D_xfct7")
 bottom_radius = 1.0
 height = 0.942
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cgtl3"]
+size = Vector3(2, 2, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4atv"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ug5fp"]
+material = SubResource("StandardMaterial3D_h4atv")
+size = Vector3(2, 2, 0.5)
 
 [node name="Test Sandbox" type="Node3D"]
 script = ExtResource("1_4yaau")
@@ -735,17 +747,18 @@ visible = false
 mesh = SubResource("SphereMesh_181ey")
 
 [node name="TestInteract" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.67409, 29.0472)
+transform = Transform3D(1, 0, 0, 0, 0.993961, -0.109734, 0, 0.109734, 0.993961, 5.65878, 3.67409, 29.0472)
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("12_mlett")
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="TestInteract"]
-transform = Transform3D(1, 0, 0, 0, 0.994054, -0.108884, 0, 0.108884, 0.994054, 0, 0.115282, 0.300326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115282, 0.300326)
 mesh = SubResource("CylinderMesh_3gayg")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestInteract"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.3)
 shape = SubResource("ConvexPolygonShape3D_mlett")
 
 [node name="LiftableTest" type="RigidBody3D" parent="." node_paths=PackedStringArray("mesh")]
@@ -812,17 +825,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21179, 0)
 mesh = SubResource("BoxMesh_4lh05")
 
 [node name="TestButton" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65878, 3.14683, 35.41)
+transform = Transform3D(1, 0, 0, 0, 0.993961, -0.109734, 0, 0.109734, 0.993961, 5.65878, 3.14683, 35.41)
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("19_fjxwk")
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="TestButton"]
-transform = Transform3D(1, 0, 0, 0, 0.994054, -0.108884, 0, 0.108884, 0.994054, 0, 0.115282, 0.300326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115282, 0.300326)
 mesh = SubResource("CylinderMesh_fjxwk")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="TestButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.3)
 shape = SubResource("ConvexPolygonShape3D_mlett")
 
 [node name="fence_gate" parent="." node_paths=PackedStringArray("connected_button") instance=ExtResource("20_qgxqc")]
@@ -831,3 +845,22 @@ connected_button = NodePath("../TestButton")
 
 [node name="lens_unlock" parent="." instance=ExtResource("21_fjxwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96693, 3.36439, 34.2393)
+
+[node name="Laser" type="Marker3D" parent="." node_paths=PackedStringArray("laser_destinations")]
+transform = Transform3D(0.997564, 0.0180543, 0.0673796, 0, 0.965926, -0.258819, -0.0697565, 0.258189, 0.963574, 1.498, 3.943, 20.397)
+script = ExtResource("22_qgxqc")
+ray_material = ExtResource("23_ug5fp")
+laser_width = 0.1
+laser_destinations = [NodePath("../ExampleLaserDestination")]
+
+[node name="ExampleLaserDestination" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.968435, -0.249265, 0, 0.249265, 0.968435, 2.698, 6.804, 12.422)
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("24_ug5fp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ExampleLaserDestination"]
+shape = SubResource("BoxShape3D_cgtl3")
+
+[node name="Mesh" type="MeshInstance3D" parent="ExampleLaserDestination"]
+mesh = SubResource("BoxMesh_ug5fp")

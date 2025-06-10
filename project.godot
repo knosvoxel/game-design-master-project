@@ -99,5 +99,5 @@ MWD={
 3d_physics/layer_2="Player"
 3d_physics/layer_3="Submarine"
 3d_physics/layer_4="Interactable"
-3d_physics/layer_5="PlacementArea"
+3d_physics/layer_5="LaserDestination"
 3d_physics/layer_6="InteractionArea"

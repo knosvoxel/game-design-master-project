@@ -117,14 +117,14 @@ light_color = Color(1, 0, 0, 1)
 light_energy = 10.0
 light_cull_mask = 4294967283
 spot_range = 12.6087
-spot_angle = 23.0369
+spot_angle = 50.0
 
 [node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.148053)
 light_energy = 10.0
 light_cull_mask = 4294967265
 spot_range = 12.6087
-spot_angle = 23.0369
+spot_angle = 50.0
 
 [node name="BlueLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16198, -0.176692)
@@ -132,7 +132,7 @@ light_color = Color(0, 0, 1, 1)
 light_energy = 10.0
 light_cull_mask = 4294967273
 spot_range = 12.6087
-spot_angle = 23.0369
+spot_angle = 50.0
 
 [node name="GreenLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, -0.503981)
@@ -140,7 +140,7 @@ light_color = Color(0, 1, 0, 1)
 light_energy = 10.0
 light_cull_mask = 4294967269
 spot_range = 12.6087
-spot_angle = 23.0369
+spot_angle = 50.0
 
 [node name="HoldingPosition" type="Marker3D" parent="Submarine"]
 transform = Transform3D(-4.37452e-08, -1, 0, 1, -4.3675e-08, 2.91038e-11, 0, 0, 1, 6.02385, 1.30929e-07, 2.32831e-10)

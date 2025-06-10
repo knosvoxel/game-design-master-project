@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://bcriikchkmm1x"]
+
+[ext_resource type="PackedScene" uid="uid://j0k1k8ha8if1" path="res://Meshes/algae_unsmooth.blend" id="1_1fmou"]
+[ext_resource type="Material" uid="uid://0ioi571r27x7" path="res://Materials/algae.tres" id="2_ecsee"]
+
+[node name="algae_rough" instance=ExtResource("1_1fmou")]
+
+[node name="UNSMOOTHED ALGEN" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_ecsee")

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://d4kpuhoifk46r"]
+
+[ext_resource type="PackedScene" uid="uid://br66n8y2o27dm" path="res://Meshes/crystal_octagon.blend" id="1_rqvvy"]
+[ext_resource type="Material" uid="uid://qtp6xbsitms2" path="res://Materials/crystal.tres" id="2_bvnw8"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rqvvy"]
+points = PackedVector3Array(-0.828413, 0.156715, -2.70006, 0.939937, 0.0329536, -2.25585, 0.942391, -0.0269177, -2.25759, -0.449649, -0.389374, 0.340727, -0.0896024, -0.956994, -2.58193, 0.0330422, 0.578843, 0.348631, 0.095215, 0.95791, -2.57657, 0.452536, -0.386576, 0.326952, 0.0961251, -0.0277138, -3.58208, -0.714425, 0.72054, -2.58962, 0.720538, -0.714424, -2.58962, -0.716381, -0.716381, -2.59234, 0.719279, 0.719279, -2.58787, 0.451377, 0.391686, 0.322008, -0.56223, 0.0920943, 0.313256, -0.943008, -0.0271325, -2.26237, -0.0268646, -0.632092, -0.0185271, 0.959303, -0.0892352, -2.57801, -0.442957, 0.449071, 0.192918, -0.0902047, 0.0338922, -3.58622, 0.580412, -0.0270096, 0.353915, -0.0892315, 0.959264, -2.57797, 0.0955798, -0.955576, -2.58047, 0.394473, -0.448478, 0.335727, -0.956981, -0.0896012, -2.58192, 0.0338922, -0.0902047, -3.58622, 0.0337911, 0.0960133, -3.57969, -0.682226, -0.682226, -2.12726, 0.688239, 0.688239, -2.18693, -0.752282, 0.637549, -2.49764, 0.957859, 0.0952101, -2.57652, -0.389385, -0.449662, 0.34078)
+
+[node name="crystal_octagon" instance=ExtResource("1_rqvvy")]
+
+[node name="KRISTALL ACHTECK" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_bvnw8")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="KRISTALL ACHTECK" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KRISTALL ACHTECK/StaticBody3D" index="0"]
+shape = SubResource("ConvexPolygonShape3D_rqvvy")

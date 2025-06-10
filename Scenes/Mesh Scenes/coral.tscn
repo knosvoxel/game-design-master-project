@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://bwkutyhc7dvwf"]
+
+[ext_resource type="PackedScene" uid="uid://bfj178e4x6p6" path="res://Meshes/coral.blend" id="1_330q2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7km6k"]
+albedo_color = Color(1, 0.490196, 0.196078, 1)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_dpigw"]
+points = PackedVector3Array(0.0727561, -2.65934, -4.12433, -3.62676, -2.56897, -6.77945, 0.206458, 3.56554, -4.80694, 2.49505, 0.193022, -4.61162, -3.18896, 0.498289, -3.82137, -0.66976, -0.925633, -0.207148, -3.29841, 0.388905, -6.99908, 0.425355, -2.0214, -6.4507, 1.19276, 0.388905, -0.207148, -0.231967, 3.67428, -4.36974, 0.753699, -0.925633, -0.207148, 2.37337, -0.548336, -4.43522, -0.450863, 1.26398, -0.207148, -1.10755, -0.0492744, 0.0124779, 0.86378, 0.935825, -0.0973351, -1.98377, -2.34956, -6.88858, -3.73684, -2.45958, -6.67032, 0.425355, 3.45616, -4.58868, 0.0545057, -2.55964, -3.59419, 0.206458, -1.91138, -6.56051, 2.43792, 0.398666, -4.39092, 0.534803, 1.26398, -0.0973351, -3.07888, 0.388905, -6.99908, 0.0669415, -2.4189, -5.78511, 0.25997, -2.5645, -3.90135, -3.12827, -0.118642, -3.90451, -3.45194, -0.0186089, -6.59542, 2.10568, -0.423155, -3.28864, -3.73684, -2.24017, -6.88858, -0.0130707, 3.67428, -4.80694, -0.888656, 0.607029, -0.0973351, 0.3658, -2.16731, -6.26144)
+
+[node name="coral" instance=ExtResource("1_330q2")]
+
+[node name="ICH HASSE DIESES OBJEKT" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_7km6k")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="ICH HASSE DIESES OBJEKT" index="0"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ICH HASSE DIESES OBJEKT/StaticBody3D" index="0"]
+shape = SubResource("ConvexPolygonShape3D_dpigw")

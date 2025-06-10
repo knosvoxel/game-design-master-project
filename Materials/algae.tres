@@ -1,0 +1,36 @@
+[gd_resource type="ShaderMaterial" load_steps=4 format=3 uid="uid://0ioi571r27x7"]
+
+[sub_resource type="Shader" id="Shader_dmyrx"]
+code = "shader_type spatial;
+render_mode cull_disabled;
+
+uniform vec3 albedo : source_color;
+
+uniform float displacement_strength = 0.05;
+
+uniform sampler2D noise : repeat_enable;
+uniform float height = 0.0;
+
+void vertex() {
+	VERTEX.z += sin(VERTEX.x + TIME) * displacement_strength * VERTEX.x;
+	VERTEX.x += sin(VERTEX.x + TIME) * displacement_strength * VERTEX.x;
+	
+	VERTEX.x += texture(noise, UV).x * height;
+}
+
+void fragment() {
+	ALBEDO = albedo;
+}"
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_2b7y4"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0evkf"]
+noise = SubResource("FastNoiseLite_2b7y4")
+
+[resource]
+render_priority = 0
+shader = SubResource("Shader_dmyrx")
+shader_parameter/albedo = Color(0, 0.435294, 0, 1)
+shader_parameter/displacement_strength = 0.2
+shader_parameter/noise = SubResource("NoiseTexture2D_0evkf")
+shader_parameter/height = 0.0

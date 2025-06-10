@@ -785,7 +785,7 @@ mesh = SubResource("CapsuleMesh_84jpd")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
 
 [node name="RotateableStatue" parent="." instance=ExtResource("18_4lh05")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34374, 3.23913, 25.7597)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34374, 4.62769, 25.7597)
 gravity_scale = 0.1
 
 [node name="PlacementAreaTest" type="Node3D" parent="." node_paths=PackedStringArray("placement_position", "area", "placeable_objects", "valid_objects")]

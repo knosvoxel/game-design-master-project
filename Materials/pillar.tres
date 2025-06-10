@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://bhxm2bv0fyx0o"]
 
-[ext_resource type="Shader" uid="uid://dnqen20wu0ue0" path="res://shaders/pillar.gdshader" id="1_q5w01"]
+[ext_resource type="Shader" uid="uid://dnqen20wu0ue0" path="res://Shaders/pillar.gdshader" id="1_q5w01"]
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
 offsets = PackedFloat32Array(0, 0.539735)

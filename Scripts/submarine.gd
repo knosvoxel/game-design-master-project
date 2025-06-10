@@ -4,6 +4,7 @@ class_name Submarine
 @onready var cam_pivot = %"Camera Pivot"
 @onready var beam = $TractorBeam
 @onready var holding_position = $HoldingPosition
+@onready var button_prompt = $"../ButtonPrompt"
 
 @export var acell := 100.0
 @export var damping := 4.0
@@ -13,7 +14,10 @@ class_name Submarine
 @export var liftable_distance_tolerance = 0.5
 
 @export var lights : Array[SpotLight3D]
+@export var unlocked_lights : Array[SpotLight3D]
 var current_light_state = 0
+
+@export var button_prompt_offset := Vector3.ZERO
 
 # MOVEMENT
 var movement_input := 0.0
@@ -42,6 +46,7 @@ func _ready():
 		light.visible = false
 	
 	beam.visible = false
+	button_prompt.visible = false
 
 
 func _process(delta):
@@ -61,6 +66,8 @@ func _process(delta):
 		held_liftable.rotation = rotation
 	
 		lift_progress += delta
+		
+		button_prompt.visible = false
 
 
 func _unhandled_input(event : InputEvent) -> void:
@@ -69,13 +76,13 @@ func _unhandled_input(event : InputEvent) -> void:
 			
 	if event.is_action_pressed("light_switch"):
 		if current_light_state - 1 != -1:
-			lights[current_light_state - 1].visible = false
+			unlocked_lights[current_light_state - 1].visible = false
 		
-		var new_light_state = (current_light_state + 1) % (lights.size() + 1)
+		var new_light_state = (current_light_state + 1) % (unlocked_lights.size() + 1)
 		current_light_state = new_light_state
 		
 		if current_light_state - 1 != -1:
-			lights[current_light_state - 1].visible = true
+			unlocked_lights[current_light_state - 1].visible = true
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
@@ -114,6 +121,7 @@ func _find_closest_interactable() -> void:
 	if closest_interactable:
 		closest_interactable.mesh.set_layer_mask_value(6, false)
 		closest_interactable = null
+		button_prompt.visible = false
 	
 	if interactables_in_range.is_empty(): return
 	
@@ -129,7 +137,8 @@ func _find_closest_interactable() -> void:
 	if closest_this_frame:
 		closest_interactable = closest_this_frame
 		closest_interactable.mesh.set_layer_mask_value(6, true)
-
+		button_prompt.visible = true
+		button_prompt.global_position = closest_interactable.position + button_prompt_offset
 
 func _interact() -> void:
 	if !closest_interactable: return
@@ -161,3 +170,6 @@ func _on_interaction_box_body_entered(body):
 func _on_interaction_box_body_exited(body):
 	if body is Interactable && interactables_in_range.has(body):
 		interactables_in_range.erase(body)
+
+func unlock_lens(type : Unlocks.LensType):
+	unlocked_lights.push_back(lights[int(type) + 1])

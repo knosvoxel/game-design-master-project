@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=13 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="PackedScene" uid="uid://bfo860tukiq0l" path="res://Scenes/temp_window.tscn" id="2_74qfh"]
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scripts/tractor_beam.gd" id="3_ue3ij"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
+[ext_resource type="Texture2D" uid="uid://bncfji6kj6wi8" path="res://Textures/InputPrompts/keyboard_e_outline.png" id="6_a07w3"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_74qfh"]
 height = 1.0
@@ -24,6 +25,7 @@ height = 5.66309
 [sub_resource type="CylinderMesh" id="CylinderMesh_ue3ij"]
 bottom_radius = 0.05
 height = 0.01
+rings = 0
 cap_top = false
 cap_bottom = false
 
@@ -37,6 +39,7 @@ unique_name_in_owner = true
 transform = Transform3D(-4.37114e-08, 0.34202, -0.939693, 0, 0.939693, 0.34202, 1, 1.49502e-08, -4.10753e-08, 0, 0, 0)
 script = ExtResource("4_ue3ij")
 mouse_sensitivity = 0.002
+scroll_add_amount = 0.2
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
 transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
@@ -46,7 +49,8 @@ spring_length = 7.5
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D"]
 unique_name_in_owner = true
 
-[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights")]
+[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "unlocked_lights")]
+unique_name_in_owner = true
 transform = Transform3D(1, -0.000806392, 0.000502227, 0.000806608, 1, -0.000440395, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 15
@@ -57,6 +61,7 @@ script = ExtResource("2_je60v")
 acell = 200.0
 damping = 1.5
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
+unlocked_lights = [NodePath("Lights/WhiteLight")]
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Model" type="Node3D" parent="Submarine"]
@@ -89,7 +94,7 @@ shape = SubResource("CapsuleShape3D_ue3ij")
 
 [node name="TractorBeam" type="RayCast3D" parent="Submarine"]
 transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.2468, -3.37656e-08, -2.91038e-11)
-target_position = Vector3(0, -5, 0)
+target_position = Vector3(0, -10, 0)
 collision_mask = 8
 script = ExtResource("3_ue3ij")
 
@@ -117,7 +122,7 @@ spot_angle = 23.0369
 [node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.148053)
 light_energy = 10.0
-light_cull_mask = 4294967281
+light_cull_mask = 4294967265
 spot_range = 12.6087
 spot_angle = 23.0369
 
@@ -125,7 +130,7 @@ spot_angle = 23.0369
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16198, -0.176692)
 light_color = Color(0, 0, 1, 1)
 light_energy = 10.0
-light_cull_mask = 4294967289
+light_cull_mask = 4294967273
 spot_range = 12.6087
 spot_angle = 23.0369
 
@@ -133,12 +138,19 @@ spot_angle = 23.0369
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, -0.503981)
 light_color = Color(0, 1, 0, 1)
 light_energy = 10.0
-light_cull_mask = 4294967285
+light_cull_mask = 4294967269
 spot_range = 12.6087
 spot_angle = 23.0369
 
-[node name="HoldingPosition" type="Node3D" parent="Submarine"]
+[node name="HoldingPosition" type="Marker3D" parent="Submarine"]
 transform = Transform3D(-4.37452e-08, -1, 0, 1, -4.3675e-08, 2.91038e-11, 0, 0, 1, 6.02385, 1.30929e-07, 2.32831e-10)
+
+[node name="ButtonPrompt" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44413, 4.49377, 30.3023)
+pixel_size = 0.015
+billboard = 1
+no_depth_test = true
+texture = ExtResource("6_a07w3")
 
 [connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_exited"]

@@ -24,6 +24,7 @@ height = 5.66309
 [sub_resource type="CylinderMesh" id="CylinderMesh_ue3ij"]
 bottom_radius = 0.05
 height = 0.01
+rings = 0
 cap_top = false
 cap_bottom = false
 
@@ -119,7 +120,7 @@ spot_angle = 23.0369
 [node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.148053)
 light_energy = 10.0
-light_cull_mask = 4294967281
+light_cull_mask = 4294967265
 spot_range = 12.6087
 spot_angle = 23.0369
 
@@ -127,7 +128,7 @@ spot_angle = 23.0369
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16198, -0.176692)
 light_color = Color(0, 0, 1, 1)
 light_energy = 10.0
-light_cull_mask = 4294967289
+light_cull_mask = 4294967273
 spot_range = 12.6087
 spot_angle = 23.0369
 
@@ -135,7 +136,7 @@ spot_angle = 23.0369
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, -0.503981)
 light_color = Color(0, 1, 0, 1)
 light_energy = 10.0
-light_cull_mask = 4294967285
+light_cull_mask = 4294967269
 spot_range = 12.6087
 spot_angle = 23.0369
 

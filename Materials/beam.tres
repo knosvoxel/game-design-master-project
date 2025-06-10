@@ -23,4 +23,4 @@ shader_parameter/num_loops = 7
 shader_parameter/noise = SubResource("NoiseTexture2D_06kok")
 shader_parameter/noise_impact = 0.0
 shader_parameter/noise_time_scale = 0.2
-shader_parameter/noise_displacement_scale = 0.2
+shader_parameter/noise_displacement_scale = 0.26

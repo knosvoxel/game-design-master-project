@@ -11,6 +11,12 @@ extends Node3D
 
 @export_flags_2d_render var visual_layer := 4
 
+func _ready():
+	if !ray_material:
+		printerr("Laser '", self.name, "' has no attached ray_material")
+	if !laser_destinations:
+		printerr("Laser '", self.name, "' has no valid target destinations")
+
 func _physics_process(delta):
 	var space_state = get_world_3d().direct_space_state
 	

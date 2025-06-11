@@ -16,6 +16,11 @@ var placed_object : Liftable
 func _ready():
 	area.connect("body_entered", _on_body_entered)
 	area.connect("body_exited", _on_body_exited)
+	
+	if placeable_objects.size() == 0:
+		printerr("Placement Area '", self.name, "' doesn't accept any placeable objects")
+	if valid_objects.size() == 0:
+		printerr("Placement Area '", self.name, "' doesn't accept any valid objects")
 
 func _process(delta):
 	if placed_object:

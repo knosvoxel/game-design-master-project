@@ -17,7 +17,10 @@ var target_angle := 0.0
 var rotation_progress := 0.0
 
 func _ready():
-	connected_button.connect("on_pressed", _on_button_pressed)
+	if connected_button:
+		connected_button.connect("on_pressed", _on_button_pressed)
+	else:
+		printerr("No connected button attached to gate '", self.name, "'")
 
 func _process(delta):
 	if rotating:

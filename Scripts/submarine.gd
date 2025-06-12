@@ -138,7 +138,7 @@ func _find_closest_interactable() -> void:
 		closest_interactable = closest_this_frame
 		closest_interactable.mesh.set_layer_mask_value(6, true)
 		button_prompt.visible = true
-		button_prompt.global_position = closest_interactable.position + button_prompt_offset
+		button_prompt.global_position = closest_interactable.global_position + button_prompt_offset
 
 func _interact() -> void:
 	if !closest_interactable: return

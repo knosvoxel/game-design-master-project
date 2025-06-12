@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=15 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="PackedScene" uid="uid://bfo860tukiq0l" path="res://Scenes/temp_window.tscn" id="2_74qfh"]
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
 [ext_resource type="Texture2D" uid="uid://bncfji6kj6wi8" path="res://Textures/InputPrompts/keyboard_e_outline.png" id="6_a07w3"]
+[ext_resource type="Material" uid="uid://mkcfbdbe2khg" path="res://Materials/godrays.tres" id="7_s8co7"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_74qfh"]
 height = 1.0
@@ -31,6 +32,15 @@ cap_bottom = false
 
 [sub_resource type="BoxMesh" id="BoxMesh_je60v"]
 size = Vector3(0.2, 0.2, 2)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wqqa5"]
+material = ExtResource("7_s8co7")
+top_radius = 0.1
+bottom_radius = 10.505
+height = 12.5
+radial_segments = 32
+cap_top = false
+cap_bottom = false
 
 [node name="Submarine" type="Node3D"]
 
@@ -115,16 +125,16 @@ skeleton = NodePath("../../..")
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.475341)
 light_color = Color(1, 0, 0, 1)
 light_energy = 10.0
-light_cull_mask = 4294967283
+light_cull_mask = 4294967267
 spot_range = 12.6087
 spot_angle = 50.0
 
 [node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
-transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16199, 0.148053)
+transform = Transform3D(-4.37114e-08, 0.258819, -0.965926, 0, 0.965926, 0.258819, 1, 1.13133e-08, -4.2222e-08, 2.24972, 1.16199, 0.148053)
 light_energy = 10.0
 light_cull_mask = 4294967265
-spot_range = 12.6087
-spot_angle = 50.0
+spot_range = 15.0
+spot_angle = 34.15
 
 [node name="BlueLight" type="SpotLight3D" parent="Submarine/Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.24972, 1.16198, -0.176692)
@@ -142,14 +152,22 @@ light_cull_mask = 4294967269
 spot_range = 12.6087
 spot_angle = 50.0
 
+[node name="Godray4" type="MeshInstance3D" parent="Submarine/Lights"]
+transform = Transform3D(0.258819, -0.965926, -5.23869e-10, 0.965926, 0.258819, -2.03727e-10, 2.81121e-10, 7.53263e-11, 1, 8.14362, -0.424096, 0.128406)
+visible = false
+layers = 16
+mesh = SubResource("CylinderMesh_wqqa5")
+skeleton = NodePath("../../..")
+
 [node name="HoldingPosition" type="Marker3D" parent="Submarine"]
 transform = Transform3D(-4.37452e-08, -1, 0, 1, -4.3675e-08, 2.91038e-11, 0, 0, 1, 6.02385, 1.30929e-07, 2.32831e-10)
 
 [node name="ButtonPrompt" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44413, 4.49377, 30.3023)
-pixel_size = 0.015
+pixel_size = 0.002
 billboard = 1
 no_depth_test = true
+fixed_size = true
 texture = ExtResource("6_a07w3")
 
 [connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]

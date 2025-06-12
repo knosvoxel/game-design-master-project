@@ -10,6 +10,8 @@ var valid_placement := false
 @export var start_frozen := false
 
 func _ready():
+	self.freeze_mode = 0
+	
 	if start_frozen:
 		self.freeze = true
 
@@ -27,4 +29,5 @@ func let_go():
 
 func placed_correctly():
 	set_collision_layer_value(4, false)
+	self.freeze = true
 	lock()

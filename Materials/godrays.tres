@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://mkcfbdbe2khg"]
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://mkcfbdbe2khg"]
 
 [ext_resource type="Shader" uid="uid://bpfm6qhopqw3n" path="res://Shaders/godrays.gdshader" id="1_kiobe"]
 
@@ -9,7 +9,12 @@ colors = PackedColorArray(1, 1, 1, 1, 0.0177324, 0.0177324, 0.0177324, 1, 0, 0, 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_710ad"]
 gradient = SubResource("Gradient_pjof7")
 
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_kiobe"]
+frequency = 0.0021
+
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37062"]
+seamless = true
+noise = SubResource("FastNoiseLite_kiobe")
 
 [resource]
 render_priority = 0

@@ -14,6 +14,7 @@ class_name Submarine
 @export var liftable_distance_tolerance = 0.5
 
 @export var lights : Array[SpotLight3D]
+@export var light_cones : Array[MeshInstance3D]
 @export var unlocked_lights : Array[SpotLight3D]
 var current_light_state = 0
 
@@ -44,6 +45,9 @@ func _ready():
 	
 	for light in lights:
 		light.visible = false
+	
+	for light_cone in light_cones:
+		light_cone.visible = false
 	
 	beam.visible = false
 	button_prompt.visible = false
@@ -77,12 +81,14 @@ func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("light_switch"):
 		if current_light_state - 1 != -1:
 			unlocked_lights[current_light_state - 1].visible = false
+			light_cones[current_light_state - 1].visible = false
 		
 		var new_light_state = (current_light_state + 1) % (unlocked_lights.size() + 1)
 		current_light_state = new_light_state
 		
 		if current_light_state - 1 != -1:
 			unlocked_lights[current_light_state - 1].visible = true
+			light_cones[current_light_state - 1].visible = true
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:

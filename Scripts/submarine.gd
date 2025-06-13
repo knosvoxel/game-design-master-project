@@ -162,6 +162,7 @@ func _interact() -> void:
 		lift_progress = 0.0
 		closest_interactable.interact()
 		closest_interactable.lifted()
+		beam.update_beam(closest_interactable)
 		beam.visible = true
 	# Interactables
 	else:

@@ -17,6 +17,7 @@ var valid_placement := false
 var expected_position := Vector3.ZERO
 
 @export var start_frozen := false
+var initial_lift := false
 
 func _ready():
 	if start_frozen:
@@ -45,6 +46,10 @@ func _integrate_forces(state):
 		state.transform = new_transform
 
 func lifted():
+	if start_frozen && !initial_lift:
+		self.freeze = false
+		initial_lift = true
+		
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	held_by_submarine = true

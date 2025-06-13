@@ -28,7 +28,7 @@ func _ready():
 	rotateable.rotation_duration = rotation_duration
 	
 
-func _process(delta):
+func _physics_process(delta):
 	if fmod(floor(rad_to_deg(rotateable.mesh.rotation.y)), 360) == expected_rotation:
 		correct_rotation = true
 	else:

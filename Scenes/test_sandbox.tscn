@@ -753,7 +753,7 @@ collision_mask = 9
 script = ExtResource("12_mlett")
 mesh = NodePath("Mesh")
 
-[node name="Mesh" type="MeshInstance3D" parent="TestInteract"]
+[node name="Mesh" type="MeshInstance3D" parent="TestInteract" groups=["Interactable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115282, 0.300326)
 mesh = SubResource("CylinderMesh_3gayg")
 
@@ -771,7 +771,7 @@ freeze_mode = 1
 script = ExtResource("13_wxadp")
 mesh = NodePath("Mesh")
 
-[node name="Mesh" type="MeshInstance3D" parent="LiftableTest"]
+[node name="Mesh" type="MeshInstance3D" parent="LiftableTest" groups=["Interactable"]]
 transform = Transform3D(0.3, 0, 0, 0, 0.3, 0, 0, 0, 0.3, 0, 0, 0)
 mesh = SubResource("ArrayMesh_4yaau")
 skeleton = NodePath("")
@@ -797,7 +797,7 @@ layers = 8
 mesh = SubResource("CapsuleMesh_84jpd")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/ProofOfConcept/Environment/Rocks/rock46")
 
-[node name="RotateableStatue" parent="." instance=ExtResource("18_4lh05")]
+[node name="RotateableStatue" parent="." groups=["Interactable"] instance=ExtResource("18_4lh05")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34374, 4.62769, 25.7597)
 gravity_scale = 0.1
 
@@ -835,7 +835,7 @@ mesh = NodePath("Mesh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115282, 0.300326)
 mesh = SubResource("CylinderMesh_fjxwk")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="TestButton"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TestButton" groups=["Interactable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.3)
 shape = SubResource("ConvexPolygonShape3D_mlett")
 
@@ -843,7 +843,7 @@ shape = SubResource("ConvexPolygonShape3D_mlett")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8217, 2.81874, 39.7483)
 connected_button = NodePath("../TestButton")
 
-[node name="lens_unlock" parent="." instance=ExtResource("21_fjxwk")]
+[node name="lens_unlock" parent="." groups=["Interactable"] instance=ExtResource("21_fjxwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96693, 3.36439, 34.2393)
 
 [node name="Laser" type="Marker3D" parent="." node_paths=PackedStringArray("laser_destinations")]

@@ -27,7 +27,7 @@ window/stretch/mode="canvas_items"
 
 [global_group]
 
-Chair=""
+Interactable=""
 
 [input]
 

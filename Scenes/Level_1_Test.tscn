@@ -968,8 +968,8 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
-start_frozen = true
 mesh = NodePath("Mesh")
+start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest"]
 transform = Transform3D(0.555, 0, 0, 0, 0.207484, 0.514757, 0, -0.514757, 0.207484, 0, 0.297445, -0.737944)
@@ -988,8 +988,8 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
-start_frozen = true
 mesh = NodePath("Mesh")
+start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest2"]
 transform = Transform3D(0.465, 0, 0, 0, 0.137411, -0.444233, 0, 0.444233, 0.137411, -0.225347, -0.521429, 1.10849)
@@ -1008,8 +1008,8 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
-start_frozen = true
 mesh = NodePath("Mesh")
+start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest3"]
 transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, 0, 0, 0.648074)
@@ -1028,8 +1028,8 @@ mass = 0.5
 gravity_scale = 0.1
 freeze_mode = 1
 script = ExtResource("13_35n77")
-start_frozen = true
 mesh = NodePath("Mesh")
+start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/LiftableTest4"]
 transform = Transform3D(0.5, 0, 0, 0, 0.476719, 0.150794, 0, -0.150794, 0.476719, -0.00889134, -0.192325, -0.608016)

@@ -1,5 +1,11 @@
-extends Interactable
+extends RigidBody3D
 class_name Liftable
+
+## Set this to interactable's own mesh, used for highlight outlines
+@export var mesh : MeshInstance3D
+
+## if "locked" is true object doesn't react to input
+@export var locked := false
 
 var held_by_submarine := false
 var in_placement_area := false
@@ -7,21 +13,44 @@ var hovered_placement_area : PlacementArea
 
 var valid_placement := false
 
+# used when held
+var expected_position := Vector3.ZERO
+
 @export var start_frozen := false
 
 func _ready():
-	self.freeze_mode = 0
-	
 	if start_frozen:
 		self.freeze = true
+	if !mesh:
+		printerr("No mesh attached to interactable '", self.name, "'")
+		
+	add_to_group("Interactable")
+
+func enable_collision():
+	set_collision_mask_value(3, true)
+
+func disable_collision():
+	set_collision_mask_value(3, false)
+	
+func lock():
+	locked = true
+
+func unlock():
+	locked = false
+
+func _integrate_forces(state):
+	if held_by_submarine:
+		var new_transform = state.transform
+		new_transform.origin = expected_position
+		state.transform = new_transform
 
 func lifted():
-	self.freeze = true
+	linear_velocity = Vector3.ZERO
+	angular_velocity = Vector3.ZERO
 	held_by_submarine = true
 	valid_placement = false
 
 func let_go():
-	self.freeze = false
 	held_by_submarine = false
 	
 	if in_placement_area:

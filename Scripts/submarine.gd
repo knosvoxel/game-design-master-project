@@ -29,15 +29,13 @@ var rot_x := 0.0
 var rot_y := 0.0
 var steer_mult = 1.0
 
-var closest_interactable : Interactable
-var interactables_in_range : Array[Interactable]
+var closest_object : CollisionObject3D
+var objects_in_range : Array[CollisionObject3D]
 
-#var interact_held := false
-#var liftable_on_beam := false
 var held_liftable : Liftable
-var starting_pos_lift 
-var starting_rot_lift
-var lift_progress = 0.0
+var starting_pos_lift : Vector3
+var starting_rot_lift : Vector3
+var lift_progress := 0.0
 @export var lift_duration := 1.0
 
 func _ready():
@@ -53,21 +51,27 @@ func _ready():
 	button_prompt.visible = false
 
 
-func _process(delta):
+func _physics_process(delta):
 	cam_pivot.global_position = global_position
 	
-	_find_closest_interactable()
+	_find_closest_object()
 	
 	if held_liftable:
 		beam.update_beam(held_liftable)
 		
 		var lift_state = lift_progress / lift_duration
 		if lift_state <= 1.0:
-			held_liftable.global_position = lerp(starting_pos_lift, holding_position.global_position, lift_state)
-			held_liftable.rotation = lerp(starting_rot_lift, held_liftable.rotation, lift_state)
+			held_liftable.expected_position = lerp(starting_pos_lift, holding_position.global_position, lift_state)
+			
+			var start_quat = Quaternion.from_euler(starting_rot_lift)
+			var target_quat = Quaternion.from_euler(rotation)
+			
+			var interpolated_quat = start_quat.slerp(target_quat, lift_state)
+			
+			held_liftable.rotation = interpolated_quat.get_euler()
 		else:
-			held_liftable.global_position = holding_position.global_position
-		held_liftable.rotation = rotation
+			held_liftable.expected_position = holding_position.global_position
+			held_liftable.rotation = rotation
 	
 		lift_progress += delta
 		
@@ -122,32 +126,32 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	state.set_linear_velocity(current_velocity * damp_factor)
 
 
-func _find_closest_interactable() -> void:
+func _find_closest_object() -> void:
 	if held_liftable: return
-	if closest_interactable:
-		closest_interactable.mesh.set_layer_mask_value(6, false)
-		closest_interactable = null
+	if closest_object:
+		closest_object.mesh.set_layer_mask_value(6, false)
+		closest_object = null
 		button_prompt.visible = false
 	
-	if interactables_in_range.is_empty(): return
+	if objects_in_range.is_empty(): return
 	
 	var closest_dist = INF
-	var closest_this_frame : Interactable
+	var closest_this_frame : CollisionObject3D
 		
-	for interactable : Interactable in interactables_in_range:
-		var dist_to_interactable = interactable.global_position.distance_to(global_position)
+	for object : CollisionObject3D in objects_in_range:
+		var dist_to_interactable = object.global_position.distance_to(global_position)
 		if dist_to_interactable < closest_dist:
 			closest_dist = dist_to_interactable
-			closest_this_frame = interactable
+			closest_this_frame = object
 			
 	if closest_this_frame:
-		closest_interactable = closest_this_frame
-		closest_interactable.mesh.set_layer_mask_value(6, true)
+		closest_object = closest_this_frame
+		closest_object.mesh.set_layer_mask_value(6, true)
 		button_prompt.visible = true
-		button_prompt.global_position = closest_interactable.global_position + button_prompt_offset
+		button_prompt.global_position = closest_object.global_position + button_prompt_offset
 
 func _interact() -> void:
-	if !closest_interactable: return
+	if !closest_object: return
 	
 	# Liftables
 	if held_liftable:
@@ -155,28 +159,28 @@ func _interact() -> void:
 		held_liftable = null
 		beam.visible = false
 		return
-	if closest_interactable is Liftable and closest_interactable.locked == false:
-		held_liftable = closest_interactable
-		starting_pos_lift = closest_interactable.global_position
-		starting_rot_lift = closest_interactable.rotation
+	if closest_object is Liftable and closest_object.locked == false:
+		held_liftable = closest_object
+		starting_pos_lift = closest_object.global_position
+		starting_rot_lift = closest_object.rotation
 		lift_progress = 0.0
-		closest_interactable.interact()
-		closest_interactable.lifted()
-		beam.update_beam(closest_interactable)
+		closest_object.lifted()
+		closest_object.expected_position = starting_pos_lift
+		beam.update_beam(closest_object)
 		beam.visible = true
 	# Interactables
 	else:
-		closest_interactable.interact()
+		closest_object.interact()
 
 
 func _on_interaction_box_body_entered(body):
-	if body is Interactable:
-		interactables_in_range.append(body)
+	if body.is_in_group("Interactable"):
+		objects_in_range.append(body)
 
 
 func _on_interaction_box_body_exited(body):
-	if body is Interactable && interactables_in_range.has(body):
-		interactables_in_range.erase(body)
+	if body.is_in_group("Interactable") && objects_in_range.has(body):
+		objects_in_range.erase(body)
 
 func unlock_lens(type : Unlocks.LensType):
 	unlocked_lights.push_back(lights[int(type) + 1])

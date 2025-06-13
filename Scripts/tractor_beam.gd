@@ -4,7 +4,6 @@ extends Node3D
 
 func update_beam(liftable : Liftable):
 	look_at(liftable.global_position, Vector3.UP)
-	#rotate_z(deg_to_rad(-90))
 	var rot = Transform3D(Basis(Vector3(1, 0, 0), deg_to_rad(90)), Vector3.ZERO)
 	global_transform *= rot
 

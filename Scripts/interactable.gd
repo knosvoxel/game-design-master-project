@@ -1,4 +1,4 @@
-extends CollisionObject3D
+extends StaticBody3D
 class_name Interactable
 
 ## Set this to interactable's own mesh, used for highlight outlines
@@ -10,6 +10,8 @@ class_name Interactable
 func _ready():
 	if !mesh:
 		printerr("No mesh attached to interactable '", self.name, "'")
+	
+	add_to_group("Interactable")
 
 func interact():
 	pass

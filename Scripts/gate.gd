@@ -1,7 +1,10 @@
 extends Node3D
 
 @onready var mesh = $fence_gate
-@export var connected_button : InteractableButton
+## node that emits a signal to activate the gate
+@export var activator : Node3D
+## look for activator's emitted signal name at activator: Node -> Signals
+@export var activator_signal_name : String
 
 ## rotation in degrees
 @export var angle_addition := 90.0
@@ -17,10 +20,10 @@ var target_angle := 0.0
 var rotation_progress := 0.0
 
 func _ready():
-	if connected_button:
-		connected_button.connect("on_pressed", _on_button_pressed)
+	if activator:
+		activator.connect(activator_signal_name, _on_activation)
 	else:
-		printerr("No connected button attached to gate '", self.name, "'")
+		printerr("No connected activator attached to gate '", self.name, "'")
 
 func _process(delta):
 	if rotating:
@@ -38,8 +41,10 @@ func _process(delta):
 			
 		rotation_progress += delta
 
-func _on_button_pressed():
+func _on_activation():
 	if rotation_happened: return
+	
+	rotation_happened = true
 	rotation_progress = 0.0
 	
 	var startoff_angle_deg = mesh.rotation_degrees.y

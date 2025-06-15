@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=97 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -27,6 +27,7 @@
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="26_l5h5e"]
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="27_ywofw"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Scripts/fish.gdshader" id="28_l5h5e"]
+[ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
 sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
@@ -1131,9 +1132,10 @@ mesh = SubResource("CylinderMesh_fjxwk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.3)
 shape = SubResource("ConvexPolygonShape3D_mlett")
 
-[node name="fence_gate" parent="." node_paths=PackedStringArray("connected_button") instance=ExtResource("20_qgxqc")]
+[node name="fence_gate" parent="." node_paths=PackedStringArray("activator") instance=ExtResource("20_qgxqc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8217, 2.81874, 39.7483)
-connected_button = NodePath("../TestButton")
+activator = NodePath("../TestButton")
+activator_signal_name = "on_pressed"
 
 [node name="lens_unlock" parent="." groups=["Interactable"] instance=ExtResource("21_fjxwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96693, 3.36439, 34.2393)
@@ -1222,3 +1224,11 @@ script = ExtResource("27_ywofw")
 capsule_radius = 10.0
 capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_sdkm8")
+
+[node name="fence_gate2" parent="." node_paths=PackedStringArray("activator") instance=ExtResource("20_qgxqc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96235, 2.81874, 39.7483)
+activator = NodePath("../Rotateable")
+activator_signal_name = "correct_rotation_hit"
+
+[node name="Rotateable" parent="." instance=ExtResource("28_ywofw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.71127, 3.35768, 35.2193)

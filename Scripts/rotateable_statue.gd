@@ -1,5 +1,7 @@
 extends Liftable
 
+signal correct_rotation_hit
+
 @onready var rotateable = $Rotateable
 
 ## if ture: object can't be lifted
@@ -31,6 +33,7 @@ func _ready():
 func _physics_process(delta):
 	if fmod(floor(rad_to_deg(rotateable.mesh.rotation.y)), 360) == expected_rotation:
 		correct_rotation = true
+		emit_signal("correct_rotation_hit")
 	else:
 		correct_rotation = false
 

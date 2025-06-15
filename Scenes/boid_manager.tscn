@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1kt7kvd5s5p"]
+
+[ext_resource type="Script" uid="uid://c287th0m56tpa" path="res://Scripts/boid_manager.gd" id="1_lof2b"]
+
+[node name="BoidManager" type="Node3D"]
+script = ExtResource("1_lof2b")
+num_of_boids = 500

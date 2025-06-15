@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3 uid="uid://bv6qn84snr887"]
+
+[ext_resource type="PackedScene" uid="uid://b22enr6fyaxo8" path="res://Scenes/fish.tscn" id="1_ejp8w"]
+[ext_resource type="Script" uid="uid://dqhnnxyjspky2" path="res://Scripts/boid.gd" id="1_hcdi3"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hcdi3"]
+radius = 1.5
+
+[node name="Boid" type="Node3D"]
+script = ExtResource("1_hcdi3")
+COLLIDER_IMPACT_WEIGHT = 1.0
+MAX_SPEED = 8.0
+MIN_SPEED = 5.0
+ROTATION_SPEED = 8.0
+
+[node name="Fish" parent="." instance=ExtResource("1_ejp8w")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 64
+collision_mask = 69
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("SphereShape3D_hcdi3")
+
+[connection signal="area_entered" from="Area3D" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="Area3D" to="." method="_on_area_3d_area_exited"]
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

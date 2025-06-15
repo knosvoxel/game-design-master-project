@@ -1290,7 +1290,6 @@ transform = Transform3D(1, 0, 0, 0, 0.916181, -0.400765, 0, 0.400765, 0.916181, 
 
 [node name="lens_unlock" parent="Environment_Rocks/Second_Part" instance=ExtResource("27_ih1iq")]
 transform = Transform3D(-4.37114e-08, -1, 2.98023e-08, 0.916181, -2.50157e-08, -0.400765, 0.400765, -1.09426e-08, 0.916181, 53.3596, 1.83369, 3.15889)
-lens_to_unlock = 1
 
 [node name="pillar" parent="Environment_Rocks/Second_Part" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 53.1997, -3.53969, 0.820148)
@@ -1629,7 +1628,7 @@ transform = Transform3D(-3.87076, 0, 3.00453, 1.20411, 4.48929, 1.55127, -2.7526
 
 [node name="lens_unlock" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("27_ih1iq")]
 transform = Transform3D(-4.37114e-08, -1, 0, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 8.01895, -18.3996)
-lens_to_unlock = 2
+lens_to_unlock = 1
 
 [node name="fence_gate" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.2251e-08, 7.94521e-08, 2, 0.80153, 2.74854, -1.95727e-08, -1.83236, 1.20229, -8.74228e-08, 303.272, 14.0565, -43.7312)

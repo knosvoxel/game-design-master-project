@@ -130,8 +130,9 @@ func _find_closest_object() -> void:
 	if held_liftable: return
 	if closest_object:
 		closest_object.mesh.set_layer_mask_value(6, false)
-		closest_object = null
-		button_prompt.visible = false
+
+	closest_object = null
+	button_prompt.visible = false
 	
 	if objects_in_range.is_empty(): return
 	

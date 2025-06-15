@@ -199,7 +199,7 @@ acell = 200.0
 damping = 1.5
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
 light_cones = [NodePath("Lights/LightConeWhite"), NodePath("Lights/LightConeRed"), NodePath("Lights/LightConeGreen"), NodePath("Lights/LightConeBlue")]
-unlocked_lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/GreenLight")]
+unlocked_lights = [NodePath("Lights/WhiteLight")]
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Model" type="Node3D" parent="Submarine"]

@@ -1,8 +1,9 @@
-[gd_scene load_steps=97 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=95 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
 [ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_nkwuv"]
+[ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="2_ywofw"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="4_4lh05"]
 [ext_resource type="PackedScene" uid="uid://bp54dc6jtcdet" path="res://Scenes/Mesh Scenes/rock.tscn" id="4_nkwuv"]
 [ext_resource type="Material" uid="uid://baomvdty1v0bg" path="res://Materials/floor.tres" id="5_7pm4n"]
@@ -28,26 +29,6 @@
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="27_ywofw"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Scripts/fish.gdshader" id="28_l5h5e"]
 [ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
-
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7pm4n"]
-sky_top_color = Color(0.16553, 0.403994, 0.515848, 1)
-sky_horizon_color = Color(0.151639, 0.300213, 0.411885, 1)
-sky_curve = 0.243675
-sky_energy_multiplier = 2.0
-sun_angle_max = 60.0
-
-[sub_resource type="Sky" id="Sky_wxadp"]
-sky_material = SubResource("ProceduralSkyMaterial_7pm4n")
-
-[sub_resource type="Environment" id="Environment_ci81j"]
-background_mode = 2
-sky = SubResource("Sky_wxadp")
-tonemap_mode = 2
-glow_enabled = true
-volumetric_fog_density = 0.4107
-adjustment_enabled = true
-adjustment_contrast = 1.4
-adjustment_saturation = 1.2
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -593,7 +574,7 @@ buffer = PackedFloat32Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 script = ExtResource("1_4yaau")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_ci81j")
+environment = ExtResource("2_ywofw")
 
 [node name="HighlightOutlines" type="Node3D" parent="."]
 
@@ -637,6 +618,7 @@ mesh = SubResource("QuadMesh_3gayg")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+light_color = Color(0.546815, 0.866636, 0.868649, 1)
 light_cull_mask = 4294967293
 shadow_enabled = true
 directional_shadow_max_distance = 250.0

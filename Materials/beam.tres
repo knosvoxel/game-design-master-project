@@ -12,11 +12,11 @@ noise = SubResource("FastNoiseLite_i44tu")
 [resource]
 render_priority = 0
 shader = ExtResource("1_i44tu")
-shader_parameter/albedo = Color(0.247059, 0.556863, 0.662745, 1)
-shader_parameter/dark_albedo = Color(0.247059, 0.556863, 0.662745, 1)
+shader_parameter/albedo = Color(0.239216, 0.580392, 0.52549, 1)
+shader_parameter/dark_albedo = Color(0.133333, 0.360784, 0.352941, 1)
 shader_parameter/time_scale = 0.7
-shader_parameter/emission = Color(0.21595, 0.503468, 0.601257, 1)
-shader_parameter/dark_emission = Color(0.135418, 0.348121, 0.419924, 1)
+shader_parameter/emission = Color(0.148207, 0.392368, 0.383933, 1)
+shader_parameter/dark_emission = Color(0.115531, 0.322544, 0.315418, 1)
 shader_parameter/loop_thickness = 0.05
 shader_parameter/emission_energy = 2.01
 shader_parameter/num_loops = 7

@@ -4,13 +4,14 @@
 [ext_resource type="Shader" uid="uid://botu7ow3y2j11" path="res://Shaders/rock.gdshader" id="2_nkdh0"]
 
 [sub_resource type="Gradient" id="Gradient_tfacy"]
-offsets = PackedFloat32Array(0, 0.52649)
-colors = PackedColorArray(0.703808, 0.703808, 0.703808, 1, 1, 1, 1, 1)
+colors = PackedColorArray(0.707967, 0.707967, 0.707967, 1, 1, 1, 1, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_ets0l"]
 frequency = 0.0213
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_q3xyb"]
+width = 256
+height = 256
 seamless = true
 color_ramp = SubResource("Gradient_tfacy")
 noise = SubResource("FastNoiseLite_ets0l")
@@ -19,19 +20,21 @@ noise = SubResource("FastNoiseLite_ets0l")
 frequency = 0.0213
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ag7ui"]
+width = 256
+height = 256
 seamless = true
 as_normal_map = true
 noise = SubResource("FastNoiseLite_ytsgf")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_b7whx"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_52xda"]
 render_priority = 0
 shader = ExtResource("2_nkdh0")
 shader_parameter/albedo = Color(0.567666, 0.613579, 0.556927, 1)
 shader_parameter/texture_albedo = SubResource("NoiseTexture2D_q3xyb")
 shader_parameter/point_size = 0.0
-shader_parameter/roughness = 0.503
+shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_ag7ui")
-shader_parameter/normal_scale = 0.723001
+shader_parameter/normal_scale = 0.0
 shader_parameter/uv1_blend_sharpness = 1.0
 shader_parameter/uv1_scale = Vector3(0.003, 0.003, 0.003)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
@@ -42,7 +45,7 @@ points = PackedVector3Array(75.6255, -23.1942, -243.484, -135.921, 69.5916, -23.
 [node name="rock_2" instance=ExtResource("1_fd1ha")]
 
 [node name="rock_2" parent="." index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_b7whx")
+surface_material_override/0 = SubResource("ShaderMaterial_52xda")
 
 [node name="StaticBody3D" type="StaticBody3D" parent="rock_2" index="0"]
 collision_mask = 14

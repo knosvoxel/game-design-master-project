@@ -176,7 +176,7 @@ scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wqqa5")
 
 [sub_resource type="Gradient" id="Gradient_wcbqk"]
-colors = PackedColorArray(0.247059, 0.556863, 0.662745, 1, 0.137255, 0.34902, 0.419608, 1)
+colors = PackedColorArray(0.239943, 0.578669, 0.52516, 1, 0.132919, 0.360339, 0.351684, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_48gdx"]
 gradient = SubResource("Gradient_wcbqk")

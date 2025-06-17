@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://xdd4p12k0blp"]
+
+[sub_resource type="Gradient" id="Gradient_meo6k"]
+offsets = PackedFloat32Array(0.350993, 0.668874, 1)
+colors = PackedColorArray(0.576471, 0.831373, 0.639216, 1, 0.882353, 0.760784, 0.588235, 1, 0.729412, 0.384314, 0.690196, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g5snv"]
+gradient = SubResource("Gradient_meo6k")
+fill_from = Vector2(1, 1)
+
+[resource]
+albedo_texture = SubResource("GradientTexture2D_g5snv")

@@ -1,4 +1,6 @@
-[gd_scene load_steps=8 format=4 uid="uid://ciuwj2siets5q"]
+[gd_scene load_steps=9 format=4 uid="uid://ciuwj2siets5q"]
+
+[ext_resource type="Shader" uid="uid://cf1uqljtdr602" path="res://Shaders/anemone.gdshader" id="1_eavc8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vwdxm"]
 
@@ -35,15 +37,29 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_0c6p6")
 
 [sub_resource type="Gradient" id="Gradient_meo6k"]
-offsets = PackedFloat32Array(0.350993, 0.668874, 1)
-colors = PackedColorArray(0.576471, 0.831373, 0.639216, 1, 0.882353, 0.760784, 0.588235, 1, 0.729412, 0.384314, 0.690196, 1)
+offsets = PackedFloat32Array(0.140845, 0.517606, 0.876761)
+colors = PackedColorArray(0.729412, 0.384314, 0.690196, 1, 0.882353, 0.760784, 0.588235, 1, 0.576471, 0.831373, 0.639216, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g5snv"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_eavc8"]
 gradient = SubResource("Gradient_meo6k")
-fill_from = Vector2(1, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3ndgj"]
-albedo_texture = SubResource("GradientTexture2D_g5snv")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g5snv"]
+render_priority = 0
+shader = ExtResource("1_eavc8")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("GradientTexture1D_eavc8")
+shader_parameter/albedo_texture_size = Vector2i(0, 0)
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/uv1_scale = Vector3(0, 0, 0)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/min_height = -2.0
+shader_parameter/max_height = 0.0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_1ql14"]
 points = PackedVector3Array(1.22833, 1.17526, -1.10923, -2.2265, -0.763636, -1.71767, -2.1755, -0.708316, -1.84365, -2.11219, 1.61036, -1.65942, -1.81703, -0.467718, -0.00597179, 1.35019, -0.457245, -1.83557, 0.752854, 1.36527, -0.0137073, -0.28267, -1.2513, -0.0765979, -0.282295, 2.16129, -1.84327, -1.74604, 1.24418, -0.0126511, -0.0402893, -1.67211, -1.71635, 0.972414, -0.269799, -0.030907, -0.707186, 1.78369, -0.0793132, 1.0538, 1.48371, -1.89986, -2.02344, 1.16847, -1.94852, -0.103943, -1.29183, -1.94892, -1.98293, 0.996796, -0.0778122, 1.48289, -0.400806, -1.65821, -0.40407, 2.22333, -1.59931, 1.18226, 1.54993, -1.72097, -2.05159, -0.951582, -1.72082, 1.10383, 0.148082, -0.0837367, -2.2497, 1.43681, -1.72681, 0.915455, 1.40795, -1.94825, -0.646911, -1.12613, -0.0179178, -0.28264, -1.67781, -1.71849, -1.79113, -0.695932, -1.95353, 0.131636, -1.39684, -1.10726, 1.21439, -0.0907643, -1.94776, 1.35717, 1.2403, -1.71759, 0.61929, 1.47241, -0.0254031, -2.1778, -0.648253, -1.23321)
@@ -54,7 +70,7 @@ points = PackedVector3Array(1.22833, 1.17526, -1.10923, -2.2265, -0.763636, -1.7
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)
 mesh = SubResource("ArrayMesh_ojgcu")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("StandardMaterial3D_3ndgj")
+surface_material_override/0 = SubResource("ShaderMaterial_g5snv")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0, 0)

@@ -25,12 +25,14 @@ void fragment() {
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_2b7y4"]
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0evkf"]
+width = 256
+height = 256
 noise = SubResource("FastNoiseLite_2b7y4")
 
 [resource]
 render_priority = 0
 shader = SubResource("Shader_dmyrx")
-shader_parameter/albedo = Color(0, 0.435294, 0, 1)
+shader_parameter/albedo = Color(4.09111e-06, 0.634216, 0, 1)
 shader_parameter/displacement_strength = 0.2
 shader_parameter/noise = SubResource("NoiseTexture2D_0evkf")
 shader_parameter/height = 0.0

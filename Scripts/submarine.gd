@@ -8,6 +8,7 @@ class_name Submarine
 
 @onready var propeller_1 = $Mesh/Sphere_001
 @onready var propeller_2 = $Mesh/Sphere_002
+@onready var propeller_particles : GPUParticles3D = $PropellerParticles
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
 
@@ -132,6 +133,8 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
 	propeller_2.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
+
+	propeller_particles.amount_ratio = current_velocity.length()
 
 
 func _find_closest_object() -> void:

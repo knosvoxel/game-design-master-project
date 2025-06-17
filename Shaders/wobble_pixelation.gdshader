@@ -55,12 +55,15 @@ void fragment() {
     float noise = rand(vec2(TIME * 0.00001, uvY));
     uv.x += noise * noiseIntensity;
 
-    // Color channel offsets
+    // Clamp UV after distortion modifications
+    uv = clamp(uv, vec2(0.0), vec2(1.0));
+
+    // Color channel offsets with clamping
     vec2 offsetR = vec2(0.006 * sin(TIME), 0.0) * colorOffsetIntensity;
     vec2 offsetG = vec2(0.0073 * cos(TIME * 0.97), 0.0) * colorOffsetIntensity;
 
-    float r = texture(screen_texture, uv + offsetR).r;
-    float g = texture(screen_texture, uv + offsetG).g;
+    float r = texture(screen_texture, clamp(uv + offsetR, vec2(0.0), vec2(1.0))).r;
+    float g = texture(screen_texture, clamp(uv + offsetG, vec2(0.0), vec2(1.0))).g;
     float b = texture(screen_texture, uv).b;
 
     vec4 tex = vec4(r, g, b, 1.0);
@@ -70,9 +73,7 @@ void fragment() {
     float wobble_factor_2 = texture(wobble_texture, vec2(1.0) - uv + TIME * 0.1).x;
 
     vec2 wobble_uv = uv + vec2(wobble_factor_1, wobble_factor_2) * wobble_amount;
-    vec2 pixel_size = 1.0 / screen_texture_size;
-    vec2 max_uv = vec2(1.0) - pixel_size;
-    wobble_uv = clamp(wobble_uv, vec2(0.0), max_uv);
+    wobble_uv = clamp(wobble_uv, vec2(0.0), vec2(1.0));
 
     tex = texture(screen_texture, wobble_uv);
 
@@ -89,7 +90,8 @@ void fragment() {
     // Lens distortion
     if (use_lens_distortion) {
         vec2 distortion = uv * lens_distortion_strength * (uv - 1.0);
-        vec4 distorted_tex = texture(screen_texture, uv + distortion);
+        vec2 distorted_uv = clamp(uv + distortion, vec2(0.0), vec2(1.0));
+        vec4 distorted_tex = texture(screen_texture, distorted_uv);
         tex = mix(tex, distorted_tex, 0.5);
     }
 

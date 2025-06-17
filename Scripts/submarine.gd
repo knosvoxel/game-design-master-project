@@ -61,6 +61,9 @@ func _ready():
 	for light_cone in light_cones:
 		light_cone.visible = false
 	
+	lights[0].visible = true
+	light_cones[0].visible = true
+	
 	beam.visible = false
 	button_prompt.visible = false
 
@@ -99,16 +102,14 @@ func _unhandled_input(event : InputEvent) -> void:
 		_interact()
 			
 	if event.is_action_pressed("light_switch"):
-		if current_light_state - 1 != -1:
-			unlocked_lights[current_light_state - 1].visible = false
-			light_cones[current_light_state - 1].visible = false
+		unlocked_lights[current_light_state].visible = false
+		light_cones[current_light_state].visible = false
 		
-		var new_light_state = (current_light_state + 1) % (unlocked_lights.size() + 1)
+		var new_light_state = (current_light_state + 1) % (unlocked_lights.size())
 		current_light_state = new_light_state
 		
-		if current_light_state - 1 != -1:
-			unlocked_lights[current_light_state - 1].visible = true
-			light_cones[current_light_state - 1].visible = true
+		unlocked_lights[current_light_state].visible = true
+		light_cones[current_light_state].visible = true
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:

@@ -1139,6 +1139,7 @@ activator_signal_name = "on_pressed"
 
 [node name="lens_unlock" parent="." groups=["Interactable"] instance=ExtResource("21_fjxwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96693, 3.36439, 34.2393)
+lens_to_unlock = 1
 
 [node name="Laser" type="Marker3D" parent="." node_paths=PackedStringArray("laser_destinations")]
 transform = Transform3D(0.997564, 0.0180543, 0.0673796, 0, 0.965926, -0.258819, -0.0697565, 0.258189, 0.963574, 1.498, 3.943, 20.397)

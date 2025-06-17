@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://c1wkc3nyf6dgo" path="res://Shaders/underwater_fog.gdshader" id="1_sjj6h"]
 
 [resource]
-render_priority = 0
+render_priority = -1
 shader = ExtResource("1_sjj6h")
 shader_parameter/fog_intensity = 0.01
 shader_parameter/water_color = Color(0.248924, 0.55836, 0.661242, 1)

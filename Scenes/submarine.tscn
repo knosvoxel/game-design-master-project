@@ -1,9 +1,9 @@
-[gd_scene load_steps=39 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=40 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="PackedScene" uid="uid://bfo860tukiq0l" path="res://Scenes/temp_window.tscn" id="2_74qfh"]
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scripts/tractor_beam.gd" id="3_ue3ij"]
-[ext_resource type="PackedScene" uid="uid://famxykg6ppsm" path="res://Scenes/Mesh Scenes/submarine.tscn" id="3_wqqa5"]
+[ext_resource type="PackedScene" uid="uid://famxykg6ppsm" path="res://Scenes/Mesh Scenes/submarine_mesh.tscn" id="3_wqqa5"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
 [ext_resource type="Texture2D" uid="uid://bncfji6kj6wi8" path="res://Textures/InputPrompts/keyboard_e_outline.png" id="6_a07w3"]
@@ -170,6 +170,8 @@ radial_segments = 32
 cap_top = false
 cap_bottom = false
 
+[sub_resource type="BoxMesh" id="BoxMesh_wqqa5"]
+
 [node name="Submarine" type="Node3D"]
 
 [node name="Camera Pivot" type="Node3D" parent="."]
@@ -315,6 +317,10 @@ skeleton = NodePath("../../..")
 
 [node name="HoldingPosition" type="Marker3D" parent="Submarine"]
 transform = Transform3D(-4.37452e-08, -1, 0, 1, -4.3675e-08, 2.91038e-11, 0, 0, 1, 6.82721, 1.66173e-07, 2.32831e-10)
+
+[node name="GPUParticles3D" type="GPUParticles3D" parent="Submarine"]
+transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, -3.99252, 0.00321952, -0.00200518)
+draw_pass_1 = SubResource("BoxMesh_wqqa5")
 
 [node name="ButtonPrompt" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.44413, 4.49377, 30.3023)

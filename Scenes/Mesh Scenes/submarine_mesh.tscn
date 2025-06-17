@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://famxykg6ppsm"]
+
+[ext_resource type="PackedScene" uid="uid://b2528slyoxpl2" path="res://Meshes/Submarine.blend" id="1_4ufp6"]
+[ext_resource type="Material" uid="uid://wdmynkakpcsi" path="res://Materials/yellow.tres" id="2_3d6sy"]
+[ext_resource type="Material" uid="uid://b1ry8ose6q520" path="res://Materials/red.tres" id="3_26ay7"]
+
+[node name="SubmarineMesh" instance=ExtResource("1_4ufp6")]
+
+[node name="Sphere" parent="." index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.97596)
+surface_material_override/0 = ExtResource("2_3d6sy")
+
+[node name="Sphere_001" parent="." index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.19208)
+surface_material_override/0 = ExtResource("3_26ay7")
+
+[node name="Sphere_002" parent="." index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.19208)
+surface_material_override/0 = ExtResource("3_26ay7")

@@ -1,0 +1,130 @@
+[gd_scene load_steps=16 format=3 uid="uid://y57fvryj6n73"]
+
+[ext_resource type="Texture2D" uid="uid://c0b2x7fb1wnul" path="res://Textures/InputPrompts/keyboard_w.png" id="1_8a7ds"]
+[ext_resource type="Texture2D" uid="uid://f43eb20hluhj" path="res://Textures/InputPrompts/keyboard_s.png" id="2_f8ikf"]
+[ext_resource type="Texture2D" uid="uid://tafi2fwpsyu4" path="res://Textures/InputPrompts/keyboard_a.png" id="3_f8ikf"]
+[ext_resource type="Texture2D" uid="uid://jcdd74pr3y65" path="res://Textures/InputPrompts/keyboard_d.png" id="4_tth25"]
+[ext_resource type="Texture2D" uid="uid://cmwrp6hurmf6x" path="res://Textures/InputPrompts/keyboard_ctrl.png" id="5_d4xrn"]
+[ext_resource type="Texture2D" uid="uid://bfvo68kjy1os3" path="res://Textures/InputPrompts/mouse_move.png" id="5_xcjvk"]
+[ext_resource type="Texture2D" uid="uid://dw8pubrqo05ok" path="res://Textures/InputPrompts/keyboard_space_icon.png" id="6_360m7"]
+[ext_resource type="Texture2D" uid="uid://77ruophi2t62" path="res://Textures/InputPrompts/mouse_scroll_vertical.png" id="6_xcjvk"]
+[ext_resource type="Script" uid="uid://dcdf2cde4vxe8" path="res://Scripts/control_panel.gd" id="9_360m7"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bmoax"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_xcjvk"]
+font_size = 25
+
+[sub_resource type="LabelSettings" id="LabelSettings_lijfw"]
+font_size = 25
+
+[sub_resource type="QuadMesh" id="QuadMesh_gtxcd"]
+size = Vector2(3, 2.1)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dwst4"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6b6d"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_dwst4")
+texture_filter = 1
+
+[node name="ControlPanelMovement" type="Node3D"]
+script = ExtResource("9_360m7")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+gui_embed_subwindows = true
+size = Vector2i(465, 356)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="SubViewport/Control/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GridContainer" type="GridContainer" parent="SubViewport/Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+columns = 3
+
+[node name="W" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("1_8a7ds")
+
+[node name="S" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("2_f8ikf")
+
+[node name="Moving" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Move forwards/ backwards"
+label_settings = SubResource("LabelSettings_bmoax")
+
+[node name="A" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("3_f8ikf")
+
+[node name="D" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("4_tth25")
+
+[node name="Panning" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Pan left/ right"
+label_settings = SubResource("LabelSettings_bmoax")
+
+[node name="Ctrl" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("5_d4xrn")
+
+[node name="Space" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("6_360m7")
+
+[node name="Up Down" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Move up/ down"
+label_settings = SubResource("LabelSettings_bmoax")
+
+[node name="GridContainer2" type="GridContainer" parent="SubViewport/Control/MarginContainer/VBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="MouseMove" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+texture = ExtResource("5_xcjvk")
+
+[node name="CameraMove" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+text = "Move camera"
+label_settings = SubResource("LabelSettings_xcjvk")
+
+[node name="MouseScroll" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+texture = ExtResource("6_xcjvk")
+
+[node name="CameraScroll" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+text = "Zoom"
+label_settings = SubResource("LabelSettings_lijfw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_gtxcd")
+skeleton = NodePath("../SubViewport/Control")
+surface_material_override/0 = SubResource("StandardMaterial3D_o6b6d")

@@ -1,0 +1,59 @@
+[gd_scene load_steps=7 format=3 uid="uid://btc1vw78yob1y"]
+
+[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="1_1rla8"]
+[ext_resource type="Script" uid="uid://dcdf2cde4vxe8" path="res://Scripts/control_panel.gd" id="1_bmoax"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_bmoax"]
+font_size = 25
+
+[sub_resource type="QuadMesh" id="QuadMesh_gtxcd"]
+size = Vector2(2.15, 2)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_dwst4"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o6b6d"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+albedo_texture = SubResource("ViewportTexture_dwst4")
+texture_filter = 1
+
+[node name="ControlPanelInteract" type="Node3D"]
+script = ExtResource("1_bmoax")
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+gui_embed_subwindows = true
+size = Vector2i(256, 256)
+render_target_update_mode = 4
+
+[node name="Control" type="Control" parent="SubViewport"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/Control"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="GridContainer" type="HBoxContainer" parent="SubViewport/Control/MarginContainer"]
+layout_mode = 2
+
+[node name="E" type="TextureRect" parent="SubViewport/Control/MarginContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("1_1rla8")
+
+[node name="Label" type="Label" parent="SubViewport/Control/MarginContainer/GridContainer"]
+layout_mode = 2
+text = "Interact"
+label_settings = SubResource("LabelSettings_bmoax")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("QuadMesh_gtxcd")
+skeleton = NodePath("../SubViewport/Control")
+surface_material_override/0 = SubResource("StandardMaterial3D_o6b6d")

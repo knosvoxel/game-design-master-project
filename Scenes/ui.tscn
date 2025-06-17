@@ -32,19 +32,16 @@ layout_mode = 2
 alignment = 1
 
 [node name="LensUnlock1" type="TextureRect" parent="MarginContainer/HBoxContainer"]
-visible = false
 layout_mode = 2
 texture = ExtResource("2_q7pk6")
 expand_mode = 2
 
 [node name="LensUnlock2" type="TextureRect" parent="MarginContainer/HBoxContainer"]
-visible = false
 layout_mode = 2
 texture = ExtResource("3_m78vo")
 expand_mode = 2
 
 [node name="LensUnlock3" type="TextureRect" parent="MarginContainer/HBoxContainer"]
-visible = false
 layout_mode = 2
 texture = ExtResource("4_smcll")
 expand_mode = 2

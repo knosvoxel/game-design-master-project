@@ -1,7 +1,9 @@
-[gd_scene load_steps=7 format=4 uid="uid://cagux815pos43"]
+[gd_scene load_steps=9 format=4 uid="uid://cagux815pos43"]
 
+[ext_resource type="Material" uid="uid://qtp6xbsitms2" path="res://Materials/crystal_red.tres" id="2_d0ttc"]
 [ext_resource type="Script" uid="uid://bicok2wx6lfd1" path="res://Scripts/lens_unlockable.gd" id="2_kyl1w"]
-[ext_resource type="Material" uid="uid://qtp6xbsitms2" path="res://Materials/crystal.tres" id="2_wj40h"]
+[ext_resource type="Material" uid="uid://cd5qx6o0kv4qt" path="res://Materials/crystal_green.tres" id="2_vnesp"]
+[ext_resource type="Material" uid="uid://ffapaqwadchb" path="res://Materials/crystal_blue.tres" id="4_0y2a0"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5eb1n"]
 resource_name = "initialShadingGroup.002"
@@ -49,13 +51,16 @@ points = PackedVector3Array(-21.183, 96.9083, -41.1035, -20.6265, 96.6811, -40.5
 collision_layer = 8
 collision_mask = 15
 script = ExtResource("2_kyl1w")
-mesh = NodePath("crystal_lens")
+mat_red = ExtResource("2_d0ttc")
+mat_green = ExtResource("2_vnesp")
+mat_blue = ExtResource("4_0y2a0")
+mesh = NodePath("Mesh")
 
-[node name="crystal_lens" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.004221, 0, 0, 0, 0, -0.004221, 0, 0.004221, 0, 0, 0, 0)
+[node name="Mesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.004221, 0, 0, 0, -1.84506e-10, -0.004221, 0, 0.004221, -1.84506e-10, 0, -0.0016475, 0)
 mesh = SubResource("ArrayMesh_fbarn")
 skeleton = NodePath("")
-surface_material_override/0 = ExtResource("2_wj40h")
+surface_material_override/0 = ExtResource("2_d0ttc")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.004221, 0, 0, 0, 0, -0.004221, 0, 0.004221, 0, 0, 0, 0)

@@ -1,0 +1,50 @@
+[gd_scene load_steps=5 format=3 uid="uid://dd7jl6jk4qu7j"]
+
+[ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
+[ext_resource type="Texture2D" uid="uid://dkpjl04vc2kgr" path="res://Textures/lens_red.png" id="2_q7pk6"]
+[ext_resource type="Texture2D" uid="uid://bsr2l4x6mnnqa" path="res://Textures/lens_green.png" id="3_m78vo"]
+[ext_resource type="Texture2D" uid="uid://fmkkmtrhnnvm" path="res://Textures/lens_blue.png" id="4_smcll"]
+
+[node name="UI" type="Control" node_paths=PackedStringArray("lens_sprites") groups=["UI"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_2246s")
+lens_sprites = [NodePath("MarginContainer/HBoxContainer/LensUnlock1"), NodePath("MarginContainer/HBoxContainer/LensUnlock2"), NodePath("MarginContainer/HBoxContainer/LensUnlock3")]
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 220.0
+offset_right = -183.0
+offset_bottom = -448.0
+grow_horizontal = 2
+theme_override_constants/margin_top = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="LensUnlock1" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("2_q7pk6")
+expand_mode = 2
+
+[node name="LensUnlock2" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("3_m78vo")
+expand_mode = 2
+
+[node name="LensUnlock3" type="TextureRect" parent="MarginContainer/HBoxContainer"]
+visible = false
+layout_mode = 2
+texture = ExtResource("4_smcll")
+expand_mode = 2

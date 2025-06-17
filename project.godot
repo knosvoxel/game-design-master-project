@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="game-design-master"
-run/main_scene="uid://548bnrywdis3"
+run/main_scene="uid://bea4d6ehpfjad"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -28,6 +28,8 @@ window/stretch/mode="canvas_items"
 [global_group]
 
 Interactable=""
+Submarine=""
+UI=""
 
 [input]
 

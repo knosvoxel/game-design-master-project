@@ -214,7 +214,7 @@ spring_length = 7.5
 unique_name_in_owner = true
 current = true
 
-[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "light_cones", "unlocked_lights")]
+[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "light_cones", "unlocked_lights") groups=["Submarine"]]
 unique_name_in_owner = true
 transform = Transform3D(1, -0.000806387, 0.000502234, 0.000806608, 1, -0.000440386, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4

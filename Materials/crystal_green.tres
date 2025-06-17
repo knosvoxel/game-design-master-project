@@ -1,13 +1,13 @@
-[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://qtp6xbsitms2"]
+[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://cd5qx6o0kv4qt"]
 
-[ext_resource type="Shader" uid="uid://b0afiu5h0quef" path="res://Shaders/crystal.gdshader" id="1_2e5kq"]
+[ext_resource type="Shader" uid="uid://b0afiu5h0quef" path="res://Shaders/crystal.gdshader" id="1_8lb7c"]
 
-[sub_resource type="Gradient" id="Gradient_v53te"]
-offsets = PackedFloat32Array(0, 0.360927, 0.728477, 1)
-colors = PackedColorArray(1, 0, 0, 1, 1, 0.275938, 0.562914, 1, 0.741106, 0.350505, 0.318468, 1, 1, 1, 1, 1)
+[sub_resource type="Gradient" id="Gradient_00xh6"]
+offsets = PackedFloat32Array(0.00657895, 0.360927, 0.728477, 1)
+colors = PackedColorArray(0, 0.643001, 0.290988, 1, 0.393586, 0.670508, 0.481141, 1, 0.195969, 0.563374, 0.40621, 1, 1, 1, 1, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_762b1"]
-gradient = SubResource("Gradient_v53te")
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_khg2o"]
+gradient = SubResource("Gradient_00xh6")
 fill_from = Vector2(1, 1)
 
 [sub_resource type="Gradient" id="Gradient_ixu6v"]
@@ -26,9 +26,9 @@ noise = SubResource("FastNoiseLite_68nyv")
 
 [resource]
 render_priority = 0
-shader = ExtResource("1_2e5kq")
+shader = ExtResource("1_8lb7c")
 shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/texture_albedo = SubResource("GradientTexture2D_762b1")
+shader_parameter/texture_albedo = SubResource("GradientTexture2D_khg2o")
 shader_parameter/point_size = 0.0
 shader_parameter/roughness = 0.5
 shader_parameter/texture_roughness = SubResource("NoiseTexture2D_v53te")

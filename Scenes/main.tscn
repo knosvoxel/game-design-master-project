@@ -1,87 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://c3whtc2omullp"]
+[gd_scene load_steps=3 format=3 uid="uid://bea4d6ehpfjad"]
 
-[ext_resource type="PackedScene" uid="uid://wfh76mrlkund" path="res://Scenes/player.tscn" id="1_bo1nx"]
-[ext_resource type="PackedScene" uid="uid://bwuo2wqpyyeem" path="res://Scenes/submarine.tscn" id="2_8gbba"]
+[ext_resource type="PackedScene" uid="uid://548bnrywdis3" path="res://Scenes/Level_1_Test.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://dd7jl6jk4qu7j" path="res://Scenes/ui.tscn" id="2_bo1nx"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bo1nx"]
-sky_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
-ground_horizon_color = Color(0.662243, 0.671743, 0.686743, 1)
+[node name="Main" type="Node"]
 
-[sub_resource type="Sky" id="Sky_bo1nx"]
-sky_material = SubResource("ProceduralSkyMaterial_bo1nx")
+[node name="Level1Test" parent="." instance=ExtResource("1_jjgbg")]
 
-[sub_resource type="Environment" id="Environment_jjvhh"]
-background_mode = 2
-sky = SubResource("Sky_bo1nx")
-tonemap_mode = 2
-glow_enabled = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_bo1nx"]
-size = Vector3(20, 0.1, 20)
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_8gbba"]
-size = Vector2(20, 20)
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_jjvhh"]
-top_radius = 1.0
-bottom_radius = 1.0
-height = 5.0
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_kry3j"]
-points = PackedVector3Array(0.934116, 2.31799, 0.354094, -0.953904, -2.32762, -0.29869, -0.958429, -2.33876, 0.284208, 0.952334, -2.36282, -0.303086, -0.29869, 2.32762, -0.953904, -0.868366, 2.2941, 0.494011, 0.354094, -2.31799, 0.934116, 0.284208, -2.33876, -0.958429, 0.857215, 2.3067, -0.512639, -0.303086, 2.36282, 0.952334, -0.953904, 2.32762, -0.29869, -0.512639, -2.3067, 0.857215, -0.588755, -2.32339, -0.806886, 0.500874, 2.32547, 0.864257, 0.864257, -2.32547, 0.500874, 0.284208, 2.33876, -0.958429, -0.806886, 2.32339, -0.588755, 0.494011, -2.2941, -0.868366, -0.303086, -2.36282, 0.952334, 0.952334, 2.36282, -0.303086, -0.29869, -2.32762, -0.953904, -0.958429, 2.33876, 0.284208, 0.7071, -2.28736, 0.7071, 0.7071, 2.28736, 0.7071, 0.354094, 2.31799, 0.934116, 0.934116, -2.31799, 0.354094, 0.857215, -2.3067, -0.512639, -0.512639, 2.3067, 0.857215, -0.868366, -2.2941, 0.494011, 0.494011, 2.2941, -0.868366, -0.806886, -2.32339, -0.588755, -0.588755, 2.32339, -0.806886)
-
-[node name="Main" type="Node3D"]
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_jjvhh")
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
-transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-shadow_enabled = true
-
-[node name="Player" parent="." instance=ExtResource("1_bo1nx")]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.92581, 4.45435)
-
-[node name="Submarine" parent="." instance=ExtResource("2_8gbba")]
-unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.58696, 0)
-
-[node name="Environment" type="Node3D" parent="."]
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Environment"]
-collision_mask = 15
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/StaticBody3D"]
-shape = SubResource("BoxShape3D_bo1nx")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment/StaticBody3D"]
-mesh = SubResource("PlaneMesh_8gbba")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13856, 1.22518, -2.53679)
-mesh = SubResource("CylinderMesh_jjvhh")
-
-[node name="StaticBody3D2" type="StaticBody3D" parent="Environment/MeshInstance3D3"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/MeshInstance3D3/StaticBody3D2"]
-shape = SubResource("ConvexPolygonShape3D_kry3j")
-
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.08848, 0.561394, 4.40569)
-mesh = SubResource("CylinderMesh_jjvhh")
-
-[node name="StaticBody3D3" type="StaticBody3D" parent="Environment/MeshInstance3D2"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/MeshInstance3D2/StaticBody3D3"]
-shape = SubResource("ConvexPolygonShape3D_kry3j")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.35459, -0.591062, -4.56988)
-mesh = SubResource("CylinderMesh_jjvhh")
-
-[node name="StaticBody3D4" type="StaticBody3D" parent="Environment/MeshInstance3D"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/MeshInstance3D/StaticBody3D4"]
-shape = SubResource("ConvexPolygonShape3D_kry3j")
+[node name="UI" parent="." instance=ExtResource("2_bo1nx")]

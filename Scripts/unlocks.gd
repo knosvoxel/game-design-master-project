@@ -6,10 +6,8 @@ enum LensType{
 	BLUE
 }
 
-var submarine
-
-func _ready():
-	submarine = get_tree().root.get_child(1).get_node("Submarine/Submarine")
+@onready var submarine : Node3D = get_tree().get_first_node_in_group("Submarine")
+@onready var ui : Control = get_tree().get_first_node_in_group("UI")
 
 var unlocked_lenses : Array[LensType]
 
@@ -17,3 +15,4 @@ func unlock_lens(type : LensType) -> void:
 	unlocked_lenses.push_back(type)
 	
 	submarine.unlock_lens(type)
+	ui.unlock_lens(type)

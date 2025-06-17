@@ -162,7 +162,6 @@ cap_top = false
 cap_bottom = false
 
 [sub_resource type="Curve" id="Curve_s8co7"]
-_limits = [-1.0, 1.0, 0.0, 1.0]
 _data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 4.86392, 0.0, 0, 0]
 point_count = 2
 
@@ -217,7 +216,7 @@ current = true
 
 [node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "light_cones", "unlocked_lights")]
 unique_name_in_owner = true
-transform = Transform3D(1, -0.000806392, 0.000502227, 0.000806608, 1, -0.000440395, -0.000501879, 0.000440791, 1, 0, 0, 0)
+transform = Transform3D(1, -0.000806387, 0.000502234, 0.000806608, 1, -0.000440386, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 15
 mass = 50.0
@@ -229,10 +228,12 @@ damping = 1.5
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
 light_cones = [NodePath("Lights/LightConeWhite"), NodePath("Lights/LightConeRed"), NodePath("Lights/LightConeGreen"), NodePath("Lights/LightConeBlue")]
 unlocked_lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
+min_z_rot = -0.25
+max_z_rot = 0.25
 metadata/_edit_horizontal_guides_ = [-93.0]
 
 [node name="Mesh" parent="Submarine" instance=ExtResource("3_wqqa5")]
-transform = Transform3D(-0.000328756, 0.000528331, -0.655, 0.000288724, 0.655, 0.000528187, 0.655, -0.000288459, -0.000328988, 0, 0, 0)
+transform = Transform3D(-0.000328756, 0.000528331, -0.655, 0.000288724, 0.655, 0.000528186, 0.655, -0.000288459, -0.000328988, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Submarine"]
 transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.331063, -1.448e-08, 1.44712e-08)

@@ -26,6 +26,13 @@ var current_light_state = 0
 
 @export var button_prompt_offset := Vector3.ZERO
 
+var z_rot_target := 0.0
+var rot_mult := 0.0
+@export var min_z_rot := -1.0
+@export var max_z_rot := 1.0
+@export var z_rot_scalar := 0.2
+@export var z_rot_lerp_speed := 1.0
+
 # MOVEMENT
 var movement_input := 0.0
 var y_rot_input := 0.0
@@ -34,6 +41,7 @@ var forward := Vector3.FORWARD
 var rot_x := 0.0
 var rot_y := 0.0
 var steer_mult = 1.0
+var is_reversing := false
 
 var closest_object : CollisionObject3D
 var objects_in_range : Array[CollisionObject3D]
@@ -60,6 +68,8 @@ func _ready():
 func _physics_process(delta):
 	cam_pivot.global_position = global_position
 	
+	rotation.z = lerp(rotation.z, z_rot_target, z_rot_lerp_speed * delta)
+
 	_find_closest_object()
 	
 	if held_liftable:
@@ -108,10 +118,15 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 
 	y_rot_input = Input.get_action_strength("rotate_right") - Input.get_action_strength("rotate_left")
 	
+	# Handle steer multiplier logic
 	if movement_input < 0.0:
 		steer_mult = -1.0
-	if movement_input >= 0.0:
+		is_reversing = true
+	else:
 		steer_mult = 1.0
+		is_reversing = false
+	
+	rot_mult = move_toward(rot_mult, steer_mult, z_rot_lerp_speed * state.get_step())
 	
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)
 	
@@ -126,16 +141,17 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 		
 		state.apply_central_force(force)
 	
-	var current_velocity = state.get_linear_velocity()
 	var damp_factor = exp(-damping * state.get_step())
 	
+	var current_velocity = state.get_linear_velocity()
 	state.set_linear_velocity(current_velocity * damp_factor)
 	
 	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
 	propeller_2.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
 
 	propeller_particles.amount_ratio = current_velocity.length()
-
+	
+	z_rot_target = clamp(current_velocity.y * z_rot_scalar * rot_mult, min_z_rot, max_z_rot)
 
 func _find_closest_object() -> void:
 	if held_liftable: return

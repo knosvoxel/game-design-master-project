@@ -14,7 +14,7 @@ uniform sampler2D stencilMask : source_color;
 void fragment() {
 	float dx = (SCREEN_PIXEL_SIZE.x) * lineWeight;
 	float dy = (SCREEN_PIXEL_SIZE.y) * lineWeight;
-
+	
 	vec2 uvCenter   = vec2(SCREEN_UV.x - dx * 0.5, SCREEN_UV.y + dy * 0.5); // Shift by line size makes line expansion uniform
 	vec2 uvRight    = vec2(uvCenter.x + dx, uvCenter.y);
 	vec2 uvTop      = vec2(uvCenter.x,      uvCenter.y - dx);

@@ -23,6 +23,7 @@ Unlocks="*res://Scripts/unlocks.gd"
 
 window/size/viewport_width=640
 window/size/viewport_height=480
+window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [global_group]

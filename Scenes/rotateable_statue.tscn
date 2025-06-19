@@ -13,10 +13,11 @@ collision_mask = 7
 script = ExtResource("1_o7wbv")
 mesh = NodePath("vase/vase combined")
 
-[node name="Rotateable" type="StaticBody3D" parent="."]
+[node name="Rotateable" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_onhxn")
+mesh = NodePath("../vase/vase combined")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
 transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, -0.5, 0, 0.5, -2.18557e-08, 0, 0, 0)

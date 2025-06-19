@@ -147,8 +147,10 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	var current_velocity = state.get_linear_velocity()
 	state.set_linear_velocity(current_velocity * damp_factor)
 	
-	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
-	propeller_2.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + current_velocity.length_squared() * damp_factor * propeller_speed_scale * steer_mult), 360.0)
+	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \
+		* damp_factor * propeller_speed_scale * steer_mult), 360.0)
+	propeller_2.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \
+		* damp_factor * propeller_speed_scale * steer_mult), 360.0)
 
 	propeller_particles.amount_ratio = current_velocity.length()
 	

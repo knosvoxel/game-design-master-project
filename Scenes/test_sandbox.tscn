@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=96 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="27_ywofw"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Scripts/fish.gdshader" id="28_l5h5e"]
 [ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
+[ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="30_tyn4n"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -1213,3 +1214,29 @@ activator_signal_name = "correct_rotation_hit"
 
 [node name="Rotateable" parent="." instance=ExtResource("28_ywofw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.71127, 3.35768, 35.2193)
+
+[node name="RotateablePuzzleExample" type="Node3D" parent="."]
+
+[node name="RotateablePuzzle" type="Node3D" parent="RotateablePuzzleExample" node_paths=PackedStringArray("rotateables")]
+script = ExtResource("30_tyn4n")
+rotateables = [NodePath("../Rotateable2"), NodePath("../Rotateable3"), NodePath("../Rotateable4"), NodePath("../Rotateable5")]
+
+[node name="fence_gate3" parent="RotateablePuzzleExample" node_paths=PackedStringArray("activator") instance=ExtResource("20_qgxqc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.9791, 2.81874, 39.7483)
+activator = NodePath("../RotateablePuzzle")
+activator_signal_name = "valid_state"
+
+[node name="Rotateable2" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4926, 3.35768, 35.2193)
+
+[node name="Rotateable3" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8271, 3.35768, 35.2193)
+expected_rotation = 180.0
+
+[node name="Rotateable4" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9158, 3.35768, 35.2193)
+expected_rotation = 270.0
+
+[node name="Rotateable5" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1683, 3.35768, 35.2193)
+expected_rotation = 0.0

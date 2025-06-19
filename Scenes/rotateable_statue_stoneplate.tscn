@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://41ck4wr28q7c"]
+
+[ext_resource type="Script" uid="uid://dnstkm3jjskxm" path="res://Scripts/rotateable_statue.gd" id="1_s2qev"]
+[ext_resource type="Script" uid="uid://dojndh51hnr5x" path="res://Scripts/rotateable.gd" id="2_uncaf"]
+[ext_resource type="PackedScene" uid="uid://difnt4l222uol" path="res://Scenes/Mesh Scenes/stone_plate.tscn" id="4_ck5sg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6rjtm"]
+size = Vector3(0.128235, 2.04749, 1.42838)
+
+[node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh")]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_s2qev")
+mesh = NodePath("stone_plate/steinplatte")
+
+[node name="Rotateable" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("2_uncaf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
+transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
+shape = SubResource("BoxShape3D_6rjtm")
+
+[node name="stone_plate" parent="." instance=ExtResource("4_ck5sg")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
+shape = SubResource("BoxShape3D_6rjtm")
+
+[editable path="stone_plate"]

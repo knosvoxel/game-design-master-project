@@ -1,0 +1,76 @@
+[gd_resource type="ShaderMaterial" load_steps=13 format=3 uid="uid://dy2yrkt345e62"]
+
+[ext_resource type="Shader" uid="uid://byfv4m2vmarnp" path="res://Shaders/vase.gdshader" id="1_ah0or"]
+
+[sub_resource type="Gradient" id="Gradient_ah0or"]
+offsets = PackedFloat32Array(0.376761, 0.81338)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8ymeu"]
+frequency = 0.0075
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jien0"]
+seamless = true
+color_ramp = SubResource("Gradient_ah0or")
+noise = SubResource("FastNoiseLite_8ymeu")
+
+[sub_resource type="Gradient" id="Gradient_8ymeu"]
+colors = PackedColorArray(0.843818, 0.324566, 0.328861, 1, 0.53758, 0.167025, 0.176539, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
+frequency = 0.0178
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4b8wg"]
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_8ymeu")
+noise = SubResource("FastNoiseLite_jien0")
+
+[sub_resource type="Gradient" id="Gradient_j5oom"]
+offsets = PackedFloat32Array(0, 0.539735)
+colors = PackedColorArray(0.724352, 0.626396, 0.540168, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ir874"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vqvve"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_j5oom")
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="Gradient" id="Gradient_bdvj6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37wue"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_bdvj6")
+noise = SubResource("FastNoiseLite_ir874")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ah0or")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/ring_color = Color(1, 1, 1, 1)
+shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_4b8wg")
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.5, 0.5, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/numLoops = 0.75
+shader_parameter/detail_width = 0.15
+shader_parameter/r0 = -0.095
+shader_parameter/r1 = 0.07
+shader_parameter/r2 = 0.3
+shader_parameter/r3 = 0.365
+shader_parameter/r4 = 1.635
+shader_parameter/r5 = 1.7
+shader_parameter/r6 = 1.735
+shader_parameter/r7 = 1.8
+shader_parameter/r8 = 2.655
+shader_parameter/r9 = 3.0

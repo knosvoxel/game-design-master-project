@@ -49,7 +49,7 @@ func lifted():
 	if start_frozen && !initial_lift:
 		self.freeze = false
 		initial_lift = true
-		
+	set_collision_mask_value(1, false)
 	linear_velocity = Vector3.ZERO
 	angular_velocity = Vector3.ZERO
 	held_by_submarine = true
@@ -57,6 +57,7 @@ func lifted():
 
 func let_go():
 	held_by_submarine = false
+	set_collision_mask_value(1, true)
 	
 	if in_placement_area:
 		hovered_placement_area.place_object(self)

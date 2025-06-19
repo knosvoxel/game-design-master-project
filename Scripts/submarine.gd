@@ -52,6 +52,8 @@ var starting_rot_lift : Vector3
 var lift_progress := 0.0
 @export var lift_duration := 1.0
 
+@onready var rotation_last_frame = global_rotation
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
@@ -78,23 +80,21 @@ func _physics_process(delta):
 	if held_liftable:
 		beam.update_beam(held_liftable)
 		
+		var rotation_change_since_last_frame = rotation_last_frame - global_rotation
+		
+		held_liftable.global_rotation -= rotation_change_since_last_frame
+		
 		var lift_state = lift_progress / lift_duration
 		if lift_state <= 1.0:
 			held_liftable.expected_position = lerp(starting_pos_lift, holding_position.global_position, lift_state)
-			
-			var start_quat = Quaternion.from_euler(starting_rot_lift)
-			var target_quat = Quaternion.from_euler(rotation)
-			
-			var interpolated_quat = start_quat.slerp(target_quat, lift_state)
-			
-			held_liftable.rotation = interpolated_quat.get_euler()
 		else:
 			held_liftable.expected_position = holding_position.global_position
-			held_liftable.rotation = rotation
 	
 		lift_progress += delta
 		
 		button_prompt.visible = false
+		
+	rotation_last_frame = global_rotation
 
 
 func _unhandled_input(event : InputEvent) -> void:

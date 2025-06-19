@@ -14,7 +14,8 @@ color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
 [sub_resource type="Gradient" id="Gradient_8ymeu"]
-colors = PackedColorArray(0.843818, 0.324566, 0.328861, 1, 0.53758, 0.167025, 0.176539, 1)
+offsets = PackedFloat32Array(0.00352113, 1)
+colors = PackedColorArray(0.237693, 0.561068, 0.589194, 1, 0, 0.768556, 0.27386, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178

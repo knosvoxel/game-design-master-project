@@ -61,7 +61,7 @@ void vertex() {
 	uv1_triplanar_pos = VERTEX * uv1_scale + uv1_offset;
 	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
 	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
-	
+
 	y = -VERTEX.z;
 }
 
@@ -76,13 +76,13 @@ vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos
 void fragment() {
 	vec4 albedo_tex = triplanar_texture(texture_albedo, uv1_power_normal, uv1_triplanar_pos);
 	ALBEDO = albedo * albedo_tex.rgb;
-	
+
 	vec4 ring_tex = triplanar_texture(ring_noise, uv1_power_normal, uv1_triplanar_pos);
 	vec4 ring_tex_2 = triplanar_texture(ring_noise_2, uv1_power_normal, uv1_triplanar_pos);
-	
+
 	if (y > r0 && y <= r1 || y > r2 && y <= r3 || y > r4 && y <= r5 ||
 		y > r6 && y <= r7 ||y > r8 && y <= r9){
-	
+
 		ALBEDO = mix(ring_color * ring_tex_2.rgb, albedo * albedo_tex.rgb, ring_tex.x);
 	}
 

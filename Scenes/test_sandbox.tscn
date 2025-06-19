@@ -1,4 +1,4 @@
-[gd_scene load_steps=96 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=97 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -30,6 +30,7 @@
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Scripts/fish.gdshader" id="28_l5h5e"]
 [ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
 [ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="30_tyn4n"]
+[ext_resource type="PackedScene" uid="uid://legh0j0k60vs" path="res://Scenes/Mesh Scenes/vase.tscn" id="31_0tguw"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -1240,3 +1241,11 @@ expected_rotation = 270.0
 [node name="Rotateable5" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1683, 3.35768, 35.2193)
 expected_rotation = 0.0
+
+[node name="vase" parent="." instance=ExtResource("31_0tguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8825, 3.42781, 25.7597)
+
+[node name="vase2" parent="." instance=ExtResource("31_0tguw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8825, 3.42781, 27.2156)
+detail_color_1 = Color(0.305629, 0.539567, 0.649537, 1)
+detail_color_2 = Color(0.179619, 0.349757, 0.428214, 1)

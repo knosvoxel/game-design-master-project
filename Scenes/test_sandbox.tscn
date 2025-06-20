@@ -1,4 +1,4 @@
-[gd_scene load_steps=97 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=98 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -16,7 +16,6 @@
 [ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/wobble.gd" id="12_3gayg"]
 [ext_resource type="Script" uid="uid://cr7j3mx0cbcq2" path="res://Scripts/interactable.gd" id="12_mlett"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_wxadp"]
-[ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="15_miblw"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="18_2hmo4"]
 [ext_resource type="PackedScene" uid="uid://b051v2o7ambir" path="res://Scenes/rotateable_statue.tscn" id="18_4lh05"]
 [ext_resource type="Script" uid="uid://bv5jnn4dsn0hq" path="res://Scripts/button.gd" id="19_fjxwk"]
@@ -31,6 +30,7 @@
 [ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
 [ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="30_tyn4n"]
 [ext_resource type="PackedScene" uid="uid://legh0j0k60vs" path="res://Scenes/Mesh Scenes/vase.tscn" id="31_0tguw"]
+[ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="32_gmtt5"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -247,9 +247,32 @@ shader_parameter/energy = 1.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ub4hi"]
 material = SubResource("ShaderMaterial_bqmb7")
 
+[sub_resource type="Shader" id="Shader_0tguw"]
+code = "// https://godotshaders.com/shader/uv-light-2d-and-3d/
+shader_type spatial;
+
+uniform sampler2D tex;
+uniform vec4 color: source_color = vec4(0, 1, 1, 1);
+uniform float energy: hint_range(0, 16) = 1;
+
+void fragment() {
+	EMISSION = color.rgb * energy;
+	ALPHA = 0.0;
+}
+
+void light() {
+	vec4 pixel = textureLod(tex, UV, 1.0);
+	DIFFUSE_LIGHT = vec3(0.0);
+	SPECULAR_LIGHT = vec3(0.0);
+	ALPHA = ATTENUATION * pixel.a;
+	if (ATTENUATION == 1.0) {
+		ALPHA = 0.0;
+	}
+}"
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_xokg2"]
 render_priority = 0
-shader = ExtResource("15_miblw")
+shader = SubResource("Shader_0tguw")
 shader_parameter/color = Color(0.372549, 1, 0.45098, 1)
 shader_parameter/energy = 1.0
 
@@ -258,7 +281,7 @@ material = SubResource("ShaderMaterial_xokg2")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_43i28"]
 render_priority = 0
-shader = ExtResource("15_miblw")
+shader = SubResource("Shader_0tguw")
 shader_parameter/color = Color(0, 1, 1, 1)
 shader_parameter/energy = 1.0
 
@@ -1249,3 +1272,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8825, 3.42781, 25.7597)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8825, 3.42781, 27.2156)
 detail_color_1 = Color(0.305629, 0.539567, 0.649537, 1)
 detail_color_2 = Color(0.179619, 0.349757, 0.428214, 1)
+
+[node name="ControlPanelLights" parent="." instance=ExtResource("32_gmtt5")]
+transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 10.0155, 5.85566, 23.9257)

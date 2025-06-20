@@ -54,6 +54,7 @@ text = "Switch selected lens"
 label_settings = SubResource("LabelSettings_bmoax")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+layers = 2
 mesh = SubResource("QuadMesh_gtxcd")
 skeleton = NodePath("../SubViewport/Control")
 surface_material_override/0 = SubResource("StandardMaterial3D_o6b6d")

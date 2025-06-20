@@ -15,17 +15,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_3uk8e"]
+[sub_resource type="Gradient" id="Gradient_844w6"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mb4ha"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3uk8e"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_3uk8e")
+color_ramp = SubResource("Gradient_844w6")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -50,7 +50,7 @@ seamless = true
 color_ramp = SubResource("Gradient_bdvj6")
 noise = SubResource("FastNoiseLite_ir874")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wfuya"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mb4ha"]
 render_priority = 0
 shader = ExtResource("3_844w6")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -58,7 +58,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_mb4ha")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_3uk8e")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -90,7 +90,7 @@ mesh = NodePath("vase/vase combined")
 [node name="vase" parent="." instance=ExtResource("2_kllm5")]
 
 [node name="vase combined" parent="vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_wfuya")
+surface_material_override/0 = SubResource("ShaderMaterial_mb4ha")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, -0.5, 0, 0.5, -2.18557e-08, 0, 0, 0)

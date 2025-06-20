@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://ba0ugtn4nb7rc"]
+
+[ext_resource type="Shader" uid="uid://bybdidbjs2ji" path="res://Shaders/light.gdshader" id="1_7n1ga"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_7n1ga")
+shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/emissive_color = Color(1, 1, 1, 1)
+shader_parameter/emissive_strength = 5.0

@@ -19,10 +19,13 @@ var propeller_speed := 0.0
 @export var beam_travel_speed = 1.0
 @export var liftable_distance_tolerance = 0.5
 
+var current_light_state = 0
 @export var lights : Array[SpotLight3D]
 @export var light_cones : Array[MeshInstance3D]
 @export var unlocked_lights : Array[SpotLight3D]
-var current_light_state = 0
+@export var lens_meshes : Array[Node3D]
+
+@export var light_boxes : Array[MeshInstance3D]
 
 @export var button_prompt_offset := Vector3.ZERO
 
@@ -62,6 +65,9 @@ func _ready():
 	
 	for light_cone in light_cones:
 		light_cone.visible = false
+		
+	for mesh in lens_meshes:
+		mesh.visible = false
 	
 	lights[0].visible = true
 	light_cones[0].visible = true
@@ -104,14 +110,19 @@ func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("light_switch"):
 		unlocked_lights[current_light_state].visible = false
 		light_cones[current_light_state].visible = false
+		light_boxes[current_light_state].disable_light()
+		if current_light_state != 0:
+			lens_meshes[current_light_state - 1].disable_glow()
 		
 		var new_light_state = (current_light_state + 1) % (unlocked_lights.size())
 		current_light_state = new_light_state
 		
 		unlocked_lights[current_light_state].visible = true
 		light_cones[current_light_state].visible = true
-
-
+		light_boxes[current_light_state].enable_light()
+		if current_light_state != 0:
+			lens_meshes[current_light_state - 1].enable_glow()
+			
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
@@ -214,4 +225,9 @@ func _on_interaction_box_body_exited(body):
 		objects_in_range.erase(body)
 
 func unlock_lens(type : Unlocks.LensType):
+	match type:
+		Unlocks.LensType.RED: lens_meshes[0].visible = true
+		Unlocks.LensType.GREEN: lens_meshes[0].visible = true
+		Unlocks.LensType.BLUE: lens_meshes[0].visible = true
+	
 	unlocked_lights.push_back(lights[int(type) + 1])

@@ -1,6 +1,6 @@
 [gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://dx68cy05ywgnr"]
 
-[ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Scripts/fish.gdshader" id="1_m7yaj"]
+[ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Shaders/fish.gdshader" id="1_m7yaj"]
 
 [resource]
 render_priority = 0

@@ -1,4 +1,4 @@
-[gd_scene load_steps=60 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=61 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
 [ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
 [ext_resource type="PackedScene" uid="uid://y57fvryj6n73" path="res://Scenes/control panels/control_panel_movement.tscn" id="41_dwuk5"]
+[ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="41_ekdkv"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -1955,9 +1956,12 @@ max_dist = 10.0
 min_dist = 2.0
 
 [node name="ControlPanelLights" parent="." instance=ExtResource("40_ekdkv")]
-transform = Transform3D(5.23269e-05, 0, -1.5, 0, 1.5, 0, 1.5, 0, 5.23269e-05, 46.7626, 8.24154, 25.9421)
+transform = Transform3D(0.571945, 0, -1.91648, 0, 2, 0, 1.91648, 0, 0.571945, 47.8558, 11.0181, 24.6884)
 max_dist = 10.0
 min_dist = 2.0
+
+[node name="ControlPanelLightsHidden" parent="." instance=ExtResource("41_ekdkv")]
+transform = Transform3D(0.428959, 0, -1.43736, 0, 1.5, 0, 1.43736, 0, 0.428959, 49.5172, 11.3166, 25.2761)
 
 [node name="ControlPanelMovement" parent="." instance=ExtResource("41_dwuk5")]
 transform = Transform3D(0.505733, 0, -0.86269, 0, 1, 0, 0.86269, 0, 0.505733, -20.653, 17.29, 24.119)

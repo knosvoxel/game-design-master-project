@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=53 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -22,22 +22,13 @@
 [ext_resource type="PackedScene" uid="uid://cw65c5e8xv27" path="res://Scenes/Mesh Scenes/algae_smooth.tscn" id="20_vnlbm"]
 [ext_resource type="PackedScene" uid="uid://bcriikchkmm1x" path="res://Scenes/Mesh Scenes/algae_rough.tscn" id="21_ih1iq"]
 [ext_resource type="PackedScene" uid="uid://ciuwj2siets5q" path="res://Scenes/Mesh Scenes/anemone.tscn" id="22_fbkc6"]
+[ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="22_yllx8"]
 [ext_resource type="PackedScene" uid="uid://bwkutyhc7dvwf" path="res://Scenes/Mesh Scenes/coral.tscn" id="23_74mrv"]
 [ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="24_wes1m"]
 [ext_resource type="PackedScene" uid="uid://i1takwbghjxk" path="res://Scenes/Mesh Scenes/crystal_2.tscn" id="25_1ysmc"]
 [ext_resource type="PackedScene" uid="uid://d4kpuhoifk46r" path="res://Scenes/Mesh Scenes/crystal_octagon.tscn" id="26_ayke2"]
 [ext_resource type="PackedScene" uid="uid://b051v2o7ambir" path="res://Scenes/rotateable_statue.tscn" id="26_vnlbm"]
 [ext_resource type="PackedScene" uid="uid://cagux815pos43" path="res://Scenes/lens_unlock.tscn" id="27_ih1iq"]
-[ext_resource type="Texture2D" uid="uid://bw5d6kpy2uiaj" path="res://Textures/InputPrompts/keyboard_tab_outline.png" id="28_fbkc6"]
-[ext_resource type="Texture2D" uid="uid://bncfji6kj6wi8" path="res://Textures/InputPrompts/keyboard_e_outline.png" id="29_yllx8"]
-[ext_resource type="Texture2D" uid="uid://by2m5om6iwrvr" path="res://Textures/InputPrompts/keyboard_ctrl_outline.png" id="30_k1mc0"]
-[ext_resource type="Texture2D" uid="uid://ch85y0b4ncsx6" path="res://Textures/InputPrompts/keyboard_w_outline.png" id="30_ttjps"]
-[ext_resource type="Texture2D" uid="uid://tbtt2l51k2qj" path="res://Textures/InputPrompts/keyboard_space_outline.png" id="31_3keyo"]
-[ext_resource type="Texture2D" uid="uid://bfvo68kjy1os3" path="res://Textures/InputPrompts/mouse_move.png" id="31_32egg"]
-[ext_resource type="Texture2D" uid="uid://llsjagq3m2s" path="res://Textures/InputPrompts/keyboard_s_outline.png" id="31_k1mc0"]
-[ext_resource type="Texture2D" uid="uid://77ruophi2t62" path="res://Textures/InputPrompts/mouse_scroll_vertical.png" id="32_2eywh"]
-[ext_resource type="Texture2D" uid="uid://cc0txen4jopma" path="res://Textures/InputPrompts/keyboard_a_outline.png" id="32_3keyo"]
-[ext_resource type="Texture2D" uid="uid://b68elwkk3q2qn" path="res://Textures/InputPrompts/keyboard_d_outline.png" id="33_32egg"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
 [ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
 [ext_resource type="PackedScene" uid="uid://y57fvryj6n73" path="res://Scenes/control panels/control_panel_movement.tscn" id="41_dwuk5"]
@@ -157,6 +148,10 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_ol8nu")
 
+[sub_resource type="PrismMesh" id="PrismMesh_ttjps"]
+material = ExtResource("22_yllx8")
+size = Vector3(0.5, 2, 0.1)
+
 [node name="Level1Test" type="Node3D"]
 script = ExtResource("1_g8fdg")
 
@@ -209,7 +204,7 @@ directional_shadow_max_distance = 250.0
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.7227, 15.9468, 25.8326)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.8816, 15.9468, 25.8326)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)
@@ -1397,12 +1392,17 @@ rotateable_locked = false
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, -12.0051, 16.9742)
 
 [node name="Rotateable Statue3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0.400765, 0.916181, 1.7518e-08, -0.916181, 0.400765, -4.00475e-08, 87.2174, 13.1393, -9.46466)
+transform = Transform3D(-4.70681e-08, 1.46834e-09, 1, 0.400765, 0.916181, 1.7518e-08, -0.916181, 0.400765, -4.37114e-08, 87.2174, 13.1393, -9.46466)
 liftable_locked = true
 rotateable_locked = false
 
 [node name="pillar3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, 8.79932, -11.4975)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/pillar3"]
+transform = Transform3D(1, 0, 0, 0, 4.37114e-08, 1, 0, 1, -4.37114e-08, 0, 9.52305, 1.90253)
+layers = 2
+mesh = SubResource("PrismMesh_ttjps")
 
 [node name="Rotateable Statue4" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0.400765, 0.916181, 1.7518e-08, -0.916181, 0.400765, -4.00475e-08, 106.425, -8.74373, 20.7668)
@@ -1870,85 +1870,6 @@ skeleton = NodePath("../../../..")
 [node name="Godray8" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
 transform = Transform3D(3.9, 0, 0, 0, 3.57311, -1.56298, 0, 1.56298, 3.57311, 156.141, 37.0395, -5.6576)
 skeleton = NodePath("../../../..")
-
-[node name="Cotnrols" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2973, 16.4915, 22.8788)
-visible = false
-
-[node name="Lights" type="Node3D" parent="Cotnrols"]
-
-[node name="TAB" type="Sprite3D" parent="Cotnrols/Lights"]
-billboard = 1
-no_depth_test = true
-texture = ExtResource("28_fbkc6")
-
-[node name="FW BW" type="Node3D" parent="Cotnrols"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
-
-[node name="W" type="Sprite3D" parent="Cotnrols/FW BW"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("30_ttjps")
-
-[node name="S" type="Sprite3D" parent="Cotnrols/FW BW"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("31_k1mc0")
-
-[node name="Camera" type="Node3D" parent="Cotnrols"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
-
-[node name="Move" type="Sprite3D" parent="Cotnrols/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("31_32egg")
-
-[node name="Scroll" type="Sprite3D" parent="Cotnrols/Camera"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("32_2eywh")
-
-[node name="Panning" type="Node3D" parent="Cotnrols"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
-
-[node name="A" type="Sprite3D" parent="Cotnrols/Panning"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.3)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("32_3keyo")
-
-[node name="D" type="Sprite3D" parent="Cotnrols/Panning"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.3)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("33_32egg")
-
-[node name="Up Down" type="Node3D" parent="Cotnrols"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
-
-[node name="Ctrl" type="Sprite3D" parent="Cotnrols/Up Down"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("30_k1mc0")
-
-[node name="Space" type="Sprite3D" parent="Cotnrols/Up Down"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
-billboard = 1
-no_depth_test = true
-texture = ExtResource("31_3keyo")
-
-[node name="Interact" type="Node3D" parent="Cotnrols"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
-
-[node name="E" type="Sprite3D" parent="Cotnrols/Interact"]
-billboard = 1
-no_depth_test = true
-texture = ExtResource("29_yllx8")
 
 [node name="ControlPanelInteract" parent="." instance=ExtResource("39_sniom")]
 transform = Transform3D(-0.23235, 0, -1.4819, 0, 1.5, 0, 1.4819, 0, -0.23235, -9.34842, 16.2471, 29.6628)

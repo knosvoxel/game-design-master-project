@@ -1,9 +1,10 @@
-[gd_scene load_steps=18 format=3 uid="uid://b051v2o7ambir"]
+[gd_scene load_steps=20 format=3 uid="uid://b051v2o7ambir"]
 
 [ext_resource type="Script" uid="uid://dnstkm3jjskxm" path="res://Scripts/rotateable_statue.gd" id="1_o7wbv"]
 [ext_resource type="Script" uid="uid://dojndh51hnr5x" path="res://Scripts/rotateable.gd" id="2_onhxn"]
 [ext_resource type="PackedScene" uid="uid://legh0j0k60vs" path="res://Scenes/Mesh Scenes/vase.tscn" id="3_fc2sv"]
 [ext_resource type="Shader" uid="uid://byfv4m2vmarnp" path="res://Shaders/vase.gdshader" id="4_vavus"]
+[ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="5_chau1"]
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_vavus"]
 points = PackedVector3Array(-0.0310273, -0.882134, -2.22851, -0.0310273, -0.875572, -2.27881, 0.0308586, -0.882134, -2.22851, 0, -0.86141, -1.64272, -0.430672, -0.746049, -1.64272, -0.0310273, -0.853812, -2.33194, 0.0308586, -0.875572, -2.27881, -0.277053, -0.479751, -2.68291, 0.430672, -0.746049, -1.64272, 0, -0.841723, -1.26264, -0.420892, -0.728952, -1.26264, -0.728972, -0.420862, -1.26264, -0.746004, -0.430705, -1.64272, -0.0310273, -0.820654, -2.3715, 0.0308586, -0.853812, -2.33194, 0.276885, -0.479751, -2.68291, -0.479742, -0.277005, -2.68291, -0.411617, -0.23763, -2.73123, -0.237595, -0.411536, -2.73123, 0, -0.475261, -2.73123, 0, -0.554011, -2.68291, 0.745835, -0.430705, -1.64272, 0.728804, -0.420862, -1.26264, 0.420723, -0.728952, -1.26264, 0.479574, -0.277005, -2.68291, 0, -0.495985, 0.0174556, -0.194932, -0.429496, 0.0174556, -0.61869, -0.357309, -0.882571, -0.71447, 0, -0.882571, -0.841615, 0, -1.26264, -0.861344, 0, -1.64272, -0.337759, -0.247992, 0.0174556, -0.554107, 0, -2.68291, 0.0308586, -0.820654, -2.3715, 0.237426, -0.411536, -2.73123, 0.411448, -0.23763, -2.73123, -0.475189, 0, -2.73123, -0.358837, 0, -2.76598, -0.310779, -0.179432, -2.76598, -0.179419, -0.310681, -2.76598, 0, -0.358863, -2.76598, 0.861344, 0, -1.64272, 0.553938, 0, -2.68291, 0.841446, 0, -1.26264, 0.714302, 0, -0.882571, 0.618522, -0.357309, -0.882571, 0.33759, -0.247992, 0.0174556, 0.194764, -0.429496, 0.0174556, 0.193246, -0.427251, 0.0239549, 0, -0.493049, 0.0239549, -0.193415, -0.427251, 0.0239549, -0.61869, 0.357136, -0.882571, -0.728972, 0.420689, -1.26264, -0.389864, 0, 0.0174556, -0.337759, 0.24782, 0.0174556, -0.746004, 0.430533, -1.64272, -0.335229, -0.246783, 0.0236723, -0.387166, 0, 0.0236723, -0.479742, 0.276833, -2.68291, -0.411617, 0.237458, -2.73123, 0.17925, -0.310681, -2.76598, 0.31061, -0.179432, -2.76598, 0.358668, 0, -2.76598, 0.475021, 0, -2.73123, -0.310779, 0.179259, -2.76598, -0.013996, 0.00794405, -2.86037, -0.0160195, 0, -2.86037, -0.013996, -0.00811672, -2.86037, -0.00809407, -0.0139884, -2.86037, 0, -0.0160608, -2.86037, 0.00792539, -0.0139884, -2.86037, 0.745835, 0.430533, -1.64272, 0.728804, 0.420689, -1.26264, 0.411448, 0.237458, -2.73123, 0.479574, 0.276833, -2.68291, 0.618522, 0.357136, -0.882571, 0.33759, 0.24782, 0.0174556, 0.389696, 0, 0.0174556, 0.386998, 0, 0.0236723, 0.335061, -0.246783, 0.0236723, 0.189368, -0.421725, 0.0264983, 0, -0.486314, 0.0264983, -0.189536, -0.421725, 0.0264983, -0.420892, 0.728779, -1.26264, -0.430672, 0.745876, -1.64272, -0.194932, 0.429324, 0.0174556, -0.335229, 0.246611, 0.0236723, -0.193415, 0.427079, 0.0239549, -0.277053, 0.479578, -2.68291, -0.329159, -0.24402, 0.0262156, -0.38059, 0, 0.0262156, -0.237595, 0.411363, -2.73123, 0.0138273, -0.00811672, -2.86037, 0.31061, 0.179259, -2.76598, 0.0158508, 0, -2.86037, 0.0138273, 0.00794405, -2.86037, -0.179419, 0.310508, -2.76598, -0.00809407, 0.0138157, -2.86037, 0.430672, 0.745876, -1.64272, 0.420723, 0.728779, -1.26264, 0.194764, 0.429324, 0.0174556, 0.237426, 0.411363, -2.73123, 0.276885, 0.479578, -2.68291, 0.193246, 0.427079, 0.0239549, 0.335061, 0.246611, 0.0236723, 0.380421, 0, 0.0262156, 0.32899, -0.24402, 0.0262156, 0.189368, 0.421552, 0.0264983, -0.189536, 0.421552, 0.0264983, 0, 0.84155, -1.26264, 0, 0.495812, 0.0174556, 0, 0.861238, -1.64272, -0.0310273, 0.882134, -2.22851, -0.0310273, 0.875399, -2.27881, -0.329159, 0.243848, 0.0262156, 0, 0.486141, 0.0264983, 0, 0.492876, 0.0239549, 0, 0.553838, -2.68291, 0, 0.475088, -2.73123, -0.0310273, 0.853639, -2.33194, -0.0310273, 0.820481, -2.3715, 0, 0.358691, -2.76598, 0.17925, 0.310508, -2.76598, 0.00792539, 0.0138157, -2.86037, 0, 0.0158881, -2.86037, 0.0308586, 0.875399, -2.27881, 0.0308586, 0.882134, -2.22851, 0.0308586, 0.820481, -2.3715, 0.0308586, 0.853639, -2.33194, 0.32899, 0.243848, 0.0262156)
@@ -19,17 +20,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_vavus"]
+[sub_resource type="Gradient" id="Gradient_chau1"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_chau1"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_55cl8"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_vavus")
+color_ramp = SubResource("Gradient_chau1")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -54,7 +55,7 @@ seamless = true
 color_ramp = SubResource("Gradient_bdvj6")
 noise = SubResource("FastNoiseLite_ir874")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_55cl8"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6usw7"]
 render_priority = 0
 shader = ExtResource("4_vavus")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -62,7 +63,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_chau1")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_55cl8")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -81,6 +82,10 @@ shader_parameter/r6 = 1.735
 shader_parameter/r7 = 1.8
 shader_parameter/r8 = 2.655
 shader_parameter/r9 = 3.0
+
+[sub_resource type="PrismMesh" id="PrismMesh_fyd4c"]
+material = ExtResource("5_chau1")
+size = Vector3(0.5, 2, 0.1)
 
 [node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh")]
 collision_layer = 8
@@ -101,10 +106,15 @@ shape = SubResource("ConvexPolygonShape3D_vavus")
 [node name="vase" parent="." instance=ExtResource("3_fc2sv")]
 
 [node name="vase combined" parent="vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_55cl8")
+surface_material_override/0 = SubResource("ShaderMaterial_6usw7")
 
 [node name="StaticBody3D" parent="vase/vase combined" index="0"]
 collision_layer = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="vase/vase combined" index="1"]
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -1.067, -1.2)
+layers = 2
+mesh = SubResource("PrismMesh_fyd4c")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, -0.5, 0, 0.5, -2.18557e-08, 0, 0, 0)

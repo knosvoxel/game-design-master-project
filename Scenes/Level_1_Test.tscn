@@ -1383,7 +1383,6 @@ angle_addition = -90.0
 transform = Transform3D(-4.37114e-08, 0, 1, 0.400765, 0.916181, 1.7518e-08, -0.916181, 0.400765, -4.00475e-08, 108.481, 6.98238, -17.5549)
 liftable_locked = true
 rotateable_locked = false
-expected_rotation = 180.0
 
 [node name="pillar" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 108.478, 2.64237, -19.5877)

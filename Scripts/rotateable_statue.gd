@@ -9,10 +9,10 @@ signal correct_rotation_hit
 ## if true: object can't be rotated
 @export var rotateable_locked := true
 
-@export var expected_rotation := 90.0
+@export var expected_rotation := 90
 var correct_rotation := false
 
-@export var angle_addition := 90.0
+@export var angle_addition := 90
 @export var rotation_duration := 1.0
 
 func _ready():

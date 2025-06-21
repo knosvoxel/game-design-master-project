@@ -2,7 +2,7 @@ extends Interactable
 class_name Rotateable
 
 ## rotation in degrees
-@export var angle_addition := 90.0
+@export var angle_addition := 90
 ## duration in seconds
 @export var rotation_duration := 1.0
 
@@ -36,7 +36,7 @@ func _start_rotation():
 	rotation_progress = 0.0
 	
 	var startoff_angle_deg = mesh.rotation_degrees.y
-	var target_angle_deg = startoff_angle_deg + angle_addition
+	var target_angle_deg = startoff_angle_deg + float(angle_addition)
 	
 	startoff_angle = deg_to_rad(startoff_angle_deg)
 	target_angle = deg_to_rad(target_angle_deg)

@@ -1658,17 +1658,25 @@ transform = Transform3D(-3.87076, 0, 3.00453, 1.20411, 4.48929, 1.55127, -2.7526
 transform = Transform3D(-4.37114e-08, -1, 0, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 8.01895, -18.3996)
 lens_to_unlock = 1
 
-[node name="fence_gate" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("18_ymlpa")]
+[node name="fence_gate" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.2251e-08, 7.94523e-08, 1, 0.801531, 2.74854, -9.78639e-09, -1.83236, 1.2023, -4.37114e-08, 303.272, 14.0565, -43.7312)
+activator = NodePath("../ExampleLaserDestination")
+activator_signal_name = "valid_state"
 
-[node name="fence_gate2" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("18_ymlpa")]
+[node name="fence_gate2" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.22511e-08, 7.9452e-08, 1, 0.801531, 2.74854, -9.78626e-09, -1.83236, 1.2023, -4.37114e-08, 303.272, 28.6369, -37.3533)
+activator = NodePath("../ExampleLaserDestination")
+activator_signal_name = "valid_state"
 
-[node name="fence_gate3" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("18_ymlpa")]
+[node name="fence_gate3" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.71244e-08, -6.27407e-08, -1, -0.801531, 2.74854, -3.70619e-09, 1.83236, 1.2023, -4.37114e-08, 303.239, 6.07664, -25.4886)
+activator = NodePath("../ExampleLaserDestination")
+activator_signal_name = "valid_state"
 
-[node name="fence_gate4" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("18_ymlpa")]
+[node name="fence_gate4" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.71244e-08, -6.27407e-08, -1, -0.801531, 2.74854, -3.7062e-09, 1.83236, 1.2023, -4.37114e-08, 303.239, 20.6571, -19.1107)
+activator = NodePath("../ExampleLaserDestination")
+activator_signal_name = "valid_state"
 
 [node name="Pillars" type="Node3D" parent="Environment_Rocks/Fourth_Part"]
 
@@ -1897,14 +1905,15 @@ transform = Transform3D(3.9, 0, 0, 0, 3.57311, -1.56298, 0, 1.56298, 3.57311, 15
 skeleton = NodePath("../../../..")
 
 [node name="Laser" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
-transform = Transform3D(-0.185035, 0.154531, -0.970507, -0.334452, 0.918706, 0.21005, 0.924069, 0.363454, -0.11831, 192.803, 23.8639, 33.9016)
+transform = Transform3D(0.251878, 0.694914, -0.673537, -0.406808, 0.707527, 0.577853, 0.878103, 0.128452, 0.460908, 193.023, 23.8596, 33.8997)
 script = ExtResource("31_3keyo")
+raycast_length = 50.0
 ray_material = SubResource("ShaderMaterial_2eywh")
 laser_width = 0.1
 laser_destinations = [NodePath("../ExampleLaserDestination")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
-transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
 spot_range = 36.4761
 
 [node name="rock" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("7_trmu5")]
@@ -1938,7 +1947,7 @@ surface_material_override/0 = ExtResource("34_2eywh")
 shape = SubResource("ConvexPolygonShape3D_w48oc")
 
 [node name="ExampleLaserDestination" type="StaticBody3D" parent="Environment_Rocks/Fourth_Part"]
-transform = Transform3D(-1.31134e-07, 0.479229, -2.96147, -1.2023, 2.71325, 0.43906, 2.74854, 1.18686, 0.192058, 290.034, 5.12109, -18.2172)
+transform = Transform3D(1.86265e-08, 0.798714, -4.93579, -2.00383, 4.52208, 0.731766, 4.5809, 1.9781, 0.320098, 287.901, 8.25268, -16.8473)
 collision_layer = 16
 collision_mask = 0
 script = ExtResource("33_32egg")
@@ -1947,22 +1956,26 @@ script = ExtResource("33_32egg")
 shape = SubResource("BoxShape3D_2eywh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/Fourth_Part/ExampleLaserDestination"]
-transform = Transform3D(1, 4.26326e-14, 1.59872e-14, -1.42109e-14, 1, -1.69744e-15, 7.10543e-15, -7.261e-15, 1, -1.39319, -0.131842, 0.814743)
+transform = Transform3D(1, 4.26326e-14, 1.59872e-14, -1.42109e-14, 1, -1.69744e-15, 7.10543e-15, -7.261e-15, 1, 0, 0, 0)
 mesh = SubResource("BoxMesh_asb1d")
 
 [node name="Laser3" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
-transform = Transform3D(-0.275858, -0.729897, -0.625422, -0.909835, -0.0115714, 0.41481, -0.310005, 0.683459, -0.660894, 157.192, 7.02275, -18.6242)
+transform = Transform3D(-0.0264462, -0.0200846, -0.999449, -0.411774, 0.911256, -0.00741637, 0.910903, 0.411351, -0.0323696, 157.192, 7.89994, -18.2405)
 script = ExtResource("31_3keyo")
+raycast_length = 500.0
 ray_material = SubResource("ShaderMaterial_2eywh")
-laser_width = 0.1
+laser_width = 0.2
 laser_destinations = [NodePath("../ExampleLaserDestination")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser3"]
-transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
-spot_range = 36.4761
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
+visible = false
+layers = 4
+spot_range = 138.248
+spot_angle = 67.8249
 
 [node name="pillar" parent="." instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, -1.56462e-07, 2.68221e-07, -4.47035e-08, 0.5, -4.09782e-08, 0, 4.47035e-08, 0.5, 155.319, 1.90415, 4.07402)
+transform = Transform3D(0.5, -1.56462e-07, 2.68221e-07, -4.47035e-08, 0.5, -4.09782e-08, 0, 4.47035e-08, 0.5, 155.319, 1.97692, 2.71226)
 
 [node name="ControlPanelInteract" parent="." instance=ExtResource("39_sniom")]
 transform = Transform3D(-0.23235, 0, -1.4819, 0, 1.5, 0, 1.4819, 0, -0.23235, -9.34842, 16.2471, 29.6628)
@@ -1983,6 +1996,78 @@ max_dist = 10.0
 min_dist = 2.0
 
 [node name="Rotateable Statue" parent="." instance=ExtResource("30_ttjps")]
-transform = Transform3D(0.981026, 0, -0.193875, 0, 1, 0, 0.193875, 0, 0.981026, 155.036, 6.72681, 3.99259)
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 155.384, 6.72681, 2.63083)
 liftable_locked = true
 rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar2" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(-2.18557e-08, -4.47035e-08, -0.5, -4.47035e-08, 0.5, -4.09782e-08, 0.5, -1.56462e-07, 2.46365e-07, 155.15, 1.96585, -16.3421)
+
+[node name="Rotateable Statue2" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(-0.707107, 0, -0.707106, 0, 1, 0, 0.707106, 0, -0.707107, 155.09, 6.687, -16.39)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar3" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(-2.18557e-08, -4.47035e-08, -0.5, -4.47035e-08, 0.5, -4.09782e-08, 0.5, -1.56462e-07, 2.46365e-07, 187.731, 2.59523, -15.1925)
+
+[node name="Rotateable Statue3" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(0.707107, 0, -0.707107, 0, 1, 0, 0.707107, 0, 0.707107, 187.641, 7.342, -15.185)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar4" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.5, -1.79614e-07, 2.68221e-07, -4.47035e-08, 0.573987, -4.09782e-08, 0, 5.13184e-08, 0.5, 187.764, 2.27435, 1.81277)
+
+[node name="Rotateable Statue4" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 187.633, 7.757, 1.748)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar5" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.5, -1.64677e-07, 2.68221e-07, -4.47035e-08, 0.526251, -4.09782e-08, 0, 4.70505e-08, 0.5, 211.498, 3.10429, 2.41147)
+
+[node name="Rotateable Statue5" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 211.315, 8.147, 2.3)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar6" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.5, -2.16379e-07, 2.68221e-07, -4.47035e-08, 0.691474, -4.09782e-08, 0, 6.18226e-08, 0.5, 209.894, 2.4684, -21.36)
+
+[node name="Rotateable Statue6" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 209.96, 9.142, -21.104)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar7" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.5, -1.94306e-07, 2.68221e-07, -4.47035e-08, 0.620936, -4.09782e-08, 0, 5.5516e-08, 0.5, 227.26, 3.09238, -21.1558)
+
+[node name="Rotateable Statue7" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 227.21, 9, -21.104)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true
+
+[node name="pillar8" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.5, -2.30496e-07, 2.68221e-07, -4.47035e-08, 0.736588, -4.09782e-08, 0, 6.58561e-08, 0.5, 227.962, 3.12963, 1.30776)
+
+[node name="Rotateable Statue8" parent="." instance=ExtResource("30_ttjps")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, 228.08, 10, 1.174)
+liftable_locked = true
+rotateable_locked = false
+locked = true
+start_frozen = true

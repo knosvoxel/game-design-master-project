@@ -227,7 +227,7 @@ func _on_interaction_box_body_exited(body):
 func unlock_lens(type : Unlocks.LensType):
 	match type:
 		Unlocks.LensType.RED: lens_meshes[0].visible = true
-		Unlocks.LensType.GREEN: lens_meshes[0].visible = true
-		Unlocks.LensType.BLUE: lens_meshes[0].visible = true
+		Unlocks.LensType.GREEN: lens_meshes[1].visible = true
+		Unlocks.LensType.BLUE: lens_meshes[2].visible = true
 	
 	unlocked_lights.push_back(lights[int(type) + 1])

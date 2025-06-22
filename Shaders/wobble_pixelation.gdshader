@@ -18,7 +18,6 @@ uniform float lens_distortion_strength: hint_range(0, 0.1) = 0.05;
 
 uniform sampler2D wobble_texture : filter_linear_mipmap, repeat_enable;
 uniform float wobble_amount = 0.01;
-uniform vec2 screen_texture_size;
 
 varying vec2 previous_pos;
 

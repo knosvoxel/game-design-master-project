@@ -55,8 +55,8 @@ noise = SubResource("FastNoiseLite_g8fdg")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ciqn"]
 shader = ExtResource("2_3h4rp")
-shader_parameter/shake = 0.015
-shader_parameter/noiseQuality = 250.0
+shader_parameter/shake = 0.0
+shader_parameter/noiseQuality = 0.1
 shader_parameter/noiseIntensity = 0.001
 shader_parameter/offsetIntensity = 0.0
 shader_parameter/colorOffsetIntensity = 0.1
@@ -68,7 +68,6 @@ shader_parameter/overlay_color = Color(1, 1, 1, 10)
 shader_parameter/lens_distortion_strength = 0.05
 shader_parameter/wobble_texture = SubResource("NoiseTexture2D_bcq1p")
 shader_parameter/wobble_amount = 0.02
-shader_parameter/screen_texture_size = Vector2(0, 0)
 
 [sub_resource type="QuadMesh" id="QuadMesh_gmg0q"]
 material = ExtResource("2_trmu5")
@@ -183,8 +182,8 @@ mouse_filter = 2
 
 [node name="WobblePixelation" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_5ciqn")
-offset_right = 1152.0
-offset_bottom = 648.0
+offset_right = 640.0
+offset_bottom = 480.0
 size_flags_horizontal = 3
 size_flags_vertical = 3
 mouse_filter = 2

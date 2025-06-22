@@ -1901,7 +1901,7 @@ transform = Transform3D(-0.185035, 0.154531, -0.970507, -0.334452, 0.918706, 0.2
 script = ExtResource("31_3keyo")
 ray_material = SubResource("ShaderMaterial_2eywh")
 laser_width = 0.1
-laser_destinations = [null]
+laser_destinations = [NodePath("../ExampleLaserDestination")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
 transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
@@ -1915,7 +1915,7 @@ transform = Transform3D(-0.722798, -0.0826282, -0.686102, -0.320102, 0.919925, 0
 script = ExtResource("31_3keyo")
 ray_material = SubResource("ShaderMaterial_asb1d")
 laser_width = 0.1
-laser_destinations = [null]
+laser_destinations = [NodePath("../ExampleLaserDestination")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser2"]
 transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
@@ -1955,7 +1955,7 @@ transform = Transform3D(-0.275858, -0.729897, -0.625422, -0.909835, -0.0115714, 
 script = ExtResource("31_3keyo")
 ray_material = SubResource("ShaderMaterial_2eywh")
 laser_width = 0.1
-laser_destinations = [null]
+laser_destinations = [NodePath("../ExampleLaserDestination")]
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser3"]
 transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)

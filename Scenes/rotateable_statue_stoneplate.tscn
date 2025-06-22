@@ -13,10 +13,11 @@ collision_mask = 7
 script = ExtResource("1_s2qev")
 mesh = NodePath("stone_plate/steinplatte")
 
-[node name="Rotateable" type="StaticBody3D" parent="."]
+[node name="Rotateable" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_uncaf")
+mesh = NodePath("../stone_plate/steinplatte")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
 transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)

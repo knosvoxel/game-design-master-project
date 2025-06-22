@@ -55,7 +55,7 @@ noise = SubResource("FastNoiseLite_g8fdg")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ciqn"]
 shader = ExtResource("2_3h4rp")
-shader_parameter/shake = 0.0
+shader_parameter/shake = 0.015
 shader_parameter/noiseQuality = 0.1
 shader_parameter/noiseIntensity = 0.001
 shader_parameter/offsetIntensity = 0.0

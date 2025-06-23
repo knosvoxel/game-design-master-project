@@ -1019,7 +1019,7 @@ directional_shadow_max_distance = 250.0
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.437, 8.91991, -1.19337)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.723, 15.947, 25.833)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)

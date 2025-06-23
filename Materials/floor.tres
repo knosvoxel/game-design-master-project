@@ -1,4 +1,4 @@
-[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://baomvdty1v0bg"]
+[gd_resource type="ShaderMaterial" load_steps=9 format=3 uid="uid://baomvdty1v0bg"]
 
 [ext_resource type="Shader" uid="uid://b4lrpvk6m7m6b" path="res://Shaders/ocean floor.gdshader" id="1_hayvq"]
 
@@ -8,6 +8,14 @@ frequency = 0.0025
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_xw8fe"]
 seamless = true
 noise = SubResource("FastNoiseLite_hayvq")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xw8fe"]
+frequency = 0.0025
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1fwau"]
+seamless = true
+as_normal_map = true
+noise = SubResource("FastNoiseLite_xw8fe")
 
 [sub_resource type="Gradient" id="Gradient_1fwau"]
 colors = PackedColorArray(0.8799, 0.723803, 0.543456, 1, 0.627909, 0.452397, 0.189215, 1)
@@ -28,5 +36,7 @@ render_priority = 0
 shader = ExtResource("1_hayvq")
 shader_parameter/noise = SubResource("NoiseTexture2D_ci81j")
 shader_parameter/height_noise = SubResource("NoiseTexture2D_xw8fe")
+shader_parameter/height_normals = SubResource("NoiseTexture2D_1fwau")
 shader_parameter/albedo = Color(0.808965, 0.701517, 0.50712, 1)
 shader_parameter/height = 0.0
+shader_parameter/normal_map_depth = 5.49

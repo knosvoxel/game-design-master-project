@@ -2,7 +2,7 @@ extends Liftable
 
 signal correct_rotation_hit
 
-@onready var rotateable = $Rotateable
+@onready var rotateable : Rotateable = $Rotateable
 
 ## if ture: object can't be lifted
 @export var liftable_locked := false
@@ -21,14 +21,19 @@ func _ready():
 	if rotateable_locked:
 		rotateable.lock()
 		rotateable.disable_collision()
+		rotateable.set_collision_layer_value(4, false)
 
 	if liftable_locked:
 		lock()
 		disable_collision()
+		set_collision_layer_value(4, false)
 		
 	rotateable.angle_addition = angle_addition
 	rotateable.rotation_duration = rotation_duration
-	
+
+func lifted():
+	super.lifted()
+
 
 func _physics_process(delta):
 	if fmod(floor(rad_to_deg(rotateable.rotation.y)), 360) == expected_rotation:
@@ -40,4 +45,4 @@ func _physics_process(delta):
 func placed_correctly():
 	super.placed_correctly()
 	rotateable.unlock()
-	
+	rotateable.set_collision_layer_value(4, true)

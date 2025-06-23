@@ -1,4 +1,4 @@
-[gd_scene load_steps=118 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=121 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -38,10 +38,12 @@
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="39_asb1d"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
 [ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
+[ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="41_4kb1c"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="41_4u2t4"]
 [ext_resource type="PackedScene" uid="uid://y57fvryj6n73" path="res://Scenes/control panels/control_panel_movement.tscn" id="41_dwuk5"]
 [ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="41_ekdkv"]
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="42_dcoeg"]
+[ext_resource type="PackedScene" uid="uid://41ck4wr28q7c" path="res://Scenes/rotateable_statue_stoneplate.tscn" id="42_qah6m"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Shaders/fish.gdshader" id="43_4kb1c"]
 [ext_resource type="Script" uid="uid://dfqjvrukmqjse" path="res://Scripts/school_animation.gd" id="43_4u2t4"]
 
@@ -308,6 +310,9 @@ render_priority = 0
 shader = ExtResource("32_32egg")
 shader_parameter/color = Color(0, 1, 0, 1)
 shader_parameter/energy = 1.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dcack"]
+size = Vector3(1.39478, 0.535583, 1.698)
 
 [sub_resource type="Animation" id="Animation_l5h5e"]
 length = 60.0
@@ -1014,7 +1019,7 @@ directional_shadow_max_distance = 250.0
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.723, 15.947, 25.833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 205.437, 8.91991, -1.19337)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)
@@ -2826,8 +2831,35 @@ transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 
 [node name="Rotateable7" parent="." instance=ExtResource("39_asb1d")]
 transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 229.186, 9.0351, -22.5954)
 
+[node name="PlacementAreaTest" type="Node3D" parent="." node_paths=PackedStringArray("placement_position", "area", "placeable_objects", "valid_objects")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.15, 10.3672, 1.28998)
+script = ExtResource("41_4kb1c")
+placement_position = NodePath("PlacementPosition")
+area = NodePath("PlacementArea")
+apply_rotation = true
+applied_rotation = Vector3(0, -40.8, 0)
+placeable_objects = [NodePath("../Rotateable Statue")]
+valid_objects = [NodePath("../Rotateable Statue")]
+
+[node name="PlacementArea" type="Area3D" parent="PlacementAreaTest"]
+collision_layer = 16
+collision_mask = 40
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementAreaTest/PlacementArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00012207, 0.0440369, 0.0174561)
+shape = SubResource("BoxShape3D_dcack")
+
+[node name="PlacementPosition" type="Node3D" parent="PlacementAreaTest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+
+[node name="Rotateable Statue" parent="." instance=ExtResource("42_qah6m")]
+transform = Transform3D(0.0751938, 0.995061, -0.0648071, -0.978617, 0.086117, 0.186796, 0.191454, 0.0493755, 0.980259, 220.093, 3.4988, -2.97854)
+gravity_scale = 0.01
+start_frozen = true
+
 [node name="Rotateable8" parent="." instance=ExtResource("39_asb1d")]
-transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 220.093, 10.1071, 1.25553)
+transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 220.093, 10.1071, 8.05086)
+visible = false
 
 [node name="pillar9" parent="." instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.385084, -1.14238e-07, 0.318921, -4.47035e-08, 0.620936, -4.09782e-08, -0.31892, 1.66693e-07, 0.385084, 268.479, 7.0489, -27.28)
@@ -2857,7 +2889,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(0.399779, -0.21045, -0.892068, 0.421487, 0.90642, -0.0249523, 0.81389, -0.366033, 0.451102, 7.00043, 2.64533, 9.10248)
+transform = Transform3D(0.399783, -0.210451, -0.892066, 0.421487, 0.90642, -0.0249515, 0.813888, -0.366032, 0.451106, 7.00047, 2.64533, 9.10246)
 progress = 32.3175
 script = ExtResource("43_4u2t4")
 
@@ -2874,7 +2906,7 @@ transform = Transform3D(0.89772, 0.440566, 0, -0.440566, 0.89772, 0, 0, 0, 1, 89
 curve = SubResource("Curve3D_ncf26")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(0.106752, -0.233128, 0.966521, 0, 0.972059, 0.234472, -0.994232, -0.0250313, 0.103777, -0.525612, -0.123791, -4.64623)
+transform = Transform3D(0.106752, -0.233128, 0.966521, 0, 0.972059, 0.234472, -0.994231, -0.0250313, 0.103777, -0.525612, -0.123791, -4.64623)
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D2/PathFollow3D"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
@@ -2885,7 +2917,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(-0.687581, -0.267882, -0.674787, -0.214985, 0.962712, -0.163211, 0.693462, 0.0328463, -0.719663, -27.1529, -6.58605, -6.68765)
+transform = Transform3D(-0.687581, -0.267882, -0.674787, -0.214985, 0.962712, -0.163211, 0.693462, 0.0328463, -0.719663, -27.153, -6.58606, -6.68768)
 progress = 54.3318
 script = ExtResource("43_4u2t4")
 
@@ -2922,7 +2954,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(-0.763959, -0.386856, 0.516327, -0.339293, 0.921527, 0.188465, -0.548756, -0.031207, -0.83534, 20.5082, 12.8426, 14.5229)
+transform = Transform3D(-0.763959, -0.386856, 0.516328, -0.339293, 0.921527, 0.188466, -0.548756, -0.0312071, -0.83534, 20.5082, 12.8426, 14.5229)
 progress = 43.5423
 script = ExtResource("43_4u2t4")
 
@@ -2950,7 +2982,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799703, -0.0501839, 0.974153, -0.21995, 0.825166, -0.083605, -0.558574, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562559, -0.209534, -0.799702, -0.0501843, 0.974153, -0.219949, 0.825165, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
 progress = 43.9811
 script = ExtResource("43_4u2t4")
 
@@ -3071,7 +3103,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D8"]
-transform = Transform3D(-0.814409, 0.507794, 0.280647, 0.47087, 0.861065, -0.191612, -0.338976, -0.0239036, -0.940436, 33.7511, -10.013, 0.276511)
+transform = Transform3D(-0.814408, 0.507794, 0.280647, 0.470869, 0.861064, -0.191612, -0.338976, -0.0239036, -0.940436, 33.7511, -10.013, 0.276511)
 progress = 99.1942
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0
@@ -3100,7 +3132,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D9"]
-transform = Transform3D(0.137076, -0.0187363, 0.990305, -0.00580713, 0.999695, 0.0197184, -0.990464, -0.00845428, 0.136939, 110.54, 6.00369, -44.0421)
+transform = Transform3D(0.137076, -0.0187364, 0.990305, -0.00580713, 0.999695, 0.0197184, -0.990464, -0.00845427, 0.136938, 110.54, 6.00369, -44.0421)
 progress = 145.261
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0
@@ -3129,7 +3161,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D10"]
-transform = Transform3D(-0.719243, -0.254649, -0.646293, -0.201875, 0.966691, -0.156306, 0.664669, 0.018048, -0.746832, -29.5909, -7.17568, -9.38003)
+transform = Transform3D(-0.719242, -0.254649, -0.646293, -0.201875, 0.966691, -0.156306, 0.664668, 0.018048, -0.746832, -29.5909, -7.17569, -9.38005)
 progress = 50.6522
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0
@@ -3187,7 +3219,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D12"]
-transform = Transform3D(-0.814409, 0.507794, 0.280645, 0.47087, 0.861064, -0.191612, -0.338975, -0.023904, -0.940437, 33.7511, -10.013, 0.276468)
+transform = Transform3D(-0.814409, 0.507794, 0.280647, 0.47087, 0.861064, -0.191612, -0.338976, -0.0239036, -0.940436, 33.7511, -10.013, 0.276511)
 progress = 99.1942
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0

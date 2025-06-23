@@ -19,10 +19,12 @@ collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_uncaf")
 mesh = NodePath("stone_plate/steinplatte")
+locked = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
 transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
+debug_color = Color(0.926123, 3.9756e-05, 0.67362, 0.42)
 
 [node name="stone_plate" parent="Rotateable" instance=ExtResource("4_ck5sg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
@@ -30,5 +32,6 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
+debug_color = Color(0.926123, 3.9756e-05, 0.67362, 0.42)
 
 [editable path="Rotateable/stone_plate"]

@@ -13,12 +13,14 @@ var startoff_angle := 0.0
 var target_angle := 0.0
 var rotation_progress := 0.0
 
+
 func _process(delta):
 	if rotating:
 		var current_progress = rotation_progress / rotation_duration
 		current_angle = lerp(startoff_angle, target_angle, current_progress)
-		
 		rotation.y = current_angle
+		
+		print(name, " ", rotation.y)
 		
 		# last step
 		if current_angle >= target_angle:

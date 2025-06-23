@@ -18,11 +18,11 @@ func _process(delta):
 		var current_progress = rotation_progress / rotation_duration
 		current_angle = lerp(startoff_angle, target_angle, current_progress)
 		
-		mesh.rotation.y = current_angle
+		rotation.y = current_angle
 		
 		# last step
 		if current_angle >= target_angle:
-			mesh.rotation.y = target_angle
+			rotation.y = target_angle
 			current_angle = target_angle
 			rotating = false
 			
@@ -35,7 +35,7 @@ func interact():
 func _start_rotation():
 	rotation_progress = 0.0
 	
-	var startoff_angle_deg = mesh.rotation_degrees.y
+	var startoff_angle_deg = rotation_degrees.y
 	var target_angle_deg = startoff_angle_deg + float(angle_addition)
 	
 	startoff_angle = deg_to_rad(startoff_angle_deg)

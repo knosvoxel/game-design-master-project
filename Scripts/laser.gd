@@ -10,6 +10,7 @@ extends Node3D
 @export var laser_destinations : Array[LaserDestination]
 
 @export_flags_2d_render var visual_layer := 4
+@export_flags_3d_physics var collision_mask := 1
 
 func _ready():
 	if !ray_material:
@@ -27,7 +28,8 @@ func _physics_process(delta):
 
 	var rays_to_shoot = 1 + max_bounces
 	for i in range(rays_to_shoot):
-		var query = PhysicsRayQueryParameters3D.create(from, to)
+		var query = PhysicsRayQueryParameters3D.create(from, to, collision_mask)
+		
 		result = space_state.intersect_ray(query)
 		
 		for laser_destination in laser_destinations:

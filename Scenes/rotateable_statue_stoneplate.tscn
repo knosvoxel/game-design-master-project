@@ -7,9 +7,10 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_6rjtm"]
 size = Vector3(0.128235, 2.04749, 1.42838)
 
-[node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh")]
+[node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh") groups=["Interactable"]]
 collision_layer = 8
 collision_mask = 7
+gravity_scale = 0.5
 script = ExtResource("1_s2qev")
 mesh = NodePath("stone_plate/steinplatte")
 

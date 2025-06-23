@@ -1,4 +1,4 @@
-[gd_scene load_steps=98 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=100 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -31,6 +31,8 @@
 [ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="30_tyn4n"]
 [ext_resource type="PackedScene" uid="uid://legh0j0k60vs" path="res://Scenes/Mesh Scenes/vase.tscn" id="31_0tguw"]
 [ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="32_gmtt5"]
+[ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="32_k4owh"]
+[ext_resource type="PackedScene" uid="uid://41ck4wr28q7c" path="res://Scenes/rotateable_statue_stoneplate.tscn" id="33_ljan6"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -1274,3 +1276,10 @@ detail_color_2 = Color(0.179619, 0.349757, 0.428214, 1)
 
 [node name="ControlPanelLights" parent="." instance=ExtResource("32_gmtt5")]
 transform = Transform3D(0.258819, 0, -0.965926, 0, 1, 0, 0.965926, 0, 0.258819, 10.0155, 5.85566, 23.9257)
+
+[node name="Rotateable2" parent="." instance=ExtResource("32_k4owh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.77305, 1.90366, 29.7363)
+
+[node name="Rotateable Statue" parent="." instance=ExtResource("33_ljan6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46818, 19.0075)
+start_frozen = true

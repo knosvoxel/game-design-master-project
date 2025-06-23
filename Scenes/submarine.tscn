@@ -274,7 +274,7 @@ shadow_mesh = SubResource("ArrayMesh_ng2dl")
 _data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 4.86392, 0.0, 0, 0]
 point_count = 2
 
-[sub_resource type="CurveTexture" id="CurveTexture_wqqa5"]
+[sub_resource type="CurveTexture" id="CurveTexture_wcbqk"]
 curve = SubResource("Curve_s8co7")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8co7"]
@@ -282,24 +282,26 @@ emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
 gravity = Vector3(-1.66, 0.5, 0)
 scale_min = 0.5
-hue_variation_curve = SubResource("CurveTexture_wqqa5")
+hue_variation_curve = SubResource("CurveTexture_wcbqk")
 
 [sub_resource type="Gradient" id="Gradient_wcbqk"]
-colors = PackedColorArray(0.239943, 0.578669, 0.52516, 1, 0.132919, 0.360339, 0.351684, 1)
+offsets = PackedFloat32Array(0.00724638)
+colors = PackedColorArray(0.380392, 0.709804, 0.764706, 1)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_48gdx"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_dcoeg"]
 gradient = SubResource("Gradient_wcbqk")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fq4r3"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wcbqk"]
 transparency = 1
 albedo_color = Color(1, 1, 1, 0.588235)
-albedo_texture = SubResource("GradientTexture1D_48gdx")
+albedo_texture = SubResource("GradientTexture1D_dcoeg")
 roughness = 0.5
 emission_enabled = true
 emission = Color(0.247059, 0.556863, 0.662745, 1)
+emission_energy_multiplier = 0.3
 
 [sub_resource type="SphereMesh" id="SphereMesh_wqqa5"]
-material = SubResource("StandardMaterial3D_fq4r3")
+material = SubResource("StandardMaterial3D_wcbqk")
 radius = 0.1
 height = 0.2
 radial_segments = 8
@@ -332,8 +334,8 @@ mass = 50.0
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("2_je60v")
-acell = 200.0
-damping = 1.5
+acell = 150.0
+damping = 1.0
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]
 light_cones = [NodePath("Lights/LightConeWhite"), NodePath("Lights/LightConeRed"), NodePath("Lights/LightConeGreen"), NodePath("Lights/LightConeBlue")]
 unlocked_lights = [NodePath("Lights/WhiteLight")]

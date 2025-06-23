@@ -13,6 +13,8 @@ uniform float height_variance;
 uniform float mask_black : hint_range(0.0, 1.0, 0.01) = 0.0;
 uniform float mask_white : hint_range(0.0, 1.0, 0.01) = 1.0;
 
+uniform float emissive_strength = .1;
+
 varying float body;
 
 void vertex() {
@@ -38,4 +40,6 @@ void vertex() {
 
 void fragment() {
 	ALBEDO = mix(albedo, albedo_2, body);
+	
+	EMISSION = mix(albedo, albedo_2, body) * emissive_strength;
 }

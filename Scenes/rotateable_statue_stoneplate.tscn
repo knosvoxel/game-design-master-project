@@ -5,12 +5,11 @@
 [ext_resource type="PackedScene" uid="uid://difnt4l222uol" path="res://Scenes/Mesh Scenes/stone_plate.tscn" id="4_ck5sg"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_6rjtm"]
-size = Vector3(0.128235, 2.04749, 1.42838)
+size = Vector3(0.188759, 2.04749, 1.42838)
 
 [node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh") groups=["Interactable"]]
 collision_layer = 8
 collision_mask = 7
-gravity_scale = 0.5
 script = ExtResource("1_s2qev")
 mesh = NodePath("Rotateable/stone_plate/steinplatte")
 
@@ -22,15 +21,19 @@ mesh = NodePath("stone_plate/steinplatte")
 locked = true
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
-transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
+transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, 0.00324625, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
 debug_color = Color(0.926123, 3.9756e-05, 0.67362, 0.42)
 
 [node name="stone_plate" parent="Rotateable" instance=ExtResource("4_ck5sg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
+[node name="StaticBody3D" parent="Rotateable/stone_plate/steinplatte" index="0"]
+collision_layer = 0
+collision_mask = 0
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
+transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, 0.00445449, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
 debug_color = Color(0.926123, 3.9756e-05, 0.67362, 0.42)
 

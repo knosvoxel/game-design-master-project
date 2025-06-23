@@ -20,8 +20,6 @@ func _process(delta):
 		current_angle = lerp(startoff_angle, target_angle, current_progress)
 		rotation.y = current_angle
 		
-		print(name, " ", rotation.y)
-		
 		# last step
 		if current_angle >= target_angle:
 			rotation.y = target_angle

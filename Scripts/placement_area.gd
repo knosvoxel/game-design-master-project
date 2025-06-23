@@ -31,6 +31,7 @@ func _process(delta):
 			placed_object.angular_velocity = Vector3.ZERO
 
 func _on_body_entered(body):
+	print(body)
 	if body is Liftable and placeable_objects.has(body):
 		body.in_placement_area = true
 		body.hovered_placement_area = self

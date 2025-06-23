@@ -29,4 +29,4 @@ shader = ExtResource("1_hayvq")
 shader_parameter/noise = SubResource("NoiseTexture2D_ci81j")
 shader_parameter/height_noise = SubResource("NoiseTexture2D_xw8fe")
 shader_parameter/albedo = Color(0.808965, 0.701517, 0.50712, 1)
-shader_parameter/height = 3.225
+shader_parameter/height = 0.0

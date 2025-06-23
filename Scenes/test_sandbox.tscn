@@ -23,7 +23,7 @@
 [ext_resource type="PackedScene" uid="uid://cagux815pos43" path="res://Scenes/lens_unlock.tscn" id="21_fjxwk"]
 [ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="22_qgxqc"]
 [ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="23_ug5fp"]
-[ext_resource type="Script" uid="uid://12r7ov7oop32" path="res://Scripts/laser_destination.gd" id="24_ug5fp"]
+[ext_resource type="Script" uid="uid://cujgubjn5m72k" path="res://Scripts/laser_destination_plate.gd" id="24_gmtt5"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="26_l5h5e"]
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="27_ywofw"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Shaders/fish.gdshader" id="28_l5h5e"]
@@ -1158,7 +1158,7 @@ laser_destinations = [NodePath("../ExampleLaserDestination")]
 transform = Transform3D(1, 0, 0, 0, 0.968435, -0.249265, 0, 0.249265, 0.968435, 2.698, 6.804, 12.422)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("24_ug5fp")
+script = ExtResource("24_gmtt5")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ExampleLaserDestination"]
 shape = SubResource("BoxShape3D_cgtl3")

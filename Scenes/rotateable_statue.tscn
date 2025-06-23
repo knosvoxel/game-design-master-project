@@ -91,27 +91,27 @@ size = Vector3(0.5, 2, 0.1)
 collision_layer = 8
 collision_mask = 7
 script = ExtResource("1_o7wbv")
-mesh = NodePath("vase/vase combined")
+mesh = NodePath("Rotateable/vase/vase combined")
 
 [node name="Rotateable" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_onhxn")
-mesh = NodePath("../vase/vase combined")
+mesh = NodePath("vase/vase combined")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
 transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, -0.5, 0, 0.5, -2.18557e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_vavus")
 
-[node name="vase" parent="." instance=ExtResource("3_fc2sv")]
+[node name="vase" parent="Rotateable" instance=ExtResource("3_fc2sv")]
 
-[node name="vase combined" parent="vase" index="0"]
+[node name="vase combined" parent="Rotateable/vase" index="0"]
 surface_material_override/0 = SubResource("ShaderMaterial_6usw7")
 
-[node name="StaticBody3D" parent="vase/vase combined" index="0"]
+[node name="StaticBody3D" parent="Rotateable/vase/vase combined" index="0"]
 collision_layer = 0
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="vase/vase combined" index="1"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Rotateable/vase/vase combined" index="1"]
 transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -1.067, -1.2)
 layers = 2
 mesh = SubResource("PrismMesh_fyd4c")
@@ -120,4 +120,4 @@ mesh = SubResource("PrismMesh_fyd4c")
 transform = Transform3D(0.5, 0, 0, 0, -2.18557e-08, -0.5, 0, 0.5, -2.18557e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_vavus")
 
-[editable path="vase"]
+[editable path="Rotateable/vase"]

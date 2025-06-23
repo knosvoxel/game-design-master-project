@@ -12,23 +12,23 @@ collision_layer = 8
 collision_mask = 7
 gravity_scale = 0.5
 script = ExtResource("1_s2qev")
-mesh = NodePath("stone_plate/steinplatte")
+mesh = NodePath("Rotateable/stone_plate/steinplatte")
 
 [node name="Rotateable" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 collision_layer = 8
 collision_mask = 0
 script = ExtResource("2_uncaf")
-mesh = NodePath("../stone_plate/steinplatte")
+mesh = NodePath("stone_plate/steinplatte")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Rotateable"]
 transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
 
-[node name="stone_plate" parent="." instance=ExtResource("4_ck5sg")]
+[node name="stone_plate" parent="Rotateable" instance=ExtResource("4_ck5sg")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, -4.80727e-14, 0, 1.13687e-13, 1, 0, 0, 0, 1, -0.00149536, 1.0246, -0.0101166)
 shape = SubResource("BoxShape3D_6rjtm")
 
-[editable path="stone_plate"]
+[editable path="Rotateable/stone_plate"]

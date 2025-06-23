@@ -1,4 +1,4 @@
-[gd_scene load_steps=66 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=73 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -31,8 +31,10 @@
 [ext_resource type="PackedScene" uid="uid://cagux815pos43" path="res://Scenes/lens_unlock.tscn" id="27_ih1iq"]
 [ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="31_3keyo"]
 [ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="32_32egg"]
-[ext_resource type="Script" uid="uid://12r7ov7oop32" path="res://Scripts/laser_destination.gd" id="33_32egg"]
+[ext_resource type="PackedScene" uid="uid://difnt4l222uol" path="res://Scenes/Mesh Scenes/stone_plate.tscn" id="33_asmfr"]
+[ext_resource type="Script" uid="uid://cujgubjn5m72k" path="res://Scripts/laser_destination_plate.gd" id="33_sniom"]
 [ext_resource type="Material" uid="uid://qtp6xbsitms2" path="res://Materials/crystal_red.tres" id="34_2eywh"]
+[ext_resource type="PackedScene" uid="uid://bvfq0m27hcqw1" path="res://Scenes/Mesh Scenes/socket.tscn" id="34_asb1d"]
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="39_asb1d"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
 [ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
@@ -192,14 +194,116 @@ shadow_mesh = SubResource("ArrayMesh_yxc0q")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_w48oc"]
 points = PackedVector3Array(1.81363, 1.90699, 1.93613, -2.19083, 2.53411, -2.42503, -2.2963, 2.51908, -1.75492, -0.677496, 5.94583, 0.910963, 2.94118, 2.51848, -1.85039, -1.50387, -0.0991982, 1.54944, 2.19559, -0.0212878, -1.50719, -1.61851, 0.00678987, -1.85613, -1.54534, 4.63165, 1.59461, 1.70294, 4.04155, 1.48242, 1.61654, 0.0498848, 1.55253, -0.486957, 3.08941, -2.42139, 3.03671, 2.23272, -0.897964, -0.296418, 1.56694, -2.42139, -2.20076, 3.08941, -2.23136, 1.90134, 2.62938, 2.02298, -0.677496, 5.94583, 0.720478, 2.65563, 0.804516, -0.421522, -1.73431, -0.0288461, 0.868276, 0.0846606, 4.70852, 1.67291, 1.17544, 3.88326, -1.12391, 0.910364, 0.0174346, -1.84998, -1.82071, -0.0216354, -0.959963, 2.92312, 2.26111, -1.87081, 1.82932, 2.35222, 2.05106, -0.391426, 2.70939, -2.51732, -0.911863, 5.73765, 0.868931, 3.03671, 2.42303, -0.897964, -2.00443, 2.07805, -2.42183, 2.37626, 0.163812, -0.867688, 0.00872518, 0.00507606, -1.94738, -1.72992, -0.022734, -1.50785)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_2eywh"]
-size = Vector3(2, 2, 0.5)
+[sub_resource type="Shader" id="Shader_asmfr"]
+code = "// basic material shader for all terrain rocks
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4atv"]
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_disabled, diffuse_burley, specular_schlick_ggx;
 
-[sub_resource type="BoxMesh" id="BoxMesh_asb1d"]
-material = SubResource("StandardMaterial3D_h4atv")
-size = Vector3(2, 2, 0.5)
+uniform vec3 albedo : source_color;
+uniform sampler2D texture_albedo : source_color, filter_linear_mipmap, repeat_enable;
+uniform float point_size : hint_range(0.1, 128.0, 0.1);
+
+uniform float roughness : hint_range(0.0, 1.0);
+
+uniform float emission = 0.0;
+uniform vec3 emission_color : source_color;
+
+uniform sampler2D texture_normal : hint_roughness_normal, filter_linear_mipmap, repeat_enable;
+uniform float normal_scale : hint_range(-16.0, 16.0);
+varying vec3 uv1_triplanar_pos;
+
+uniform float uv1_blend_sharpness : hint_range(0.0, 150.0, 0.001);
+varying vec3 uv1_power_normal;
+
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+
+void vertex() {
+	vec3 normal = NORMAL;
+
+	TANGENT = vec3(0.0, 0.0, -1.0) * abs(normal.x);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.y);
+	TANGENT += vec3(1.0, 0.0, 0.0) * abs(normal.z);
+	TANGENT = normalize(TANGENT);
+
+	BINORMAL = vec3(0.0, 1.0, 0.0) * abs(normal.x);
+	BINORMAL += vec3(0.0, 0.0, -1.0) * abs(normal.y);
+	BINORMAL += vec3(0.0, 1.0, 0.0) * abs(normal.z);
+	BINORMAL = normalize(BINORMAL);
+
+	// UV1 Triplanar: Enabled
+	uv1_power_normal = pow(abs(NORMAL), vec3(uv1_blend_sharpness));
+	uv1_triplanar_pos = VERTEX * uv1_scale + uv1_offset;
+	uv1_power_normal /= dot(uv1_power_normal, vec3(1.0));
+	uv1_triplanar_pos *= vec3(1.0, -1.0, 1.0);
+}
+
+vec4 triplanar_texture(sampler2D p_sampler, vec3 p_weights, vec3 p_triplanar_pos) {
+	vec4 samp = vec4(0.0);
+	samp += texture(p_sampler, p_triplanar_pos.xy) * p_weights.z;
+	samp += texture(p_sampler, p_triplanar_pos.xz) * p_weights.y;
+	samp += texture(p_sampler, p_triplanar_pos.zy * vec2(-1.0, 1.0)) * p_weights.x;
+	return samp;
+}
+
+void fragment() {
+	vec4 albedo_tex = triplanar_texture(texture_albedo, uv1_power_normal, uv1_triplanar_pos);
+	ALBEDO = albedo * albedo_tex.rgb;
+
+	vec4 roughness_texture_channel = vec4(1.0, 0.0, 0.0, 0.0);
+	ROUGHNESS = roughness;
+
+	// Normal Map: Enabled
+	NORMAL_MAP = triplanar_texture(texture_normal, uv1_power_normal, uv1_triplanar_pos).rgb;
+	NORMAL_MAP_DEPTH = normal_scale;
+
+	EMISSION = emission * emission_color;
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_j5oom"]
+offsets = PackedFloat32Array(0, 0.539735)
+colors = PackedColorArray(0.724352, 0.626396, 0.540168, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ir874"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vqvve"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_j5oom")
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37wue"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ekdkv"]
+render_priority = 0
+shader = SubResource("Shader_asmfr")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/emission = 0.0
+shader_parameter/emission_color = Color(0, 1, 0, 1)
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.2, 0.2, 0.2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_asmfr"]
+size = Vector3(0.585388, 4.41064, 2.46576)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_asmfr"]
+render_priority = 0
+shader = ExtResource("32_32egg")
+shader_parameter/color = Color(0, 1, 0, 1)
+shader_parameter/energy = 1.0
 
 [node name="Level1Test" type="Node3D"]
 script = ExtResource("1_g8fdg")
@@ -253,7 +357,7 @@ directional_shadow_max_distance = 250.0
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.723, 15.947, 25.833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 119.514, 6.46047, -1.27623)
 
 [node name="Floor2" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 1.16302, 0)
@@ -1654,28 +1758,34 @@ transform = Transform3D(-0.00915051, 0, 4.89999, 1.96374, 4.48929, 0.0036672, -4
 [node name="rock_combined47" parent="Environment_Rocks/Fourth_Part/Rocks" instance=ExtResource("10_8j7ob")]
 transform = Transform3D(-3.87076, 0, 3.00453, 1.20411, 4.48929, 1.55127, -2.75269, 1.96375, -3.54632, 203.605, 29.3268, -82.3935)
 
+[node name="rock_23" parent="Environment_Rocks/Fourth_Part/Rocks" instance=ExtResource("12_g8fdg")]
+transform = Transform3D(3.88571, -2.46196, 1.19209e-07, 0.986666, 1.55726, 4.21443, -2.2556, -3.56002, 1.84352, 294.351, -13.4606, 19.2817)
+
+[node name="rock_24" parent="Environment_Rocks/Fourth_Part/Rocks" instance=ExtResource("12_g8fdg")]
+transform = Transform3D(0.265162, -2.11745, -2.62116, 3.15312, 1.08311, -0.555992, 1.18825, -2.4016, 2.06029, 288.016, 9.96109, -40.595)
+
 [node name="lens_unlock" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("27_ih1iq")]
 transform = Transform3D(-4.37114e-08, -1, 0, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 8.01895, -18.3996)
 lens_to_unlock = 1
 
 [node name="fence_gate" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.2251e-08, 7.94523e-08, 1, 0.801531, 2.74854, -9.78639e-09, -1.83236, 1.2023, -4.37114e-08, 303.272, 14.0565, -43.7312)
-activator = NodePath("../ExampleLaserDestination")
+activator = NodePath("../LaserDestination")
 activator_signal_name = "valid_state"
 
 [node name="fence_gate2" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.22511e-08, 7.9452e-08, 1, 0.801531, 2.74854, -9.78626e-09, -1.83236, 1.2023, -4.37114e-08, 303.272, 28.6369, -37.3533)
-activator = NodePath("../ExampleLaserDestination")
+activator = NodePath("../LaserDestination")
 activator_signal_name = "valid_state"
 
 [node name="fence_gate3" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.71244e-08, -6.27407e-08, -1, -0.801531, 2.74854, -3.70619e-09, 1.83236, 1.2023, -4.37114e-08, 303.239, 6.07664, -25.4886)
-activator = NodePath("../ExampleLaserDestination")
+activator = NodePath("../LaserDestination")
 activator_signal_name = "valid_state"
 
 [node name="fence_gate4" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.71244e-08, -6.27407e-08, -1, -0.801531, 2.74854, -3.7062e-09, 1.83236, 1.2023, -4.37114e-08, 303.239, 20.6571, -19.1107)
-activator = NodePath("../ExampleLaserDestination")
+activator = NodePath("../LaserDestination")
 activator_signal_name = "valid_state"
 
 [node name="Pillars" type="Node3D" parent="Environment_Rocks/Fourth_Part"]
@@ -1838,10 +1948,10 @@ transform = Transform3D(2, 0, 0, 0, 1.83236, -0.80153, 0, 0.80153, 1.83236, 268.
 [node name="Crystals" type="Node3D" parent="Environment_Rocks/Fourth_Part"]
 
 [node name="crystal_1" parent="Environment_Rocks/Fourth_Part/Crystals" instance=ExtResource("24_wes1m")]
-transform = Transform3D(0.812999, -8.9407e-08, -0.582265, 0.233351, -0.916181, 0.325822, -0.53346, -0.400765, -0.744854, 229.084, 76.5039, -12.0112)
+transform = Transform3D(0.812999, -8.9407e-08, -0.582265, 0.233351, -0.916181, 0.325822, -0.53346, -0.400765, -0.744854, 230.614, 79.5044, -18.8705)
 
 [node name="crystal_2" parent="Environment_Rocks/Fourth_Part/Crystals" instance=ExtResource("25_1ysmc")]
-transform = Transform3D(-1.21354, 8.9407e-08, 0.881657, -0.353337, -1.37427, -0.486345, 0.807757, -0.601147, 1.11182, 236.111, 75.3419, -10.2597)
+transform = Transform3D(-1.21354, 8.9407e-08, 0.881657, -0.353337, -1.37427, -0.486345, 0.807757, -0.601147, 1.11182, 237.641, 78.3424, -17.119)
 
 [node name="crystal_3" parent="Environment_Rocks/Fourth_Part/Crystals" instance=ExtResource("24_wes1m")]
 transform = Transform3D(0.812999, -8.9407e-08, -0.582265, 0.233351, -0.916181, 0.325822, -0.53346, -0.400765, -0.744854, 168.989, 76.4873, 3.40975)
@@ -1889,7 +1999,7 @@ transform = Transform3D(5.46, 0, 0, 0, 5.41056, 0.733074, 0, -0.733074, 5.41056,
 skeleton = NodePath("../../../..")
 
 [node name="Godray5" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
-transform = Transform3D(4.96796, -5.34878, 0, 4.90045, 4.55155, -2.92558, 2.1436, 1.99098, 6.68812, 286.738, 30.4125, -27.9297)
+transform = Transform3D(4.85994, -5.23248, -1.51402, 4.48752, 4.99613, -2.86197, 3.08759, 0.974629, 6.5427, 286.738, 30.4125, -27.9297)
 skeleton = NodePath("../../../..")
 
 [node name="Godray6" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
@@ -1910,7 +2020,8 @@ script = ExtResource("31_3keyo")
 raycast_length = 50.0
 ray_material = SubResource("ShaderMaterial_2eywh")
 laser_width = 0.1
-laser_destinations = [NodePath("../ExampleLaserDestination")]
+laser_destinations = [NodePath("../LaserDestination")]
+collision_mask = 255
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
@@ -1924,7 +2035,8 @@ transform = Transform3D(-0.722798, -0.0826282, -0.686102, -0.320102, 0.919925, 0
 script = ExtResource("31_3keyo")
 ray_material = SubResource("ShaderMaterial_asb1d")
 laser_width = 0.1
-laser_destinations = [NodePath("../ExampleLaserDestination")]
+laser_destinations = [NodePath("../LaserDestination")]
+collision_mask = 255
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser2"]
 transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
@@ -1946,26 +2058,31 @@ surface_material_override/0 = ExtResource("34_2eywh")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/Fourth_Part/crystal_2/crystal_2/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_w48oc")
 
-[node name="ExampleLaserDestination" type="StaticBody3D" parent="Environment_Rocks/Fourth_Part"]
-transform = Transform3D(1.86265e-08, 0.798714, -4.93579, -2.00383, 4.52208, 0.731766, 4.5809, 1.9781, 0.320098, 287.901, 8.25268, -16.8473)
+[node name="LaserDestination" type="StaticBody3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1.535, 0, 0, 0, 1.535, 0, 0, 0, 1.535, 285.076, 18.012, -45.295)
 collision_layer = 16
 collision_mask = 0
-script = ExtResource("33_32egg")
+script = ExtResource("33_sniom")
+mesh = NodePath("stone_plate/steinplatte")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/Fourth_Part/ExampleLaserDestination"]
-shape = SubResource("BoxShape3D_2eywh")
+[node name="stone_plate" parent="Environment_Rocks/Fourth_Part/LaserDestination" instance=ExtResource("33_asmfr")]
+transform = Transform3D(1.19536, 0, 0.962985, 0, 1.535, 0, -0.962985, 0, 1.19536, 269.819, 7.15704, -25.6441)
+top_level = true
 
-[node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/Fourth_Part/ExampleLaserDestination"]
-transform = Transform3D(1, 2.27374e-13, 0, 0, 1, 2.98027e-08, -2.84217e-14, -4.47032e-08, 1, -6.41675, -7.62939e-06, 0)
-mesh = SubResource("BoxMesh_asb1d")
+[node name="steinplatte" parent="Environment_Rocks/Fourth_Part/LaserDestination/stone_plate" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_ekdkv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment_Rocks/Fourth_Part/LaserDestination"]
+transform = Transform3D(0.778736, 1.3411e-07, 0.627351, 0.25142, 0.916181, -0.31209, -0.574767, 0.400765, 0.713463, -0.462448, 2.10558, 1.7333)
+shape = SubResource("BoxShape3D_asmfr")
 
 [node name="Laser3" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
 transform = Transform3D(-0.0264462, -0.0200846, -0.999449, -0.411774, 0.911256, -0.00741637, 0.910903, 0.411351, -0.0323696, 157.192, 7.89994, -18.2405)
 script = ExtResource("31_3keyo")
-raycast_length = 500.0
-ray_material = SubResource("ShaderMaterial_2eywh")
+raycast_length = 60.0
+ray_material = SubResource("ShaderMaterial_asmfr")
 laser_width = 0.2
-laser_destinations = [NodePath("../ExampleLaserDestination")]
+laser_destinations = [NodePath("../LaserDestination")]
 collision_mask = 25
 
 [node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser3"]
@@ -1974,6 +2091,9 @@ visible = false
 layers = 4
 spot_range = 138.248
 spot_angle = 67.8249
+
+[node name="socket" parent="." instance=ExtResource("34_asb1d")]
+transform = Transform3D(0.775077, 0, 3.15933, 0, 1, 0, -0.631867, 0, 3.87538, 269.807, 12.9644, -25.6472)
 
 [node name="pillar" parent="." instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, -1.56462e-07, 2.68221e-07, -4.47035e-08, 0.5, -4.09782e-08, 0, 4.47035e-08, 0.5, 155.319, 1.97692, 2.71226)
@@ -2040,3 +2160,11 @@ transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 
 
 [node name="Rotateable8" parent="." instance=ExtResource("39_asb1d")]
 transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 220.093, 10.1071, 1.25553)
+
+[node name="pillar9" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(0.385084, -1.14238e-07, 0.318921, -4.47035e-08, 0.620936, -4.09782e-08, -0.31892, 1.66693e-07, 0.385084, 268.479, 7.0489, -27.28)
+
+[node name="pillar10" parent="." instance=ExtResource("17_pv7oh")]
+transform = Transform3D(-0.315074, 1.65548e-07, 0.388238, -4.47035e-08, 0.620936, -4.09782e-08, -0.388238, 1.15891e-07, -0.315074, 271.308, 7.06427, -23.9392)
+
+[editable path="Environment_Rocks/Fourth_Part/LaserDestination/stone_plate"]

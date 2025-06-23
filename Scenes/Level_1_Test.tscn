@@ -2857,10 +2857,6 @@ transform = Transform3D(0.0751938, 0.995061, -0.0648071, -0.978617, 0.086117, 0.
 gravity_scale = 0.01
 start_frozen = true
 
-[node name="Rotateable8" parent="." instance=ExtResource("39_asb1d")]
-transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 220.093, 10.1071, 8.05086)
-visible = false
-
 [node name="pillar9" parent="." instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.385084, -1.14238e-07, 0.318921, -4.47035e-08, 0.620936, -4.09782e-08, -0.31892, 1.66693e-07, 0.385084, 268.479, 7.0489, -27.28)
 

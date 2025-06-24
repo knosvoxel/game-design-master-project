@@ -336,6 +336,7 @@ lock_rotation = true
 script = ExtResource("2_je60v")
 propeller_speed_scale = 0.5
 acell = 600.0
+sprinting_rotation_divide = 0.3
 damping = 3.0
 rotation_strength = 0.012
 lights = [NodePath("Lights/WhiteLight"), NodePath("Lights/RedLight"), NodePath("Lights/GreenLight"), NodePath("Lights/BlueLight")]

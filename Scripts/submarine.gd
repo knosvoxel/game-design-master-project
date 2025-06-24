@@ -14,6 +14,7 @@ var propeller_speed := 0.0
 
 @export var acell := 100.0
 @export var sprinting_bonus := 2.0
+@export var sprinting_rotation_divide := 1.0
 @export var damping := 4.0
 @export var rotation_strength := 0.01
 
@@ -43,6 +44,7 @@ var rot_x := 0.0
 var rot_y := 0.0
 var steer_mult = 1.0
 var is_reversing := false
+var current_speed_addition := 1.0
 
 var closest_object : CollisionObject3D
 var objects_in_range : Array[CollisionObject3D]
@@ -165,10 +167,13 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	var current_velocity = state.get_linear_velocity()
 	state.set_linear_velocity(current_velocity * damp_factor)
 	
+	var target_sprint_addition = sprinting_rotation_divide if sprinting else 1.0
+	current_speed_addition = lerp(current_speed_addition, target_sprint_addition, 5.0 * get_process_delta_time())
+	
 	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \
-		* damp_factor * propeller_speed_scale * steer_mult), 360.0)
-	propeller_2.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \
-		* damp_factor * propeller_speed_scale * steer_mult), 360.0)
+		* damp_factor * propeller_speed_scale * steer_mult * current_speed_addition), 360.0)
+	propeller_2.rotation_degrees.z = fmod((propeller_2.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \
+		* damp_factor * propeller_speed_scale * steer_mult * current_speed_addition), 360.0)
 
 	propeller_particles.amount_ratio = current_velocity.length()
 	

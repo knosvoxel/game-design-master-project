@@ -78,8 +78,6 @@ func reapply_settings(rotation_state_amount, rotation_duration, startoff_rotatio
 	self.startoff_rotation_state = startoff_rotation_state
 	self.expected_rotation_state = expected_rotation_state
 	
-	print(expected_rotation_state, " ", current_rotation_state)
-	
 	current_rotation_state = startoff_rotation_state
 	if current_rotation_state == expected_rotation_state:
 		correct_state = true

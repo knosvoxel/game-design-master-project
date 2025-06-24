@@ -4,10 +4,11 @@ extends Liftable
 
 ## vase arrow
 @export var arrow_mesh : MeshInstance3D 
-@onready var arrow_mesh_mat : ShaderMaterial
 ## pillar arrow
 @export var associated_arrow : MeshInstance3D
-@export var correct_state_mat : ShaderMaterial
+var arrow_mesh_mat : ShaderMaterial
+
+#@export var correct_state_mat : ShaderMaterial
 
 ## if ture: object can't be lifted
 @export var liftable_locked := false
@@ -24,11 +25,13 @@ func _ready():
 	super._ready()
 	
 	if associated_arrow:
-		#printerr("No associated_arrow attached for node ", self.name)
-		arrow_mesh_mat = arrow_mesh.mesh.surface_get_material(0)
+		arrow_mesh.mesh = arrow_mesh.mesh.duplicate()
+		associated_arrow.mesh = associated_arrow.mesh.duplicate()
 		
-		arrow_mesh = arrow_mesh.duplicate()
-		associated_arrow = associated_arrow.duplicate()
+		var mat = arrow_mesh.mesh.surface_get_material(0)
+		arrow_mesh_mat = mat.duplicate()
+		arrow_mesh.mesh.surface_set_material(0, arrow_mesh_mat)
+		associated_arrow.mesh.surface_set_material(0, arrow_mesh_mat)
 	
 	rotateable.reapply_settings(rotation_state_amount, rotation_duration, startoff_rotation_state, expected_rotation_state)
 	
@@ -43,19 +46,11 @@ func _ready():
 		set_collision_layer_value(4, false)
 
 func _process(delta):
-	if name == "Rotateable Statue3":
-		print(rotateable.correct_state)
-		print(arrow_mesh.get_surface_override_material(0))
-		print(associated_arrow.get_surface_override_material(0))
-	
 	if arrow_mesh && associated_arrow:
 		if rotateable.correct_state:
-			arrow_mesh.set_surface_override_material(0, correct_state_mat)
-			associated_arrow.set_surface_override_material(0, correct_state_mat)
+			arrow_mesh_mat.set_shader_parameter("energy", 25.0)
 		else:
-			arrow_mesh.set_surface_override_material(0, arrow_mesh_mat)
-			associated_arrow.set_surface_override_material(0, arrow_mesh_mat)
-
+			arrow_mesh_mat.set_shader_parameter("energy", 1.0)
 	
 func lifted():
 	super.lifted()

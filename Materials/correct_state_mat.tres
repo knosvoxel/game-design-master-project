@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bmrxjvie4q216"]
+
+[ext_resource type="Shader" uid="uid://bomw12oy3ip80" path="res://Shaders/UV.gdshader" id="1_wxi85"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wxi85")
+shader_parameter/color = Color(1, 1, 1, 1)
+shader_parameter/energy = 50.0

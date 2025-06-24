@@ -1326,15 +1326,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.4926, 3.35768, 35.2193)
 
 [node name="Rotateable3" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.8271, 3.35768, 35.2193)
-expected_rotation = 180.0
 
 [node name="Rotateable4" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.9158, 3.35768, 35.2193)
-expected_rotation = 270.0
 
 [node name="Rotateable5" parent="RotateablePuzzleExample" instance=ExtResource("28_ywofw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.1683, 3.35768, 35.2193)
-expected_rotation = 0.0
 
 [node name="vase" parent="." instance=ExtResource("31_0tguw")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.8825, 3.42781, 25.7597)

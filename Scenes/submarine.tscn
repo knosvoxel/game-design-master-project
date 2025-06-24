@@ -69,7 +69,7 @@ cap_top = false
 cap_bottom = false
 
 [sub_resource type="Gradient" id="Gradient_s8co7"]
-colors = PackedColorArray(1, 1, 1, 1, 0.295867, 0.295867, 0.295866, 1)
+colors = PackedColorArray(0.295867, 0.295867, 0.295866, 1, 1, 1, 1, 1)
 
 [sub_resource type="GradientTexture1D" id="GradientTexture1D_wqqa5"]
 gradient = SubResource("Gradient_s8co7")
@@ -421,7 +421,6 @@ skeleton = NodePath("../../..")
 
 [node name="LightConeRed" type="MeshInstance3D" parent="Submarine/Lights"]
 transform = Transform3D(0.258819, -0.965926, -5.23871e-10, 0.965926, 0.258819, -2.03734e-10, 2.81121e-10, 7.53263e-11, 1, 14.288, -1.741, 0.292)
-visible = false
 layers = 16
 mesh = SubResource("CylinderMesh_he876")
 skeleton = NodePath("../../..")

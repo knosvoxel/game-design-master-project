@@ -1,4 +1,4 @@
-[gd_scene load_steps=112 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=134 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -22,6 +22,7 @@
 [ext_resource type="PackedScene" uid="uid://cw65c5e8xv27" path="res://Scenes/Mesh Scenes/algae_smooth.tscn" id="20_vnlbm"]
 [ext_resource type="PackedScene" uid="uid://bcriikchkmm1x" path="res://Scenes/Mesh Scenes/algae_rough.tscn" id="21_ih1iq"]
 [ext_resource type="PackedScene" uid="uid://ciuwj2siets5q" path="res://Scenes/Mesh Scenes/anemone.tscn" id="22_fbkc6"]
+[ext_resource type="Shader" uid="uid://byfv4m2vmarnp" path="res://Shaders/vase.gdshader" id="22_qah6m"]
 [ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="22_yllx8"]
 [ext_resource type="PackedScene" uid="uid://bwkutyhc7dvwf" path="res://Scenes/Mesh Scenes/coral.tscn" id="23_74mrv"]
 [ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="24_wes1m"]
@@ -134,9 +135,197 @@ shadow_mesh = SubResource("ArrayMesh_ol8nu")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_asb1d"]
 points = PackedVector3Array(0.59454, 5.77784, 0.532759, -3.0285, 0.065238, -0.466347, -2.13662, 0.0432236, -2.28941, 1.61634, 0.108236, 1.09274, 1.50687, 3.59446, -2.3818, -1.69637, 4.70877, -2.22272, -2.02417, 2.59854, 1.50984, 1.51266, 0.0334999, -2.38786, 1.95522, 3.5926, 0.985415, -2.05272, 0.579138, 1.8182, 0.865136, 5.86357, -1.28511, -0.766786, 5.82938, 0.432006, 2.06915, 0.666365, -0.835422, -2.06718, 0.00290681, 1.19123, 2.03994, 3.591, -0.829171, 0.938874, 3.31567, 1.32922, -2.02598, 3.67559, -2.3541, -2.98284, 0.916383, -0.374369, -1.21196, 5.1895, 0.78586, 1.86978, 0.590441, 1.17066, -0.768971, 5.85269, -1.28097, -2.06912, -0.000749441, -2.41248, 1.04699, 5.22792, -1.83012, 0.853376, 5.83849, 0.434283, 0.947754, 0.699862, 1.42991, 0.596055, 5.59963, 0.716104, -3.07141, 0.0162123, -0.194155, -0.586462, 3.31307, 1.40696, 1.84265, 3.5867, 1.15397, 1.49526, 0.0588137, 1.16327, -2.00011, 3.04494, 1.39318, 2.06958, 0.665974, 0.0801343)
 
+[sub_resource type="Gradient" id="Gradient_ah0or"]
+offsets = PackedFloat32Array(0.376761, 0.81338)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_8ymeu"]
+frequency = 0.0075
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jien0"]
+seamless = true
+color_ramp = SubResource("Gradient_ah0or")
+noise = SubResource("FastNoiseLite_8ymeu")
+
+[sub_resource type="Gradient" id="Gradient_qah6m"]
+offsets = PackedFloat32Array(0.00352113, 1)
+colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
+frequency = 0.0178
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dcack"]
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_qah6m")
+noise = SubResource("FastNoiseLite_jien0")
+
+[sub_resource type="Gradient" id="Gradient_j5oom"]
+offsets = PackedFloat32Array(0, 0.539735)
+colors = PackedColorArray(0.724352, 0.626396, 0.540168, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ir874"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vqvve"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_j5oom")
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="Gradient" id="Gradient_bdvj6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37wue"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_bdvj6")
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_h3fwp"]
+render_priority = 0
+shader = ExtResource("22_qah6m")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/ring_color = Color(1, 1, 1, 1)
+shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_dcack")
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.5, 0.5, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/numLoops = 0.75
+shader_parameter/detail_width = 0.15
+shader_parameter/r0 = -0.095
+shader_parameter/r1 = 0.07
+shader_parameter/r2 = 0.3
+shader_parameter/r3 = 0.365
+shader_parameter/r4 = 1.635
+shader_parameter/r5 = 1.7
+shader_parameter/r6 = 1.735
+shader_parameter/r7 = 1.8
+shader_parameter/r8 = 2.655
+shader_parameter/r9 = 3.0
+
 [sub_resource type="PrismMesh" id="PrismMesh_ttjps"]
 material = ExtResource("22_yllx8")
 size = Vector3(1, 4, 0.1)
+
+[sub_resource type="Gradient" id="Gradient_syoqf"]
+offsets = PackedFloat32Array(0.00352113, 1)
+colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ncf26"]
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_syoqf")
+noise = SubResource("FastNoiseLite_jien0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwjo"]
+render_priority = 0
+shader = ExtResource("22_qah6m")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/ring_color = Color(1, 1, 1, 1)
+shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_ncf26")
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.5, 0.5, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/numLoops = 0.75
+shader_parameter/detail_width = 0.15
+shader_parameter/r0 = -0.095
+shader_parameter/r1 = 0.07
+shader_parameter/r2 = 0.3
+shader_parameter/r3 = 0.365
+shader_parameter/r4 = 1.635
+shader_parameter/r5 = 1.7
+shader_parameter/r6 = 1.735
+shader_parameter/r7 = 1.8
+shader_parameter/r8 = 2.655
+shader_parameter/r9 = 3.0
+
+[sub_resource type="Gradient" id="Gradient_irvfg"]
+offsets = PackedFloat32Array(0.00352113, 1)
+colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sfhu0"]
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_irvfg")
+noise = SubResource("FastNoiseLite_jien0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2kk"]
+render_priority = 0
+shader = ExtResource("22_qah6m")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/ring_color = Color(1, 1, 1, 1)
+shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_sfhu0")
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.5, 0.5, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/numLoops = 0.75
+shader_parameter/detail_width = 0.15
+shader_parameter/r0 = -0.095
+shader_parameter/r1 = 0.07
+shader_parameter/r2 = 0.3
+shader_parameter/r3 = 0.365
+shader_parameter/r4 = 1.635
+shader_parameter/r5 = 1.7
+shader_parameter/r6 = 1.735
+shader_parameter/r7 = 1.8
+shader_parameter/r8 = 2.655
+shader_parameter/r9 = 3.0
+
+[sub_resource type="Gradient" id="Gradient_amnog"]
+offsets = PackedFloat32Array(0.00352113, 1)
+colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ux6qg"]
+seamless = true
+normalize = false
+color_ramp = SubResource("Gradient_amnog")
+noise = SubResource("FastNoiseLite_jien0")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pbr4y"]
+render_priority = 0
+shader = ExtResource("22_qah6m")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/ring_color = Color(1, 1, 1, 1)
+shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_ux6qg")
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.5, 0.5, 2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/numLoops = 0.75
+shader_parameter/detail_width = 0.15
+shader_parameter/r0 = -0.095
+shader_parameter/r1 = 0.07
+shader_parameter/r2 = 0.3
+shader_parameter/r3 = 0.365
+shader_parameter/r4 = 1.635
+shader_parameter/r5 = 1.7
+shader_parameter/r6 = 1.735
+shader_parameter/r7 = 1.8
+shader_parameter/r8 = 2.655
+shader_parameter/r9 = 3.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_2eywh"]
 render_priority = 0
@@ -260,35 +449,35 @@ void fragment() {
 }
 "
 
-[sub_resource type="Gradient" id="Gradient_j5oom"]
+[sub_resource type="Gradient" id="Gradient_0d6a6"]
 offsets = PackedFloat32Array(0, 0.539735)
 colors = PackedColorArray(0.724352, 0.626396, 0.540168, 1, 1, 1, 1, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_ir874"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hdk20"]
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vqvve"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_wcg1u"]
 width = 256
 height = 256
 seamless = true
-color_ramp = SubResource("Gradient_j5oom")
-noise = SubResource("FastNoiseLite_ir874")
+color_ramp = SubResource("Gradient_0d6a6")
+noise = SubResource("FastNoiseLite_hdk20")
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37wue"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_klsh8"]
 width = 256
 height = 256
 seamless = true
-noise = SubResource("FastNoiseLite_ir874")
+noise = SubResource("FastNoiseLite_hdk20")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ekdkv"]
 render_priority = 0
 shader = SubResource("Shader_asmfr")
 shader_parameter/albedo = Color(1, 1, 1, 1)
-shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_wcg1u")
 shader_parameter/point_size = 0.0
 shader_parameter/roughness = 1.0
 shader_parameter/emission = 0.0
 shader_parameter/emission_color = Color(0, 1, 0, 1)
-shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_klsh8")
 shader_parameter/normal_scale = 0.0
 shader_parameter/uv1_blend_sharpness = 1.0
 shader_parameter/uv1_scale = Vector3(0.2, 0.2, 0.2)
@@ -2078,7 +2267,7 @@ transform = Transform3D(1, 0, 0, 0, -0.916181, 0.400765, 0, -0.400765, -0.916181
 
 [node name="RotateablePuzzle" type="Node3D" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("rotateables")]
 script = ExtResource("19_sniom")
-rotateables = [NodePath("../Rotateable Statue"), NodePath("../Rotateable Statue2"), NodePath("../Rotateable Statue3"), NodePath("../Rotateable Statue4")]
+rotateables = [NodePath("../Rotateable Statue/Rotateable"), NodePath("../Rotateable Statue2/Rotateable"), NodePath("../Rotateable Statue3/Rotateable"), NodePath("../Rotateable Statue4/Rotateable")]
 
 [node name="fence_gate" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-3.61255e-08, 5.29682e-08, 1, 0.400765, 1.83236, -9.78637e-09, -0.916181, 0.80153, -4.37114e-08, 122.391, 5.71707, -24.6666)
@@ -2091,10 +2280,17 @@ activator = NodePath("../RotateablePuzzle")
 activator_signal_name = "valid_state"
 angle_addition = -90.0
 
-[node name="Rotateable Statue" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
+[node name="Rotateable Statue" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("arrow_mesh", "associated_arrow") instance=ExtResource("26_vnlbm")]
 transform = Transform3D(1, -2.98023e-08, -3.19744e-14, 6.57538e-09, 0.916181, -0.400765, -1.50319e-08, 0.400765, 0.916181, 108.481, 6.98238, -17.5549)
+arrow_mesh = NodePath("Rotateable/vase/vase combined/MeshInstance3D")
+associated_arrow = NodePath("../pillar/MeshInstance3D")
+correct_state_mat = ExtResource("22_yllx8")
 liftable_locked = true
 rotateable_locked = false
+expected_rotation_state = 1
+
+[node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue/Rotateable/vase" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_h3fwp")
 
 [node name="pillar" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 108.478, 2.64237, -19.5877)
@@ -2104,11 +2300,17 @@ transform = Transform3D(-4.37114e-08, -1, 5.80154e-07, -5.36442e-07, 5.80154e-07
 layers = 2
 mesh = SubResource("PrismMesh_ttjps")
 
-[node name="Rotateable Statue2" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
+[node name="Rotateable Statue2" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("arrow_mesh", "associated_arrow") instance=ExtResource("26_vnlbm")]
 transform = Transform3D(1, -2.98023e-08, 3.35675e-09, 7.92065e-09, 0.916181, -0.400765, -1.81072e-08, 0.400765, 0.916181, 87.2174, -7.66511, 19.007)
+arrow_mesh = NodePath("Rotateable/vase/vase combined/MeshInstance3D")
+associated_arrow = NodePath("../pillar2/MeshInstance3D")
+correct_state_mat = ExtResource("22_yllx8")
 liftable_locked = true
 rotateable_locked = false
-expected_rotation = 180
+expected_rotation_state = 2
+
+[node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2/Rotateable/vase" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_lrwjo")
 
 [node name="pillar2" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, -12.0051, 16.9742)
@@ -2118,11 +2320,17 @@ transform = Transform3D(1, 0, 0, 0, 4.37114e-08, 1, 0, 1, -4.37114e-08, 0, 9.523
 layers = 2
 mesh = SubResource("PrismMesh_ttjps")
 
-[node name="Rotateable Statue3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
+[node name="Rotateable Statue3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("arrow_mesh", "associated_arrow") instance=ExtResource("26_vnlbm")]
 transform = Transform3D(-4.70681e-08, 1.46834e-09, 1, 0.400765, 0.916181, 1.7518e-08, -0.916181, 0.400765, -4.37114e-08, 87.2174, 13.1393, -9.46466)
+arrow_mesh = NodePath("Rotateable/vase/vase combined/MeshInstance3D")
+associated_arrow = NodePath("../pillar3/MeshInstance3D")
+correct_state_mat = ExtResource("22_yllx8")
 liftable_locked = true
 rotateable_locked = false
-expected_rotation = 180
+expected_rotation_state = 2
+
+[node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue3/Rotateable/vase" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_rf2kk")
 
 [node name="pillar3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, 8.79932, -11.4975)
@@ -2132,11 +2340,16 @@ transform = Transform3D(-4.37114e-08, 1, -5.80154e-07, 5.36442e-07, 5.80154e-07,
 layers = 2
 mesh = SubResource("PrismMesh_ttjps")
 
-[node name="Rotateable Statue4" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("26_vnlbm")]
+[node name="Rotateable Statue4" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("arrow_mesh", "associated_arrow") instance=ExtResource("26_vnlbm")]
 transform = Transform3D(-4.37114e-08, 3.55271e-15, -1, -0.400765, 0.916181, 1.7518e-08, 0.916181, 0.400765, -4.00476e-08, 106.425, -8.74373, 20.7668)
+arrow_mesh = NodePath("Rotateable/vase/vase combined/MeshInstance3D")
+associated_arrow = NodePath("../pillar4/MeshInstance3D")
+correct_state_mat = ExtResource("22_yllx8")
 liftable_locked = true
 rotateable_locked = false
-expected_rotation = 0
+
+[node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4/Rotateable/vase" index="0"]
+surface_material_override/0 = SubResource("ShaderMaterial_pbr4y")
 
 [node name="pillar4" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 106.422, -13.0837, 18.734)
@@ -2887,7 +3100,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(-0.261163, -0.421176, 0.868494, -0.247099, 0.898886, 0.361637, -0.933064, -0.120162, -0.33886, 18.9478, 12.2922, 16.1159)
+transform = Transform3D(-0.261161, -0.421176, 0.868494, -0.247099, 0.898886, 0.361638, -0.933065, -0.120163, -0.338858, 18.9478, 12.2922, 16.1159)
 progress = 43.5423
 script = ExtResource("43_4u2t4")
 
@@ -2915,7 +3128,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")
@@ -3166,4 +3379,12 @@ capsule_radius = 10.0
 capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue/Rotateable/vase"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2/Rotateable/vase"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue3"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue3/Rotateable/vase"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4"]
+[editable path="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4/Rotateable/vase"]
 [editable path="Environment_Rocks/Fourth_Part/LaserDestination/stone_plate"]

@@ -8,7 +8,7 @@ uniform sampler2D texture_emission : source_color, hint_default_black,filter_lin
 uniform sampler2D gradient : source_color, hint_default_black,filter_linear_mipmap,repeat_enable;
 
 uniform vec4 emission : source_color;
-uniform float emission_energy : hint_range(0.0, 1.0) = 0.5;
+uniform float emission_energy : hint_range(0.0, 100.0) = 0.5;
 uniform vec3 uv1_scale = vec3(5.0, 0.0, 0.0);
 uniform vec3 uv1_offset = vec3(0.0, 1.0, 0.0); //change y to whooooosh effect
 

@@ -13,11 +13,9 @@ var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
 
 @export var acell := 100.0
+@export var sprinting_bonus := 2.0
 @export var damping := 4.0
 @export var rotation_strength := 0.01
-
-@export var beam_travel_speed = 1.0
-@export var liftable_distance_tolerance = 0.5
 
 var current_light_state = 0
 @export var lights : Array[SpotLight3D]
@@ -56,6 +54,8 @@ var lift_progress := 0.0
 @export var lift_duration := 1.0
 
 @onready var rotation_last_frame = global_rotation
+
+var sprinting := false
 
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -122,7 +122,12 @@ func _unhandled_input(event : InputEvent) -> void:
 		light_boxes[current_light_state].enable_light()
 		if current_light_state != 0:
 			lens_meshes[current_light_state - 1].enable_glow()
-			
+	
+	if event.is_action_pressed("sprint"):
+		sprinting = true
+	if event.is_action_released("sprint"):
+		sprinting = false
+	
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
@@ -150,6 +155,8 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.0:
 		var vertical_force = Vector3.UP * vertical_input
 		var force = (movement_dir + vertical_force) * acell
+		if sprinting:
+			force *= sprinting_bonus
 		
 		state.apply_central_force(force)
 	

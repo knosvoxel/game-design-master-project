@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://y57fvryj6n73"]
+[gd_scene load_steps=17 format=3 uid="uid://y57fvryj6n73"]
 
 [ext_resource type="Texture2D" uid="uid://c0b2x7fb1wnul" path="res://Textures/InputPrompts/keyboard_w.png" id="1_8a7ds"]
 [ext_resource type="Texture2D" uid="uid://f43eb20hluhj" path="res://Textures/InputPrompts/keyboard_s.png" id="2_f8ikf"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://bfvo68kjy1os3" path="res://Textures/InputPrompts/mouse_move.png" id="5_xcjvk"]
 [ext_resource type="Texture2D" uid="uid://dw8pubrqo05ok" path="res://Textures/InputPrompts/keyboard_space_icon.png" id="6_360m7"]
 [ext_resource type="Texture2D" uid="uid://77ruophi2t62" path="res://Textures/InputPrompts/mouse_scroll_vertical.png" id="6_xcjvk"]
+[ext_resource type="Texture2D" uid="uid://yy5blden0peb" path="res://Textures/InputPrompts/keyboard_shift_icon.png" id="8_nivlm"]
 [ext_resource type="Script" uid="uid://dcdf2cde4vxe8" path="res://Scripts/control_panel.gd" id="9_360m7"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_bmoax"]
@@ -102,9 +103,18 @@ layout_mode = 2
 text = "Move up/ down"
 label_settings = SubResource("LabelSettings_bmoax")
 
+[node name="Shift" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+texture = ExtResource("8_nivlm")
+
+[node name="Up Down2" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
+layout_mode = 2
+text = "Sprint"
+label_settings = SubResource("LabelSettings_bmoax")
+
 [node name="GridContainer2" type="GridContainer" parent="SubViewport/Control/MarginContainer/VBoxContainer"]
 layout_mode = 2
-columns = 2
+columns = 4
 
 [node name="MouseMove" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
 layout_mode = 2

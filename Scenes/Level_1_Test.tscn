@@ -1,4 +1,4 @@
-[gd_scene load_steps=134 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=144 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -18,7 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://cu2fd5r0ow4t0" path="res://Scenes/Mesh Scenes/pillar.tscn" id="17_pv7oh"]
 [ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="18_ymlpa"]
 [ext_resource type="PackedScene" uid="uid://c8i1ow6umhwlj" path="res://Scenes/Mesh Scenes/pillar_shattered.tscn" id="19_bao4n"]
+[ext_resource type="Shader" uid="uid://b65vcp2ufwua1" path="res://Shaders/rotateable_hint.gdshader" id="19_dcack"]
 [ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="19_sniom"]
+[ext_resource type="Script" uid="uid://tppyoehf3c4s" path="res://Scripts/rotateable_hint.gd" id="20_h3fwp"]
 [ext_resource type="PackedScene" uid="uid://cw65c5e8xv27" path="res://Scenes/Mesh Scenes/algae_smooth.tscn" id="20_vnlbm"]
 [ext_resource type="PackedScene" uid="uid://bcriikchkmm1x" path="res://Scenes/Mesh Scenes/algae_rough.tscn" id="21_ih1iq"]
 [ext_resource type="PackedScene" uid="uid://ciuwj2siets5q" path="res://Scenes/Mesh Scenes/anemone.tscn" id="22_fbkc6"]
@@ -135,6 +137,62 @@ shadow_mesh = SubResource("ArrayMesh_ol8nu")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_asb1d"]
 points = PackedVector3Array(0.59454, 5.77784, 0.532759, -3.0285, 0.065238, -0.466347, -2.13662, 0.0432236, -2.28941, 1.61634, 0.108236, 1.09274, 1.50687, 3.59446, -2.3818, -1.69637, 4.70877, -2.22272, -2.02417, 2.59854, 1.50984, 1.51266, 0.0334999, -2.38786, 1.95522, 3.5926, 0.985415, -2.05272, 0.579138, 1.8182, 0.865136, 5.86357, -1.28511, -0.766786, 5.82938, 0.432006, 2.06915, 0.666365, -0.835422, -2.06718, 0.00290681, 1.19123, 2.03994, 3.591, -0.829171, 0.938874, 3.31567, 1.32922, -2.02598, 3.67559, -2.3541, -2.98284, 0.916383, -0.374369, -1.21196, 5.1895, 0.78586, 1.86978, 0.590441, 1.17066, -0.768971, 5.85269, -1.28097, -2.06912, -0.000749441, -2.41248, 1.04699, 5.22792, -1.83012, 0.853376, 5.83849, 0.434283, 0.947754, 0.699862, 1.42991, 0.596055, 5.59963, 0.716104, -3.07141, 0.0162123, -0.194155, -0.586462, 3.31307, 1.40696, 1.84265, 3.5867, 1.15397, 1.49526, 0.0588137, 1.16327, -2.00011, 3.04494, 1.39318, 2.06958, 0.665974, 0.0801343)
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_syoqf"]
+render_priority = 0
+shader = ExtResource("19_dcack")
+shader_parameter/albedo = Color(1, 0, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/emissive_color = Color(1, 0, 0, 1)
+shader_parameter/roughness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_dcack"]
+material = SubResource("ShaderMaterial_syoqf")
+height = 0.3
+radial_segments = 4
+rings = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ncf26"]
+render_priority = 0
+shader = ExtResource("19_dcack")
+shader_parameter/albedo = Color(0, 0.556863, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/emissive_color = Color(0, 0.701961, 0, 1)
+shader_parameter/roughness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_lrwjo"]
+material = SubResource("ShaderMaterial_ncf26")
+height = 0.3
+radial_segments = 4
+rings = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_irvfg"]
+render_priority = 0
+shader = ExtResource("19_dcack")
+shader_parameter/albedo = Color(0, 0, 1, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/emissive_color = Color(0, 0, 1, 1)
+shader_parameter/roughness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_sfhu0"]
+material = SubResource("ShaderMaterial_irvfg")
+height = 0.3
+radial_segments = 4
+rings = 2
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_amnog"]
+render_priority = 0
+shader = ExtResource("19_dcack")
+shader_parameter/albedo = Color(1, 0.717647, 0, 1)
+shader_parameter/emission_strength = 0.0
+shader_parameter/emissive_color = Color(1, 0.701961, 0, 1)
+shader_parameter/roughness = 0.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ux6qg"]
+material = SubResource("ShaderMaterial_amnog")
+height = 0.3
+radial_segments = 4
+rings = 2
+
 [sub_resource type="Gradient" id="Gradient_ah0or"]
 offsets = PackedFloat32Array(0.376761, 0.81338)
 
@@ -148,7 +206,7 @@ noise = SubResource("FastNoiseLite_8ymeu")
 
 [sub_resource type="Gradient" id="Gradient_qah6m"]
 offsets = PackedFloat32Array(0.00352113, 1)
-colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+colors = PackedColorArray(0.8, 0.784267, 0.328, 1, 0.815686, 0.619608, 0.227451, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
@@ -213,14 +271,14 @@ shader_parameter/r9 = 3.0
 material = ExtResource("22_yllx8")
 size = Vector3(1, 4, 0.1)
 
-[sub_resource type="Gradient" id="Gradient_syoqf"]
+[sub_resource type="Gradient" id="Gradient_dcack"]
 offsets = PackedFloat32Array(0.00352113, 1)
-colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+colors = PackedColorArray(0.328, 0.8, 0.335867, 1, 0.281959, 0.358376, 0.115681, 1)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ncf26"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_syoqf")
+color_ramp = SubResource("Gradient_dcack")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwjo"]
@@ -289,14 +347,14 @@ shader_parameter/r7 = 1.8
 shader_parameter/r8 = 2.655
 shader_parameter/r9 = 3.0
 
-[sub_resource type="Gradient" id="Gradient_amnog"]
+[sub_resource type="Gradient" id="Gradient_h3fwp"]
 offsets = PackedFloat32Array(0.00352113, 1)
-colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
+colors = PackedColorArray(0.328, 0.4932, 0.8, 1, 0.2294, 0.40517, 0.62, 1)
 
 [sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ux6qg"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_amnog")
+color_ramp = SubResource("Gradient_h3fwp")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_pbr4y"]
@@ -2263,6 +2321,38 @@ transform = Transform3D(1.8, 0, 0, 0, -1.64913, 0.721377, 0, -0.721377, -1.64913
 [node name="crystal_1" parent="Environment_Rocks/Third_Part" instance=ExtResource("24_wes1m")]
 transform = Transform3D(1, 0, 0, 0, -0.916181, 0.400765, 0, -0.400765, -0.916181, 99.7537, 17.0119, 25.0331)
 
+[node name="RotateableHints" type="Node3D" parent="Environment_Rocks/Third_Part"]
+transform = Transform3D(2.01089, -0.128356, 0.00938312, 0.128699, 2.00553, -0.146609, -1.44962e-09, 0.146909, 2.00964, 105.212, 15.4839, 3.99584)
+top_level = true
+
+[node name="Red" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateableHints" node_paths=PackedStringArray("associated_rotateable")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, -1.5)
+mesh = SubResource("SphereMesh_dcack")
+skeleton = NodePath("../../Rocks/rock_12")
+script = ExtResource("20_h3fwp")
+associated_rotateable = NodePath("../../RotateablePuzzleExample/Rotateable Statue3/Rotateable")
+
+[node name="Green" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateableHints" node_paths=PackedStringArray("associated_rotateable")]
+transform = Transform3D(-5.96715e-08, -1, 4.81917e-10, 1, -4.48834e-08, -7.45058e-09, -7.45058e-09, -1.326e-10, 1, 0, 6.19888e-06, -0.499919)
+mesh = SubResource("SphereMesh_lrwjo")
+skeleton = NodePath("../../Rocks/rock_12")
+script = ExtResource("20_h3fwp")
+associated_rotateable = NodePath("../../RotateablePuzzleExample/Rotateable Statue2/Rotateable")
+
+[node name="Blue" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateableHints" node_paths=PackedStringArray("associated_rotateable")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0.5)
+mesh = SubResource("SphereMesh_sfhu0")
+skeleton = NodePath("../../Rocks/rock_12")
+script = ExtResource("20_h3fwp")
+associated_rotateable = NodePath("../../RotateablePuzzleExample/Rotateable Statue4/Rotateable")
+
+[node name="Yellow" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateableHints" node_paths=PackedStringArray("associated_rotateable")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 1.5)
+mesh = SubResource("SphereMesh_ux6qg")
+skeleton = NodePath("../../Rocks/rock_12")
+script = ExtResource("20_h3fwp")
+associated_rotateable = NodePath("../../RotateablePuzzleExample/Rotateable Statue/Rotateable")
+
 [node name="RotateablePuzzleExample" type="Node3D" parent="Environment_Rocks/Third_Part"]
 
 [node name="RotateablePuzzle" type="Node3D" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" node_paths=PackedStringArray("rotateables")]
@@ -2288,6 +2378,10 @@ liftable_locked = true
 rotateable_locked = false
 expected_rotation_state = 1
 
+[node name="vase" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue/Rotateable" index="1"]
+detail_color_1 = Color(0.8, 0.784314, 0.329412, 1)
+detail_color_2 = Color(0.815686, 0.619608, 0.227451, 1)
+
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue/Rotateable/vase" index="0"]
 surface_material_override/0 = SubResource("ShaderMaterial_h3fwp")
 
@@ -2306,6 +2400,10 @@ associated_arrow = NodePath("../pillar2/MeshInstance3D")
 liftable_locked = true
 rotateable_locked = false
 expected_rotation_state = 2
+
+[node name="vase" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2/Rotateable" index="1"]
+detail_color_1 = Color(0.329412, 0.8, 0.337255, 1)
+detail_color_2 = Color(0.282353, 0.356863, 0.113725, 1)
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2/Rotateable/vase" index="0"]
 surface_material_override/0 = SubResource("ShaderMaterial_lrwjo")
@@ -2343,6 +2441,10 @@ arrow_mesh = NodePath("Rotateable/vase/vase combined/MeshInstance3D")
 associated_arrow = NodePath("../pillar4/MeshInstance3D")
 liftable_locked = true
 rotateable_locked = false
+
+[node name="vase" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4/Rotateable" index="1"]
+detail_color_1 = Color(0.329412, 0.494118, 0.8, 1)
+detail_color_2 = Color(0.227451, 0.403922, 0.619608, 1)
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4/Rotateable/vase" index="0"]
 surface_material_override/0 = SubResource("ShaderMaterial_pbr4y")

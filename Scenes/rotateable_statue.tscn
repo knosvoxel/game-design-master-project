@@ -85,7 +85,7 @@ shader_parameter/r9 = 3.0
 
 [sub_resource type="PrismMesh" id="PrismMesh_fyd4c"]
 material = ExtResource("5_chau1")
-size = Vector3(0.5, 2, 0.1)
+size = Vector3(1, 4, 0.1)
 
 [node name="Rotateable Statue" type="RigidBody3D" node_paths=PackedStringArray("mesh")]
 collision_layer = 8
@@ -112,7 +112,7 @@ surface_material_override/0 = SubResource("ShaderMaterial_6usw7")
 collision_layer = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Rotateable/vase/vase combined" index="1"]
-transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -1.067, -1.2)
+transform = Transform3D(1, 0, 0, 0, -1, 0, 0, 0, 1, 0, -2.10183, -1.2)
 layers = 2
 mesh = SubResource("PrismMesh_fyd4c")
 

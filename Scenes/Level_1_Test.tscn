@@ -551,7 +551,7 @@ shader_parameter/color = Color(0, 1, 0, 1)
 shader_parameter/energy = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dcack"]
-size = Vector3(1.75934, 1.25729, 2.25971)
+size = Vector3(1.75934, 0.153068, 2.25971)
 
 [sub_resource type="BoxMesh" id="BoxMesh_wcg1u"]
 size = Vector3(1, 0.1, 1)
@@ -1224,7 +1224,7 @@ directional_shadow_max_distance = 250.0
 
 [node name="Submarine" parent="." instance=ExtResource("4_j2vl0")]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.723, 15.947, 25.833)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 134.445, 15.947, 25.833)
 
 [node name="Floor" parent="." instance=ExtResource("8_4kb1c")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.777, 0)
@@ -3065,7 +3065,7 @@ transform = Transform3D(0.5, -2.16379e-07, 2.68221e-07, -4.47035e-08, 0.691474, 
 transform = Transform3D(0.5, -1.94306e-07, 2.68221e-07, -4.47035e-08, 0.620936, -4.09782e-08, 0, 5.5516e-08, 0.5, 229.285, 3.09238, -22.5658)
 
 [node name="pillar8" parent="." instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, -2.30496e-07, 2.68221e-07, -4.47035e-08, 0.736588, -4.09782e-08, 0, 6.58561e-08, 0.5, 220.15, 3.12963, 1.30776)
+transform = Transform3D(0.5, -2.30496e-07, 2.68221e-07, -4.47035e-08, 0.736588, -4.09782e-08, 0, 6.58561e-08, 0.5, 220.15, 2.92111, 1.30776)
 
 [node name="Rotateable" parent="." instance=ExtResource("39_asb1d")]
 transform = Transform3D(-0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, -0.707107, 155.384, 6.72681, 2.63083)
@@ -3089,7 +3089,7 @@ transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 
 transform = Transform3D(0.757485, 0, -0.652853, 0, 1, 0, 0.652853, 0, 0.757485, 229.186, 9.0351, -22.5954)
 
 [node name="PlacementAreaTest" type="StaticBody3D" parent="." node_paths=PackedStringArray("placement_position", "placeable_objects", "valid_objects", "mesh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.15, 10.3672, 1.28998)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 220.15, 10.1587, 1.28998)
 collision_layer = 8
 collision_mask = 5
 script = ExtResource("41_4kb1c")
@@ -3105,7 +3105,7 @@ mesh = NodePath("MeshInstance3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementAreaTest"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0292053, 0.28861, -0.000580072)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0292053, -0.263501, -0.000580072)
 shape = SubResource("BoxShape3D_dcack")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlacementAreaTest"]

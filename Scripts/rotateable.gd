@@ -35,8 +35,6 @@ func _ready():
 	
 	initial_rotation = rotation.y
 	
-	print(initial_rotation)
-	
 	rotation.y = initial_rotation + deg_to_rad(current_rotation_state * rotation_deg_per_state)
 	
 	rotation_deg_per_state = 360.0 / float(rotation_state_amount)
@@ -69,7 +67,8 @@ func interact():
 func _start_rotation():
 	rotation_progress = 0.0
 	
-	var startoff_angle_deg = initial_rotation + rotation_deg_per_state * float(current_rotation_state)
+	var startoff_angle_deg = rad_to_deg(initial_rotation) + rotation_deg_per_state * float(current_rotation_state)
+	
 	var target_angle_deg = startoff_angle_deg + rotation_deg_per_state
 	
 	startoff_angle = deg_to_rad(startoff_angle_deg)

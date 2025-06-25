@@ -101,8 +101,8 @@ func _physics_process(delta):
 	
 		lift_progress += delta
 		
-		if !closest_placement_area:
-			button_prompt.visible = false
+		#if !closest_placement_area:
+			#button_prompt.visible = false
 		
 	rotation_last_frame = global_rotation
 
@@ -224,6 +224,9 @@ func _find_closest_object() -> void:
 			button_prompt.visible = true
 			button_prompt.global_position = closest_placement_area.global_position + button_prompt_offset
 		else:
+			held_liftable.mesh.set_layer_mask_value(6, true)
+			button_prompt.visible = true
+			button_prompt.global_position = held_liftable.global_position + button_prompt_offset
 			return
 	elif closest_object:
 		closest_object.mesh.set_layer_mask_value(6, true)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=101 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=95 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -21,9 +21,6 @@
 [ext_resource type="Script" uid="uid://bv5jnn4dsn0hq" path="res://Scripts/button.gd" id="19_fjxwk"]
 [ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="20_qgxqc"]
 [ext_resource type="PackedScene" uid="uid://cagux815pos43" path="res://Scenes/lens_unlock.tscn" id="21_fjxwk"]
-[ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="22_qgxqc"]
-[ext_resource type="Material" uid="uid://bvs5e4i0iqhso" path="res://Materials/UV.tres" id="23_ug5fp"]
-[ext_resource type="Script" uid="uid://cujgubjn5m72k" path="res://Scripts/laser_destination_plate.gd" id="24_gmtt5"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="26_l5h5e"]
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="27_ywofw"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Shaders/fish.gdshader" id="28_l5h5e"]
@@ -289,11 +286,11 @@ shader_parameter/energy = 1.0
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_84jpd"]
 material = SubResource("ShaderMaterial_43i28")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_xfct7"]
-size = Vector3(1, 1.27612, 1)
-
 [sub_resource type="BoxMesh" id="BoxMesh_4lh05"]
 size = Vector3(1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xfct7"]
+size = Vector3(2, 2, 2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfct7"]
 albedo_color = Color(0.411765, 0.435294, 1, 1)
@@ -302,15 +299,6 @@ albedo_color = Color(0.411765, 0.435294, 1, 1)
 material = SubResource("StandardMaterial3D_xfct7")
 bottom_radius = 1.0
 height = 0.942
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_cgtl3"]
-size = Vector3(2, 2, 0.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h4atv"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_ug5fp"]
-material = SubResource("StandardMaterial3D_h4atv")
-size = Vector3(2, 2, 0.5)
 
 [sub_resource type="Curve3D" id="Curve3D_4u2t4"]
 _data = {
@@ -1170,28 +1158,26 @@ skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/Do
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.34374, 4.62769, 25.7597)
 gravity_scale = 0.1
 
-[node name="PlacementAreaTest" type="Node3D" parent="." node_paths=PackedStringArray("placement_position", "area", "placeable_objects", "valid_objects")]
+[node name="PlacementAreaTest" type="StaticBody3D" parent="." node_paths=PackedStringArray("placement_position", "placeable_objects", "mesh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.05101, 3.76352, 32.4075)
+collision_layer = 8
+collision_mask = 5
 script = ExtResource("18_2hmo4")
 placement_position = NodePath("PlacementPosition")
-area = NodePath("PlacementArea")
 apply_rotation = true
 placeable_objects = [NodePath("../RotateableStatue")]
-valid_objects = [NodePath("../RotateableStatue")]
+lerp_speed = 5.0
+mesh = NodePath("MeshInstance3D")
 
-[node name="PlacementArea" type="Area3D" parent="PlacementAreaTest"]
-collision_layer = 16
-collision_mask = 40
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementAreaTest/PlacementArea"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.138062, 0)
-shape = SubResource("BoxShape3D_xfct7")
-
-[node name="PlacementPosition" type="Node3D" parent="PlacementAreaTest"]
+[node name="PlacementPosition" type="Marker3D" parent="PlacementAreaTest"]
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="PlacementAreaTest"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.21179, 0)
 mesh = SubResource("BoxMesh_4lh05")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlacementAreaTest"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.138062, 0)
+shape = SubResource("BoxShape3D_xfct7")
 
 [node name="TestButton" type="StaticBody3D" parent="." node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 0, 0, 0, 0.993961, -0.109734, 0, 0.109734, 0.993961, 5.65878, 3.14683, 35.41)
@@ -1216,25 +1202,6 @@ activator_signal_name = "on_pressed"
 [node name="lens_unlock" parent="." groups=["Interactable"] instance=ExtResource("21_fjxwk")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.96693, 3.36439, 34.2393)
 lens_to_unlock = 1
-
-[node name="Laser" type="Marker3D" parent="." node_paths=PackedStringArray("laser_destinations")]
-transform = Transform3D(0.997564, 0.0180543, 0.0673796, 0, 0.965926, -0.258819, -0.0697565, 0.258189, 0.963574, 1.498, 3.943, 20.397)
-script = ExtResource("22_qgxqc")
-ray_material = ExtResource("23_ug5fp")
-laser_width = 0.1
-laser_destinations = [NodePath("../ExampleLaserDestination")]
-
-[node name="ExampleLaserDestination" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.968435, -0.249265, 0, 0.249265, 0.968435, 2.698, 6.804, 12.422)
-collision_layer = 16
-collision_mask = 0
-script = ExtResource("24_gmtt5")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ExampleLaserDestination"]
-shape = SubResource("BoxShape3D_cgtl3")
-
-[node name="Mesh" type="MeshInstance3D" parent="ExampleLaserDestination"]
-mesh = SubResource("BoxMesh_ug5fp")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {

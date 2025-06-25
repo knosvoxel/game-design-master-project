@@ -47,6 +47,7 @@ var is_reversing := false
 var current_speed_addition := 1.0
 
 var closest_object : CollisionObject3D
+var closest_placement_area : PlacementArea
 var objects_in_range : Array[CollisionObject3D]
 
 var held_liftable : Liftable
@@ -100,7 +101,8 @@ func _physics_process(delta):
 	
 		lift_progress += delta
 		
-		button_prompt.visible = false
+		if !closest_placement_area:
+			button_prompt.visible = false
 		
 	rotation_last_frame = global_rotation
 
@@ -180,38 +182,58 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	z_rot_target = clamp(current_velocity.y * z_rot_scalar * rot_mult, min_z_rot, max_z_rot)
 
 func _find_closest_object() -> void:
-	if held_liftable: return
+	#if held_liftable: return
 	if closest_object:
 		closest_object.mesh.set_layer_mask_value(6, false)
+	if closest_placement_area:
+		closest_placement_area.mesh.set_layer_mask_value(6, false)
 
 	closest_object = null
+	closest_placement_area = null
 	button_prompt.visible = false
 	
 	if objects_in_range.is_empty(): return
 	
 	var closest_dist = INF
+	var closest_placement_dist = INF
 	var closest_this_frame : CollisionObject3D
+	var closest_placement_area_this_frame : PlacementArea
 		
 	for object : CollisionObject3D in objects_in_range:
 		var dist_to_interactable = object.global_position.distance_to(global_position)
-		if dist_to_interactable < closest_dist:
+		if dist_to_interactable < closest_dist && object is not PlacementArea:
 			closest_dist = dist_to_interactable
 			closest_this_frame = object
-			
+		if object is PlacementArea && dist_to_interactable < closest_placement_dist:
+			closest_placement_dist = dist_to_interactable
+			closest_placement_area_this_frame = object
+	
 	if closest_this_frame:
 		closest_object = closest_this_frame
+	if closest_placement_area_this_frame:
+		closest_placement_area = closest_placement_area_this_frame
+	
+	if held_liftable:
+		if closest_placement_area && closest_placement_area.placeable_objects.has(held_liftable):
+			closest_placement_area.mesh.set_layer_mask_value(6, true)
+			button_prompt.visible = true
+			button_prompt.global_position = closest_placement_area.global_position + button_prompt_offset
+		else:
+			return
+	elif closest_object:
 		closest_object.mesh.set_layer_mask_value(6, true)
 		button_prompt.visible = true
 		button_prompt.global_position = closest_object.global_position + button_prompt_offset
 
 func _interact() -> void:
-	if !closest_object: return
-	
 	# Liftables
 	if held_liftable:
+		if closest_placement_area && closest_placement_area.placeable_objects.has(held_liftable):
+			closest_placement_area.place_object(held_liftable)
 		held_liftable.let_go()
 		held_liftable = null
 		beam.visible = false
+
 		return
 	if closest_object is Liftable and closest_object.locked == false:
 		held_liftable = closest_object
@@ -224,7 +246,7 @@ func _interact() -> void:
 		beam.visible = true
 	# Interactables
 	else:
-		closest_object.interact()
+		if closest_object: closest_object.interact()
 
 
 func _on_interaction_box_body_entered(body):

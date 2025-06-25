@@ -26,6 +26,7 @@ func _ready():
 		printerr("No mesh attached to interactable '", self.name, "'")
 		
 	add_to_group("Interactable")
+	disable_mode = CollisionObject3D.DISABLE_MODE_MAKE_STATIC
 
 func enable_collision():
 	set_collision_mask_value(3, true)
@@ -46,8 +47,8 @@ func _integrate_forces(state):
 		state.transform = new_transform
 
 func lifted():
+	self.freeze = false
 	if start_frozen && !initial_lift:
-		self.freeze = false
 		initial_lift = true
 	set_collision_mask_value(1, false)
 	linear_velocity = Vector3.ZERO
@@ -58,9 +59,6 @@ func lifted():
 func let_go():
 	held_by_submarine = false
 	set_collision_mask_value(1, true)
-	
-	if in_placement_area:
-		hovered_placement_area.place_object(self)
 
 func placed_correctly():
 	set_collision_layer_value(4, false)

@@ -530,6 +530,7 @@ billboard = 1
 no_depth_test = true
 fixed_size = true
 texture = ExtResource("6_a07w3")
+region_rect = Rect2(1.955, 1.86, 1.8, 0.945)
 
 [connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_exited"]

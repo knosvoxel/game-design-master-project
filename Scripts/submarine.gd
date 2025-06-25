@@ -167,7 +167,12 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	var damp_factor = exp(-damping * state.get_step())
 	
 	var current_velocity = state.get_linear_velocity()
-	state.set_linear_velocity(current_velocity * damp_factor)
+	current_velocity *= damp_factor
+	
+	if sprinting:
+		current_velocity.y *= damp_factor
+
+	state.set_linear_velocity(current_velocity)
 	
 	var target_sprint_addition = sprinting_rotation_divide if sprinting else 1.0
 	current_speed_addition = lerp(current_speed_addition, target_sprint_addition, 5.0 * get_process_delta_time())

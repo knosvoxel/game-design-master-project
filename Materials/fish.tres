@@ -5,7 +5,7 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_m7yaj")
-shader_parameter/albedo = Color(0.696333, 0.22704, 1, 1)
+shader_parameter/albedo = Color(0.740214, 0.394965, 0.518875, 1)
 shader_parameter/albedo_2 = Color(0.756536, 0, 0.34623, 1)
 shader_parameter/time_scale = 5.0
 shader_parameter/side_to_side = 0.1
@@ -15,4 +15,4 @@ shader_parameter/twist = 0.5
 shader_parameter/height_variance = 0.1
 shader_parameter/mask_black = 0.25
 shader_parameter/mask_white = 1.0
-shader_parameter/emissive_strength = 1.0
+shader_parameter/emissive_strength = 0.5

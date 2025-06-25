@@ -682,7 +682,7 @@ shader_parameter/twist = 0.5
 shader_parameter/height_variance = 0.1
 shader_parameter/mask_black = 0.25
 shader_parameter/mask_white = 1.0
-shader_parameter/emissive_strength = 1.0
+shader_parameter/emissive_strength = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_ux6qg"]
 _surfaces = [{
@@ -807,7 +807,7 @@ shader_parameter/twist = 0.5
 shader_parameter/height_variance = 0.1
 shader_parameter/mask_black = 0.25
 shader_parameter/mask_white = 1.0
-shader_parameter/emissive_strength = 1.0
+shader_parameter/emissive_strength = 0.5
 
 [sub_resource type="ArrayMesh" id="ArrayMesh_rf2kk"]
 _surfaces = [{
@@ -3135,6 +3135,7 @@ curve = SubResource("Curve3D_dwuk5")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D"]
 transform = Transform3D(-0.6046, 0.126014, 0.786424, 7.45014e-09, 0.98723, -0.158228, -0.796455, -0.0956587, -0.596986, -6.21202, -1.95575, -5.7506)
+visible = false
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D/PathFollow3D"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
@@ -3146,7 +3147,6 @@ radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D"]
 transform = Transform3D(0.399783, -0.210451, -0.892066, 0.421487, 0.90642, -0.0249515, 0.813888, -0.366032, 0.451106, 7.00047, 2.64533, 9.10246)
-visible = false
 progress = 32.3175
 script = ExtResource("43_4u2t4")
 
@@ -3164,6 +3164,7 @@ curve = SubResource("Curve3D_ncf26")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D2"]
 transform = Transform3D(0.106752, -0.233128, 0.966521, 0, 0.972059, 0.234472, -0.994228, -0.0250313, 0.103777, -0.525612, -0.123791, -4.64623)
+visible = false
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D2/PathFollow3D"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
@@ -3175,7 +3176,6 @@ radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2"]
 transform = Transform3D(-0.687581, -0.267882, -0.674787, -0.214985, 0.962712, -0.163211, 0.693462, 0.0328463, -0.719663, -27.153, -6.58606, -6.68768)
-visible = false
 progress = 54.3318
 script = ExtResource("43_4u2t4")
 
@@ -3232,7 +3232,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501841, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")

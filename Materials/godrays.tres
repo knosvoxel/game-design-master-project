@@ -24,6 +24,6 @@ shader_parameter/rim_power = 1.531
 shader_parameter/texture_emission = SubResource("NoiseTexture2D_37062")
 shader_parameter/gradient = SubResource("GradientTexture1D_710ad")
 shader_parameter/emission = Color(1, 1, 1, 1)
-shader_parameter/emission_energy = 0.229
+shader_parameter/emission_energy = 0.1
 shader_parameter/uv1_scale = Vector3(4, 0.1, 0)
 shader_parameter/uv1_offset = Vector3(0, 0.985, 0)

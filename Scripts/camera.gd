@@ -8,18 +8,19 @@ extends Node3D
 @export var scroll_add_amount := 0.1
 
 ## Spring arm maximum length
-@export var spring_arm_max := 10.0
+@export var spring_arm_max := 20.0
 ## Spring arm minimum length
 @export var spring_arm_min := 5.0
 
 
-func _process(delta):
-	if Input.is_action_just_released("MWU"):
-		if spring_arm.spring_length > spring_arm_min:
-			spring_arm.spring_length -= scroll_add_amount
-	if Input.is_action_just_released("MWD"):
-		if spring_arm.spring_length < spring_arm_max:
-			spring_arm.spring_length += scroll_add_amount
+#func _process(delta):
+	#if Input.is_action_just_released("MWU"):
+		#if spring_arm.spring_length > spring_arm_min:
+			#spring_arm.spring_length -= scroll_add_amount
+	#if Input.is_action_just_released("MWD"):
+		#if spring_arm.spring_length < spring_arm_max:
+			#spring_arm.spring_length += scroll_add_amount
+			
 			
 func _unhandled_input(event : InputEvent) -> void:
 	if event is InputEventMouseMotion:

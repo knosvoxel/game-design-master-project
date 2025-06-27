@@ -302,7 +302,7 @@ scroll_add_amount = 0.2
 [node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
 transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
 collision_mask = 9
-spring_length = 7.5
+spring_length = 15.0
 
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D"]
 unique_name_in_owner = true

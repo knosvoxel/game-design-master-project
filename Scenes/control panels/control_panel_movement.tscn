@@ -103,18 +103,18 @@ layout_mode = 2
 text = "Move up/ down"
 label_settings = SubResource("LabelSettings_bmoax")
 
-[node name="Shift" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
-layout_mode = 2
-texture = ExtResource("8_nivlm")
-
-[node name="Up Down2" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer"]
-layout_mode = 2
-text = "Sprint"
-label_settings = SubResource("LabelSettings_bmoax")
-
 [node name="GridContainer2" type="GridContainer" parent="SubViewport/Control/MarginContainer/VBoxContainer"]
 layout_mode = 2
 columns = 4
+
+[node name="Shift" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+texture = ExtResource("8_nivlm")
+
+[node name="Up Down2" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+layout_mode = 2
+text = "Sprint"
+label_settings = SubResource("LabelSettings_bmoax")
 
 [node name="MouseMove" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
 layout_mode = 2
@@ -126,10 +126,12 @@ text = "Move camera"
 label_settings = SubResource("LabelSettings_xcjvk")
 
 [node name="MouseScroll" type="TextureRect" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+visible = false
 layout_mode = 2
 texture = ExtResource("6_xcjvk")
 
 [node name="CameraScroll" type="Label" parent="SubViewport/Control/MarginContainer/VBoxContainer/GridContainer2"]
+visible = false
 layout_mode = 2
 text = "Zoom"
 label_settings = SubResource("LabelSettings_lijfw")

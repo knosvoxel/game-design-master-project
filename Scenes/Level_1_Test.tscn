@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=145 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -40,6 +40,7 @@
 [ext_resource type="PackedScene" uid="uid://bvfq0m27hcqw1" path="res://Scenes/Mesh Scenes/socket.tscn" id="34_asb1d"]
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="39_asb1d"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
+[ext_resource type="Shader" uid="uid://bk0q4r6owkmnn" path="res://shaders/no_hit_laser.gdshader" id="39_syoqf"]
 [ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="41_4kb1c"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="41_4u2t4"]
@@ -204,17 +205,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_h3fwp"]
+[sub_resource type="Gradient" id="Gradient_syoqf"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.8, 0.784314, 0.329412, 1, 0.815686, 0.619608, 0.227451, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_syoqf"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ncf26"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_h3fwp")
+color_ramp = SubResource("Gradient_syoqf")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -247,7 +248,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_syoqf")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_ncf26")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -538,11 +539,13 @@ shader = ExtResource("32_32egg")
 shader_parameter/color = Color(0, 1, 0, 1)
 shader_parameter/energy = 1.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ux6qg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wcg1u"]
 render_priority = 0
-shader = ExtResource("32_32egg")
-shader_parameter/color = Color(1, 0, 0, 1)
+shader = ExtResource("39_syoqf")
+shader_parameter/color = Color(0, 1, 0, 1)
 shader_parameter/energy = 0.0
+shader_parameter/laser_cutoff = 0.01
+shader_parameter/laser_scaling = 5.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dcack"]
 size = Vector3(1.75934, 0.153068, 2.25971)
@@ -2979,17 +2982,10 @@ transform = Transform3D(-0.0264462, -0.0200846, -0.999449, -0.411774, 0.911256, 
 script = ExtResource("31_3keyo")
 raycast_length = 60.0
 ray_material = SubResource("ShaderMaterial_asmfr")
-no_hit_material = SubResource("ShaderMaterial_ux6qg")
+no_hit_material = SubResource("ShaderMaterial_wcg1u")
 laser_width = 0.2
 laser_destinations = [NodePath("../LaserDestination")]
 collision_mask = 25
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
-visible = false
-layers = 4
-spot_range = 138.248
-spot_angle = 67.8249
 
 [node name="socket" parent="." instance=ExtResource("34_asb1d")]
 transform = Transform3D(0.775077, 0, 3.15933, 0, 1, 0, -0.631867, 0, 3.87538, 269.807, 12.9644, -25.6472)
@@ -3202,7 +3198,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501841, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")

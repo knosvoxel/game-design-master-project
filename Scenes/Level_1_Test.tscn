@@ -1,4 +1,4 @@
-[gd_scene load_steps=145 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=144 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -385,18 +385,6 @@ shader_parameter/r7 = 1.8
 shader_parameter/r8 = 2.655
 shader_parameter/r9 = 3.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_2eywh"]
-render_priority = 0
-shader = ExtResource("32_32egg")
-shader_parameter/color = Color(1, 0, 0, 1)
-shader_parameter/energy = 1.0
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_asb1d"]
-render_priority = 0
-shader = ExtResource("32_32egg")
-shader_parameter/color = Color(1, 0, 0, 1)
-shader_parameter/energy = 1.0
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qda4b"]
 resource_name = "initialShadingGroup.001"
 cull_mode = 2
@@ -549,6 +537,12 @@ render_priority = 0
 shader = ExtResource("32_32egg")
 shader_parameter/color = Color(0, 1, 0, 1)
 shader_parameter/energy = 1.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ux6qg"]
+render_priority = 0
+shader = ExtResource("32_32egg")
+shader_parameter/color = Color(1, 0, 0, 1)
+shader_parameter/energy = 0.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dcack"]
 size = Vector3(1.75934, 0.153068, 2.25971)
@@ -2943,33 +2937,8 @@ skeleton = NodePath("../../../..")
 transform = Transform3D(3.9, 0, 0, 0, 3.57311, -1.56298, 0, 1.56298, 3.57311, 156.141, 37.0395, -5.6576)
 skeleton = NodePath("../../../..")
 
-[node name="Laser" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
-transform = Transform3D(0.251878, 0.694914, -0.673537, -0.406808, 0.707527, 0.577853, 0.878103, 0.128452, 0.460908, 193.023, 23.8596, 33.8997)
-script = ExtResource("31_3keyo")
-raycast_length = 50.0
-ray_material = SubResource("ShaderMaterial_2eywh")
-laser_width = 0.1
-laser_destinations = [NodePath("../LaserDestination")]
-collision_mask = 255
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
-spot_range = 36.4761
-
 [node name="rock" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("7_trmu5")]
 transform = Transform3D(1, 0, 0, 0, 0.526184, 0.85037, 0, -0.85037, 0.526184, 192.297, 22.3489, 37.1806)
-
-[node name="Laser2" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
-transform = Transform3D(-0.722798, -0.0826282, -0.686102, -0.320102, 0.919925, 0.226436, 0.612452, 0.38329, -0.69137, 194.08, 65.6939, -61.725)
-script = ExtResource("31_3keyo")
-ray_material = SubResource("ShaderMaterial_asb1d")
-laser_width = 0.1
-laser_destinations = [NodePath("../LaserDestination")]
-collision_mask = 255
-
-[node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser2"]
-transform = Transform3D(0.769584, -0.512098, 0.38144, 0.207603, 0.765564, 0.608944, -0.603856, -0.389445, 0.695477, 0, 0, 0)
-spot_range = 52.3613
 
 [node name="rock2" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("7_trmu5")]
 transform = Transform3D(1, 0, 0, 0, 0.526184, 0.85037, 0, -0.85037, 0.526184, 192.297, 66.1478, -62.9473)
@@ -3005,16 +2974,17 @@ surface_material_override/0 = SubResource("ShaderMaterial_ekdkv")
 transform = Transform3D(0.778736, 1.3411e-07, 0.627351, 0.25142, 0.916181, -0.31209, -0.574767, 0.400765, 0.713463, -0.462448, 2.10558, 1.7333)
 shape = SubResource("BoxShape3D_asmfr")
 
-[node name="Laser3" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
+[node name="Laser" type="Marker3D" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("laser_destinations")]
 transform = Transform3D(-0.0264462, -0.0200846, -0.999449, -0.411774, 0.911256, -0.00741637, 0.910903, 0.411351, -0.0323696, 157.006, 7.89994, -18.2405)
 script = ExtResource("31_3keyo")
 raycast_length = 60.0
 ray_material = SubResource("ShaderMaterial_asmfr")
+no_hit_material = SubResource("ShaderMaterial_ux6qg")
 laser_width = 0.2
 laser_destinations = [NodePath("../LaserDestination")]
 collision_mask = 25
 
-[node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser3"]
+[node name="SpotLight3D" type="SpotLight3D" parent="Environment_Rocks/Fourth_Part/Laser"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.999999, 0, 0, 0)
 visible = false
 layers = 4
@@ -3232,7 +3202,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501841, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")
@@ -3267,7 +3237,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(0.436491, -0.0305264, 0.899112, 0.0564744, 0.998303, 0.00647835, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
+transform = Transform3D(0.436491, -0.0305264, 0.899111, 0.0564744, 0.998303, 0.00647834, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
 progress = 151.788
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0

@@ -19,8 +19,6 @@ func _ready():
 	
 	connect("body_entered", _on_body_entered)
 	connect("body_exited", _on_body_exited)
-	
-	print(placement_position)
 
 func _process(delta):
 	if placed_object:

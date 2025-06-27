@@ -4,6 +4,7 @@ extends Node3D
 @export var raycast_length := 10.0
 @export var max_bounces = 10
 @export var ray_material : ShaderMaterial
+@export var no_hit_material : ShaderMaterial
 
 @export var laser_width := 0.025
 
@@ -12,6 +13,8 @@ extends Node3D
 @export_flags_2d_render var visual_layer := 4
 @export_flags_3d_physics var collision_mask := 1
 
+var hit_wrong_object := false
+
 func _ready():
 	if !ray_material:
 		printerr("Laser '", self.name, "' has no attached ray_material")
@@ -19,6 +22,8 @@ func _ready():
 		printerr("Laser '", self.name, "' has no valid target destinations")
 
 func _physics_process(delta):
+	hit_wrong_object = false
+	
 	var space_state = get_world_3d().direct_space_state
 	
 	var dir = global_basis * Vector3.FORWARD
@@ -37,23 +42,33 @@ func _physics_process(delta):
 		
 		if result.size() == 0:
 			# Bouce hits nothing
+			line(from, to, no_hit_material, 0.025)
 			break
 		
 		var result_collider : CollisionObject3D = result["collider"]
 		if result_collider is LaserDestination && laser_destinations.has(result_collider):
-			line(from, result["position"], 0.025)
+			# laser hits destination
+			line(from, result["position"], ray_material, 0.025)
 			
 			result_collider.active_this_frame = true
 			break
 		else:
-			line(from, result["position"], 0.025)
+			#laser bounces
+			if !result["collider"].is_in_group("Interactable"):
+				hit_wrong_object = true
+			
+			if not hit_wrong_object:
+				line(from, result["position"], ray_material, 0.025)
+			else:
+				line(from, result["position"], no_hit_material, 0.025)
+				break
 			
 			var epsilon = 0.01
 			dir = dir.bounce(result["normal"])
 			from = result["position"] + result["normal"].normalized() * epsilon
 			to = from + dir * raycast_length
 
-func line(pos1 : Vector3, pos2 : Vector3, persist_ms = 0):
+func line(pos1 : Vector3, pos2 : Vector3, material : Material, persist_ms = 0):
 	var mesh_instance := MeshInstance3D.new()
 	var cylinder_mesh := CylinderMesh.new()
 
@@ -63,9 +78,10 @@ func line(pos1 : Vector3, pos2 : Vector3, persist_ms = 0):
 	cylinder_mesh.height = distance
 	cylinder_mesh.radial_segments = 4
 	
+	
 	mesh_instance.mesh = cylinder_mesh
 	mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	mesh_instance.material_override = ray_material
+	mesh_instance.material_override = material
 	mesh_instance.layers = visual_layer
 	
 	var mid_point := (pos1 + pos2) * 0.5

@@ -1,6 +1,9 @@
 extends RigidBody3D
 class_name Submarine
 
+signal light_state_changed(new_state)
+signal liftable_picked_up(new_state : bool)
+
 @onready var cam_pivot = %"Camera Pivot"
 @onready var beam = $TractorBeam
 @onready var holding_position = $HoldingPosition
@@ -9,6 +12,7 @@ class_name Submarine
 @onready var propeller_1 = $Mesh/Sphere_001
 @onready var propeller_2 = $Mesh/Sphere_002
 @onready var propeller_particles : GPUParticles3D = $PropellerParticles
+
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
 
@@ -101,31 +105,46 @@ func _physics_process(delta):
 	
 		lift_progress += delta
 		
-		#if !closest_placement_area:
-			#button_prompt.visible = false
-		
 	rotation_last_frame = global_rotation
 
+func _update_light_state(new_state):
+	unlocked_lights[current_light_state].visible = false
+	light_cones[current_light_state].visible = false
+	light_boxes[current_light_state].disable_light()
+	if current_light_state != 0:
+		lens_meshes[current_light_state - 1].disable_glow()
 
+	current_light_state = new_state
+	emit_signal("light_state_changed", new_state)
+	unlocked_lights[current_light_state].visible = true
+	light_cones[current_light_state].visible = true
+	light_boxes[current_light_state].enable_light()
+	if current_light_state != 0:
+		lens_meshes[current_light_state - 1].enable_glow()
+			
 func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_interact()
 			
 	if event.is_action_pressed("light_switch"):
-		unlocked_lights[current_light_state].visible = false
-		light_cones[current_light_state].visible = false
-		light_boxes[current_light_state].disable_light()
-		if current_light_state != 0:
-			lens_meshes[current_light_state - 1].disable_glow()
-		
 		var new_light_state = (current_light_state + 1) % (unlocked_lights.size())
-		current_light_state = new_light_state
-		
-		unlocked_lights[current_light_state].visible = true
-		light_cones[current_light_state].visible = true
-		light_boxes[current_light_state].enable_light()
-		if current_light_state != 0:
-			lens_meshes[current_light_state - 1].enable_glow()
+		_update_light_state(new_light_state)
+
+	if event.is_action_pressed("lens_1") && unlocked_lights.size() >= 2:
+		if current_light_state == 1:
+			_update_light_state(0)
+		else:
+			_update_light_state(1)
+	if event.is_action_pressed("lens_2") && unlocked_lights.size() >= 3:
+		if current_light_state == 2:
+			_update_light_state(0)
+		else:
+			_update_light_state(2)
+	if event.is_action_pressed("lens_3") && unlocked_lights.size() >= 4:
+		if current_light_state == 3:
+			_update_light_state(0)
+		else:
+			_update_light_state(3)
 	
 	if event.is_action_pressed("sprint"):
 		sprinting = true

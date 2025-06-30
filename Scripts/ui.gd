@@ -3,6 +3,7 @@ extends Control
 @onready var submarine : Node3D = get_tree().get_first_node_in_group("Submarine")
 
 @onready var interaction_box : Control = $Interactions
+@onready var swap_lenses_hint : Control = $AvailableControls/GridContainer/SwapLenses
 
 @export var lens_sprites : Array[TextureRect]
 
@@ -22,10 +23,14 @@ func _ready():
 	submarine.connect("update_interaction_box", _update_interaction_box)
 	
 	interaction_box.visible = false
+	swap_lenses_hint.visible = false
 	current_lens_tex_rect = lens_selection_boxes[0]
 
 func unlock_lens(type):
 	lens_sprites[type].visible = true
+	
+	if type == Unlocks.LensType.RED:
+		swap_lenses_hint.visible = true
 	
 func _update_light_state(new_state):
 	if new_state == 0:

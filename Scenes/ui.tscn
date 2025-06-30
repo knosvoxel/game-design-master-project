@@ -165,17 +165,17 @@ texture = ExtResource("11_g0wmg")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="AvailableControls/GridContainer"]
+[node name="SwapLenses" type="HBoxContainer" parent="AvailableControls/GridContainer"]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="AvailableControls/GridContainer/HBoxContainer"]
+[node name="Label" type="Label" parent="AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2
 text = "Swap Lens"
 
-[node name="MarginContainer" type="MarginContainer" parent="AvailableControls/GridContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="AvailableControls/GridContainer/HBoxContainer/MarginContainer"]
+[node name="TextureRect" type="TextureRect" parent="AvailableControls/GridContainer/SwapLenses/MarginContainer"]
 layout_mode = 2
 texture = ExtResource("9_nt8jn")
 expand_mode = 2

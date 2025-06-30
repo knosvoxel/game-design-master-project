@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=14 format=3 uid="uid://dd7jl6jk4qu7j"]
 
 [ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
 [ext_resource type="Texture2D" uid="uid://dkpjl04vc2kgr" path="res://Textures/lens_red.png" id="2_q7pk6"]
@@ -12,6 +12,9 @@
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="10_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://yy5blden0peb" path="res://Textures/InputPrompts/keyboard_shift_icon.png" id="11_g0wmg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4vbiv"]
+font_size = 18
 
 [node name="UI" type="Control" node_paths=PackedStringArray("lens_sprites", "lens_selection_boxes") groups=["UI"]]
 layout_mode = 3
@@ -132,34 +135,19 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -92.0
-offset_right = 38.0
+offset_left = -126.0
+offset_top = -21.0
+offset_right = 171.0
 offset_bottom = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.7, 0.7)
 theme_override_constants/margin_top = -155
-theme_override_constants/margin_right = 15
+theme_override_constants/margin_right = 55
 theme_override_constants/margin_bottom = 100
 
 [node name="GridContainer" type="VBoxContainer" parent="AvailableControls"]
 layout_mode = 2
-
-[node name="HBoxContainer2" type="HBoxContainer" parent="AvailableControls/GridContainer"]
-layout_mode = 2
-
-[node name="Label2" type="Label" parent="AvailableControls/GridContainer/HBoxContainer2"]
-layout_mode = 2
-text = "Interact"
-
-[node name="MarginContainer2" type="MarginContainer" parent="AvailableControls/GridContainer/HBoxContainer2"]
-layout_mode = 2
-
-[node name="TextureRect" type="TextureRect" parent="AvailableControls/GridContainer/HBoxContainer2/MarginContainer2"]
-layout_mode = 2
-texture = ExtResource("10_g0wmg")
-expand_mode = 2
-stretch_mode = 5
 
 [node name="HBoxContainer3" type="HBoxContainer" parent="AvailableControls/GridContainer"]
 layout_mode = 2
@@ -191,4 +179,46 @@ layout_mode = 2
 layout_mode = 2
 texture = ExtResource("9_nt8jn")
 expand_mode = 2
+stretch_mode = 5
+
+[node name="Interactions" type="MarginContainer" parent="."]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -30.0
+offset_top = -143.0
+offset_right = 31.0
+offset_bottom = -94.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Interactions" type="VBoxContainer" parent="Interactions"]
+layout_mode = 2
+theme_override_constants/separation = -3
+alignment = 1
+
+[node name="Label" type="Label" parent="Interactions/Interactions"]
+clip_contents = true
+custom_minimum_size = Vector2(200, 30)
+layout_mode = 2
+text = "Interact"
+label_settings = SubResource("LabelSettings_4vbiv")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="Interactions/Interactions"]
+layout_mode = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="TextureRect" type="TextureRect" parent="Interactions/Interactions/MarginContainer2"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+texture = ExtResource("10_g0wmg")
+expand_mode = 1
 stretch_mode = 5

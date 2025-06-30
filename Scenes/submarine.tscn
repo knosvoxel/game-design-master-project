@@ -1,11 +1,10 @@
-[gd_scene load_steps=53 format=4 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=52 format=4 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scripts/tractor_beam.gd" id="3_ue3ij"]
 [ext_resource type="PackedScene" uid="uid://famxykg6ppsm" path="res://Scenes/Mesh Scenes/submarine_mesh.tscn" id="3_wqqa5"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
 [ext_resource type="Material" uid="uid://caml80g2jw1oi" path="res://Materials/beam.tres" id="5_je60v"]
-[ext_resource type="Texture2D" uid="uid://bncfji6kj6wi8" path="res://Textures/InputPrompts/keyboard_e_outline.png" id="6_a07w3"]
 [ext_resource type="Material" uid="uid://wdmynkakpcsi" path="res://Materials/yellow.tres" id="6_he876"]
 [ext_resource type="Shader" uid="uid://tnsavhtnmakw" path="res://Shaders/light_cone.gdshader" id="7_wcbqk"]
 [ext_resource type="Material" uid="uid://ba0ugtn4nb7rc" path="res://Materials/light_on.tres" id="8_he876"]
@@ -506,14 +505,6 @@ preprocess = 1.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_s8co7")
 draw_pass_1 = SubResource("SphereMesh_wqqa5")
-
-[node name="ButtonPrompt" type="Sprite3D" parent="."]
-pixel_size = 0.002
-billboard = 1
-no_depth_test = true
-fixed_size = true
-texture = ExtResource("6_a07w3")
-region_rect = Rect2(1.955, 1.86, 1.8, 0.945)
 
 [connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_exited"]

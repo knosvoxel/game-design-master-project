@@ -2,12 +2,11 @@ extends RigidBody3D
 class_name Submarine
 
 signal light_state_changed(new_state)
-signal liftable_picked_up(new_state : bool)
+signal update_interaction_box(visible : bool, text : String)
 
 @onready var cam_pivot = %"Camera Pivot"
 @onready var beam = $TractorBeam
 @onready var holding_position = $HoldingPosition
-@onready var button_prompt = $"../ButtonPrompt"
 
 @onready var propeller_1 = $Mesh/Sphere_001
 @onready var propeller_2 = $Mesh/Sphere_002
@@ -80,7 +79,7 @@ func _ready():
 	light_cones[0].visible = true
 	
 	beam.visible = false
-	button_prompt.visible = false
+	emit_signal("update_interaction_box", false, "Interact")
 
 
 func _physics_process(delta):
@@ -206,7 +205,6 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	z_rot_target = clamp(current_velocity.y * z_rot_scalar * rot_mult, min_z_rot, max_z_rot)
 
 func _find_closest_object() -> void:
-	#if held_liftable: return
 	if closest_object:
 		closest_object.mesh.set_layer_mask_value(6, false)
 	if closest_placement_area:
@@ -214,7 +212,7 @@ func _find_closest_object() -> void:
 
 	closest_object = null
 	closest_placement_area = null
-	button_prompt.visible = false
+	emit_signal("update_interaction_box", false, "Interact")
 	
 	if objects_in_range.is_empty(): return
 	
@@ -240,18 +238,15 @@ func _find_closest_object() -> void:
 	if held_liftable:
 		if closest_placement_area && closest_placement_area.placeable_objects.has(held_liftable):
 			closest_placement_area.mesh.set_layer_mask_value(6, true)
-			button_prompt.visible = true
-			button_prompt.global_position = closest_placement_area.global_position + button_prompt_offset
+			emit_signal("update_interaction_box", true, "Place object")
 		else:
 			held_liftable.mesh.set_layer_mask_value(6, true)
-			button_prompt.visible = true
-			button_prompt.global_position = held_liftable.global_position + button_prompt_offset
+			emit_signal("update_interaction_box", true, "Let go of object")
 			return
 	elif closest_object:
 		closest_object.mesh.set_layer_mask_value(6, true)
-		button_prompt.visible = true
-		button_prompt.global_position = closest_object.global_position + button_prompt_offset
-
+		emit_signal("update_interaction_box", true, "Interact")
+ 
 func _interact() -> void:
 	# Liftables
 	if held_liftable:

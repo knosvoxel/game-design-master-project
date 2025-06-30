@@ -129,21 +129,30 @@ func _unhandled_input(event : InputEvent) -> void:
 		var new_light_state = (current_light_state + 1) % (unlocked_lights.size())
 		_update_light_state(new_light_state)
 
-	if event.is_action_pressed("lens_1") && unlocked_lights.size() >= 2:
-		if current_light_state == 1:
-			_update_light_state(0)
+	if event.is_action_pressed("lens_1"):
+		if unlocked_lights.size() >= 2:
+			if current_light_state == 1:
+				_update_light_state(0)
+			else:
+				_update_light_state(1)
 		else:
-			_update_light_state(1)
-	if event.is_action_pressed("lens_2") && unlocked_lights.size() >= 3:
-		if current_light_state == 2:
 			_update_light_state(0)
+	if event.is_action_pressed("lens_2"):
+		if unlocked_lights.size() >= 3:
+			if current_light_state == 2:
+				_update_light_state(0)
+			else:
+				_update_light_state(2)
 		else:
-			_update_light_state(2)
-	if event.is_action_pressed("lens_3") && unlocked_lights.size() >= 4:
-		if current_light_state == 3:
 			_update_light_state(0)
+	if event.is_action_pressed("lens_3"):
+		if unlocked_lights.size() >= 4:
+			if current_light_state == 3:
+				_update_light_state(0)
+			else:
+				_update_light_state(3)
 		else:
-			_update_light_state(3)
+			_update_light_state(0)
 	
 	if event.is_action_pressed("sprint"):
 		sprinting = true

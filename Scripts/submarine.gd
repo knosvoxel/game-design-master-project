@@ -299,12 +299,12 @@ func _on_interaction_box_body_exited(body):
 	if body.is_in_group("Interactable") && objects_in_range.has(body):
 		objects_in_range.erase(body)
 
-func unlock_lens(type : Unlocks.LensType):
+func unlock_lens(type : Global.LensType):
 	match type:
-		Unlocks.LensType.RED: 
+		Global.LensType.RED: 
 			lens_meshes[0].visible = true
 			saved_light_state = 1
-		Unlocks.LensType.GREEN: lens_meshes[1].visible = true
-		Unlocks.LensType.BLUE: lens_meshes[2].visible = true
+		Global.LensType.GREEN: lens_meshes[1].visible = true
+		Global.LensType.BLUE: lens_meshes[2].visible = true
 	
 	unlocked_lights.push_back(lights[int(type) + 1])

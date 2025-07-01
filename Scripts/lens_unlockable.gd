@@ -3,7 +3,7 @@ extends Interactable
 
 @onready var unlock_popup = $UnlockPopup
 
-@export var lens_to_unlock : Unlocks.LensType
+@export var lens_to_unlock : Global.LensType
 
 @export var mat_red : ShaderMaterial
 @export var mat_green : ShaderMaterial
@@ -19,9 +19,9 @@ func _ready():
 	super._ready()
 	
 	match lens_to_unlock:
-		Unlocks.LensType.RED: mesh.set_surface_override_material(0, mat_red)
-		Unlocks.LensType.GREEN: mesh.set_surface_override_material(0, mat_green)
-		Unlocks.LensType.BLUE: mesh.set_surface_override_material(0, mat_blue)
+		Global.LensType.RED: mesh.set_surface_override_material(0, mat_red)
+		Global.LensType.GREEN: mesh.set_surface_override_material(0, mat_green)
+		Global.LensType.BLUE: mesh.set_surface_override_material(0, mat_blue)
 
 	if !unlock_camera:
 		printerr("Select a camera to use for lens unlock ", self.name)
@@ -36,7 +36,7 @@ func _unhandled_input(event):
 		popup_visible = false
 		
 		unlock_popup.visible = false
-		Unlocks.unlock_lens(lens_to_unlock)
+		Global.unlock_lens(lens_to_unlock)
 		
 	
 		queue_free()

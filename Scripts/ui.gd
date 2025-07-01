@@ -29,7 +29,7 @@ func _ready():
 func unlock_lens(type):
 	lens_sprites[type].visible = true
 	
-	if type == Unlocks.LensType.RED:
+	if type == Global.LensType.RED:
 		swap_lenses_hint.visible = true
 	
 func _update_light_state(new_state):

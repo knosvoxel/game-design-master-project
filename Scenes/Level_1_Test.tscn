@@ -1888,12 +1888,12 @@ transform = Transform3D(1.8, 0, 0, 0, -1.64913, 0.721377, 0, -0.721377, -1.64913
 transform = Transform3D(1, 0, 0, 0, -0.916181, 0.400765, 0, -0.400765, -0.916181, 99.7537, 17.0119, 25.0331)
 
 [node name="fence_gate" parent="Environment_Rocks/Third_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
-transform = Transform3D(2.24222, 0, 0.461051, 0.466886, 4.67562, -0.355628, -1.06734, 2.04525, 0.812993, 93.665, -2.74243, -2.60813)
+transform = Transform3D(1.53161, 2.28122e-07, 0.795775, 0.318919, 4.67527, -0.613814, -0.729074, 2.0451, 1.40323, 86.8902, -4.15312, 0.616812)
 activator = NodePath("../RotateablePuzzleExample/Rotateable Statue3/Rotateable")
 activator_signal_name = "correct_rotation_hit"
 
 [node name="fence_gate2" parent="Environment_Rocks/Third_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
-transform = Transform3D(-2.14063, 0, -0.461051, -0.445733, 4.67562, 0.355628, 1.01898, 2.04525, -0.812993, 71.8455, -7.2858, 7.77838)
+transform = Transform3D(-1.53161, 0, -0.795775, -0.318919, 4.67527, 0.613814, 0.729074, 2.0451, -1.40323, 71.5975, -7.33744, 7.89643)
 activator = NodePath("../RotateablePuzzleExample/Rotateable Statue3/Rotateable")
 activator_signal_name = "correct_rotation_hit"
 angle_addition = -90.0
@@ -1903,7 +1903,7 @@ transform = Transform3D(2.01089, -0.128356, 0.00938312, 0.128699, 2.00553, -0.14
 top_level = true
 
 [node name="Red" type="MeshInstance3D" parent="Environment_Rocks/Third_Part/RotateableHints" node_paths=PackedStringArray("associated_rotateable")]
-transform = Transform3D(0.236869, -0.907991, 0.345609, 0.967617, 0.252424, 1.86265e-08, -0.0872401, 0.334417, 0.938378, -13.7569, 0.483575, 6.29455)
+transform = Transform3D(0.183271, -0.923015, -0.338313, 0.961987, 0.0975097, 0.255094, -0.202467, -0.372204, 0.905799, -15.8154, 1.1092, 8.77243)
 mesh = SubResource("SphereMesh_dcack")
 skeleton = NodePath("../../Rocks/rock_12")
 script = ExtResource("20_h3fwp")
@@ -2033,6 +2033,9 @@ transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 
 transform = Transform3D(1.31134e-07, 1, -5.80154e-07, 5.36442e-07, 5.80154e-07, 1, -1, 1.31134e-07, 5.36442e-07, 2.64732, 9.52305, -0.110077)
 layers = 2
 mesh = SubResource("PrismMesh_ttjps")
+
+[node name="rock_combined" parent="Environment_Rocks/Third_Part" instance=ExtResource("10_8j7ob")]
+transform = Transform3D(2.21342, 0, 0.370557, 0.353902, 4.49117, -0.372234, -0.809049, 1.96457, 0.850958, 90.9095, -3.9124, 0.376003)
 
 [node name="Fourth_Part" type="Node3D" parent="Environment_Rocks"]
 

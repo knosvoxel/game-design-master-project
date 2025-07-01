@@ -170,7 +170,7 @@ layout_mode = 2
 
 [node name="Label" type="Label" parent="AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2
-text = "Swap Lens"
+text = "Enable lens"
 
 [node name="MarginContainer" type="MarginContainer" parent="AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2

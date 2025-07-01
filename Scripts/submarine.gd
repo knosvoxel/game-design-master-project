@@ -22,6 +22,7 @@ var propeller_speed := 0.0
 @export var rotation_strength := 0.01
 
 var current_light_state = 0
+var saved_light_state = 0
 @export var lights : Array[SpotLight3D]
 @export var light_cones : Array[MeshInstance3D]
 @export var unlocked_lights : Array[SpotLight3D]
@@ -126,8 +127,10 @@ func _unhandled_input(event : InputEvent) -> void:
 		_interact()
 			
 	if event.is_action_pressed("light_switch"):
-		var new_light_state = (current_light_state + 1) % (unlocked_lights.size())
-		_update_light_state(new_light_state)
+		if current_light_state == 0:
+			_update_light_state(saved_light_state)
+		else:
+			_update_light_state(0)
 
 	if event.is_action_pressed("lens_1"):
 		if unlocked_lights.size() >= 2:
@@ -135,6 +138,7 @@ func _unhandled_input(event : InputEvent) -> void:
 				_update_light_state(0)
 			else:
 				_update_light_state(1)
+				saved_light_state = 1
 		else:
 			_update_light_state(0)
 	if event.is_action_pressed("lens_2"):
@@ -143,6 +147,7 @@ func _unhandled_input(event : InputEvent) -> void:
 				_update_light_state(0)
 			else:
 				_update_light_state(2)
+				saved_light_state = 2
 		else:
 			_update_light_state(0)
 	if event.is_action_pressed("lens_3"):
@@ -151,6 +156,7 @@ func _unhandled_input(event : InputEvent) -> void:
 				_update_light_state(0)
 			else:
 				_update_light_state(3)
+				saved_light_state = 3
 		else:
 			_update_light_state(0)
 	
@@ -291,7 +297,9 @@ func _on_interaction_box_body_exited(body):
 
 func unlock_lens(type : Unlocks.LensType):
 	match type:
-		Unlocks.LensType.RED: lens_meshes[0].visible = true
+		Unlocks.LensType.RED: 
+			lens_meshes[0].visible = true
+			saved_light_state = 1
 		Unlocks.LensType.GREEN: lens_meshes[1].visible = true
 		Unlocks.LensType.BLUE: lens_meshes[2].visible = true
 	

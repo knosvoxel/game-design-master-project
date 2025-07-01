@@ -85,26 +85,5 @@ func interact():
 func place_object(liftable : Liftable):
 	#liftable
 	liftable.freeze = true
-
-	#var new_transform = liftable.global_transform
-	#new_transform.origin = placement_position.global_position
-#
-	#if apply_rotation:
-		#new_transform.basis = Basis.from_euler(Vector3(
-			#deg_to_rad(applied_rotation.x),
-			#deg_to_rad(applied_rotation.y),
-			#deg_to_rad(applied_rotation.z)
-			#))
-#
-	#PhysicsServer3D.body_set_state(
-		#liftable.get_rid(), PhysicsServer3D.BODY_STATE_TRANSFORM, new_transform
-	#)
 	
 	placed_object = liftable
-	
-	#if valid_objects.has(liftable):
-		#liftable.disable_collision()
-		#
-		#liftable.valid_placement = true
-		#liftable.placed_correctly()
-		#liftable.lock()

@@ -2293,24 +2293,6 @@ rotation_duration = 5.0
 [node name="pillar_shattered" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("19_bao4n")]
 transform = Transform3D(1, 0, 0, 0, 0.916181, -0.400765, 0, 0.400765, 0.916181, 145.612, 8.11497, -28.9084)
 
-[node name="pillar2" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 215.994, 5.22297, 21.0188)
-
-[node name="pillar3" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 214.194, 7.24331, 16.4001)
-
-[node name="pillar4" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 212.404, 9.25219, 11.8076)
-
-[node name="pillar5" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 207.995, 4.07849, 23.6352)
-
-[node name="pillar6" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 206.2, 6.09948, 19.015)
-
-[node name="pillar7" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.470888, 0, 0.16812, 0.0673767, 0.458091, -0.188715, -0.154029, 0.200383, 0.431419, 204.397, 8.10638, 14.4271)
-
 [node name="pillar_shattered2" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("19_bao4n")]
 transform = Transform3D(0.671358, -2.98023e-08, 0.741133, 0.29702, 0.916181, -0.269057, -0.679012, 0.400765, 0.615086, 144.864, -0.600534, -9.34382)
 
@@ -2325,18 +2307,6 @@ transform = Transform3D(1, 0, 0, 0, 0.916181, -0.400765, 0, 0.400765, 0.916181, 
 
 [node name="pillar_shattered4" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("19_bao4n")]
 transform = Transform3D(0.415455, 0, 0.909614, 0.364541, 0.916181, -0.1665, -0.83337, 0.400765, 0.380632, 181.088, 20.1535, -58.5771)
-
-[node name="pillar8" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 237.167, 30.6375, -66.3857)
-
-[node name="pillar9" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 242.619, 30.6375, -66.3857)
-
-[node name="pillar10" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 237.167, 28.0392, -61.1274)
-
-[node name="pillar11" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("17_pv7oh")]
-transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 242.619, 28.0392, -61.1274)
 
 [node name="socket2" parent="Environment_Rocks/Fourth_Part/Pillars" instance=ExtResource("34_asb1d")]
 transform = Transform3D(2.045, 0, 0, 0, 1.87359, -0.819564, 0, 0.819564, 1.87359, 156.515, 2.59856, -20.6825)
@@ -2500,16 +2470,8 @@ transform = Transform3D(1, 0, 0, 0, -0.916181, 0.400765, 0, -0.400765, -0.916181
 
 [node name="Godrays" type="Node3D" parent="Environment_Rocks/Fourth_Part"]
 
-[node name="Godray4" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
-transform = Transform3D(5.46, 0, 0, 0, 5.41056, 0.733074, 0, -0.733074, 5.41056, 209.537, 28.2483, 15.4379)
-skeleton = NodePath("../../../..")
-
 [node name="Godray5" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
 transform = Transform3D(4.85994, -5.23248, -1.51402, 4.48752, 4.99613, -2.86197, 3.08759, 0.974629, 6.5427, 286.738, 30.4125, -27.9297)
-skeleton = NodePath("../../../..")
-
-[node name="Godray6" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]
-transform = Transform3D(3.58074, -1.8923, 0, 1.73369, 3.2806, -1.6231, 0.758369, 1.43503, 3.71053, 226.753, 55.623, -52.1606)
 skeleton = NodePath("../../../..")
 
 [node name="Godray7" parent="Environment_Rocks/Fourth_Part/Godrays" instance=ExtResource("8_1rlj1")]

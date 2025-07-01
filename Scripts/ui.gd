@@ -44,6 +44,9 @@ func _update_light_state(new_state):
 	current_lens_tex_rect = lens_selection_boxes[new_state - 1]
 		
 func _update_interaction_box(visible :bool, text):
-	interaction_box.visible = visible
+	if Global.lens_ui_popup_visible:
+		interaction_box.visible = false
+	else:
+		interaction_box.visible = visible
 	interaction_box.get_node("Interactions/Label").set_text(text)
 	

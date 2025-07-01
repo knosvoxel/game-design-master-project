@@ -1770,8 +1770,13 @@ transform = Transform3D(1, 0, 0, 0, 0.916181, -0.400765, 0, 0.400765, 0.916181, 
 [node name="rock_combined54" parent="Environment_Rocks/Second_Part/Rocks" instance=ExtResource("10_8j7ob")]
 transform = Transform3D(0.0567406, -0.00312142, -1.90715, -0.617482, 1.80519, -0.0213255, 1.80443, 0.617843, 0.0526731, 24.6301, -4.10241, 12.0762)
 
-[node name="lens_unlock" parent="Environment_Rocks/Second_Part" instance=ExtResource("27_ih1iq")]
+[node name="lens_unlock" parent="Environment_Rocks/Second_Part" node_paths=PackedStringArray("unlock_camera") instance=ExtResource("27_ih1iq")]
 transform = Transform3D(4.37114e-08, 1, -1.17225e-07, 0.916181, 1.00203e-08, 0.400765, 0.400765, -9.10377e-08, -0.916181, 53.0165, 1.68015, 3.11464)
+unlock_camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="Environment_Rocks/Second_Part/lens_unlock"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 40.6249, 10.1852, 27.5721)
+top_level = true
 
 [node name="pillar" parent="Environment_Rocks/Second_Part" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 53.1997, -3.53969, 0.820148)
@@ -2295,9 +2300,14 @@ transform = Transform3D(3.88571, -2.46196, 1.19209e-07, 0.986666, 1.55726, 4.214
 [node name="rock_24" parent="Environment_Rocks/Fourth_Part/Rocks" instance=ExtResource("12_g8fdg")]
 transform = Transform3D(0.265162, -2.11745, -2.62116, 3.15312, 1.08311, -0.555992, 1.18825, -2.4016, 2.06029, 288.016, 9.96109, -40.595)
 
-[node name="lens_unlock" parent="Environment_Rocks/Fourth_Part" instance=ExtResource("27_ih1iq")]
-transform = Transform3D(-4.37114e-08, -1, 0, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 10.2035, -17.444)
+[node name="lens_unlock" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("unlock_camera") instance=ExtResource("27_ih1iq")]
+transform = Transform3D(-4.37114e-08, -1, -2.2619e-14, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 10.2035, -17.444)
 lens_to_unlock = 1
+unlock_camera = NodePath("Camera3D")
+
+[node name="Camera3D" type="Camera3D" parent="Environment_Rocks/Fourth_Part/lens_unlock"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 236.111, 9.75495, 5.66846)
+top_level = true
 
 [node name="fence_gate" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("activator") instance=ExtResource("18_ymlpa")]
 transform = Transform3D(-7.2251e-08, 7.94523e-08, 1, 0.801531, 2.74854, -9.78639e-09, -1.83236, 1.2023, -4.37114e-08, 303.272, 14.0565, -43.7312)

@@ -123,6 +123,7 @@ func _update_light_state(new_state):
 		lens_meshes[current_light_state - 1].enable_glow()
 			
 func _unhandled_input(event : InputEvent) -> void:
+	if Global.lens_ui_popup_visible: return
 	if event.is_action_pressed("interact"):
 		_interact()
 			
@@ -166,6 +167,9 @@ func _unhandled_input(event : InputEvent) -> void:
 		sprinting = false
 	
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
+	if Global.lens_ui_popup_visible: 
+		state.set_linear_velocity(Vector3.ZERO)
+		return
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
 	vertical_input = Input.get_action_strength("move_up") - Input.get_action_strength("move_down")

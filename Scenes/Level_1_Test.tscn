@@ -1,4 +1,4 @@
-[gd_scene load_steps=145 format=4 uid="uid://548bnrywdis3"]
+[gd_scene load_steps=144 format=4 uid="uid://548bnrywdis3"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_g8fdg"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_j2vl0"]
@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://e1tt0p0mhfa4" path="res://Scenes/Mesh Scenes/rock_1.tscn" id="12_g8fdg"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="13_35n77"]
 [ext_resource type="Material" uid="uid://c2ru0rgprbuh5" path="res://Materials/rock_liftable.tres" id="15_5ciqn"]
+[ext_resource type="PackedScene" uid="uid://bqa12ognbovls" path="res://Scenes/red_lens_popup.tscn" id="17_h3fwp"]
 [ext_resource type="PackedScene" uid="uid://cu2fd5r0ow4t0" path="res://Scenes/Mesh Scenes/pillar.tscn" id="17_pv7oh"]
 [ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="18_ymlpa"]
 [ext_resource type="PackedScene" uid="uid://c8i1ow6umhwlj" path="res://Scenes/Mesh Scenes/pillar_shattered.tscn" id="19_bao4n"]
@@ -41,11 +42,9 @@
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="39_asb1d"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
 [ext_resource type="Shader" uid="uid://bk0q4r6owkmnn" path="res://Shaders/no_hit_laser.gdshader" id="39_syoqf"]
-[ext_resource type="PackedScene" uid="uid://cpfmjceyyncxt" path="res://Scenes/control panels/control_panel_lights.tscn" id="40_ekdkv"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="41_4kb1c"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="41_4u2t4"]
 [ext_resource type="PackedScene" uid="uid://y57fvryj6n73" path="res://Scenes/control panels/control_panel_movement.tscn" id="41_dwuk5"]
-[ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="41_ekdkv"]
 [ext_resource type="Script" uid="uid://cwggdm5y3st2d" path="res://Scripts/school.gd" id="42_dcoeg"]
 [ext_resource type="PackedScene" uid="uid://41ck4wr28q7c" path="res://Scenes/rotateable_statue_stoneplate.tscn" id="42_qah6m"]
 [ext_resource type="Shader" uid="uid://dkx3eqkjodhbp" path="res://Shaders/fish.gdshader" id="43_4kb1c"]
@@ -1773,6 +1772,7 @@ transform = Transform3D(0.0567406, -0.00312142, -1.90715, -0.617482, 1.80519, -0
 [node name="lens_unlock" parent="Environment_Rocks/Second_Part" node_paths=PackedStringArray("unlock_camera") instance=ExtResource("27_ih1iq")]
 transform = Transform3D(4.37114e-08, 1, -1.17225e-07, 0.916181, 1.00203e-08, 0.400765, 0.400765, -9.10377e-08, -0.916181, 53.0165, 1.68015, 3.11464)
 unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("17_h3fwp")
 
 [node name="Camera3D" type="Camera3D" parent="Environment_Rocks/Second_Part/lens_unlock"]
 transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 40.6249, 10.1852, 27.5721)
@@ -2869,14 +2869,6 @@ visible = false
 max_dist = 10.0
 min_dist = 2.0
 
-[node name="ControlPanelLights" parent="." instance=ExtResource("40_ekdkv")]
-transform = Transform3D(0.571945, 0, -1.91648, 0, 2, 0, 1.91648, 0, 0.571945, 49.6924, 13.5047, 25.3182)
-max_dist = 10.0
-min_dist = 2.0
-
-[node name="ControlPanelLightsHidden" parent="." instance=ExtResource("41_ekdkv")]
-transform = Transform3D(0.428959, 0, -1.43736, 0, 1.5, 0, 1.43736, 0, 0.428959, 55.4735, 15.1819, 25.9059)
-
 [node name="ControlPanelMovement" parent="." instance=ExtResource("41_dwuk5")]
 transform = Transform3D(0.505733, 0, -0.86269, 0, 1, 0, 0.86269, 0, 0.505733, -20.653, 17.29, 24.119)
 max_dist = 10.0
@@ -2991,7 +2983,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")

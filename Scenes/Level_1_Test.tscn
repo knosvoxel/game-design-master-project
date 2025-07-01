@@ -1516,7 +1516,7 @@ mesh = NodePath("Mesh")
 start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Environment_Rocks/First_Part/Liftable"]
-transform = Transform3D(0.664422, -0.0264911, 0.444795, 0.440249, -0.0841642, -0.662644, 0.0687374, 0.795119, -0.0553223, -0.208811, 2.78136, -1.17116)
+transform = Transform3D(0.74626, -0.0264911, 0.513755, 0.494475, -0.0841642, -0.765379, 0.0772039, 0.795119, -0.0638994, -0.208811, 3.15931, -1.23683)
 mesh = SubResource("ArrayMesh_asb1d")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("15_5ciqn")

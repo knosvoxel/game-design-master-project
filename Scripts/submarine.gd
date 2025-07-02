@@ -4,13 +4,15 @@ class_name Submarine
 signal light_state_changed(new_state)
 signal update_interaction_box(visible : bool, text : String)
 
-@onready var cam_pivot = %"Camera Pivot"
+@onready var cam_pivot = $"Camera Pivot"
 @onready var beam = $TractorBeam
 @onready var holding_position = $HoldingPosition
 
 @onready var propeller_1 = $Mesh/Sphere_001
 @onready var propeller_2 = $Mesh/Sphere_002
 @onready var propeller_particles : GPUParticles3D = $PropellerParticles
+
+@onready var camera : Camera3D = $"Camera Pivot/Camera3D"
 
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
@@ -84,8 +86,6 @@ func _ready():
 
 
 func _physics_process(delta):
-	cam_pivot.global_position = global_position
-	
 	rotation.z = lerp(rotation.z, z_rot_target, z_rot_lerp_speed * delta)
 
 	_find_closest_object()
@@ -189,7 +189,8 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)
 	
 	var basis = global_transform.basis
-	var forward = basis.x.normalized()
+	#forward = camera.global_basis * Vector3.FORWARD
+	forward = basis.x.normalized()
 	
 	var movement_dir = (forward * movement_input).normalized()
 	

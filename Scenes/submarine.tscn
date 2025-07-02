@@ -1,6 +1,7 @@
-[gd_scene load_steps=52 format=4 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=54 format=4 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
+[ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
 [ext_resource type="Script" uid="uid://csxc4t1gsvmry" path="res://Scripts/tractor_beam.gd" id="3_ue3ij"]
 [ext_resource type="PackedScene" uid="uid://famxykg6ppsm" path="res://Scenes/Mesh Scenes/submarine_mesh.tscn" id="3_wqqa5"]
 [ext_resource type="Script" uid="uid://beq3kx5awpgjv" path="res://Scripts/camera.gd" id="4_ue3ij"]
@@ -289,26 +290,10 @@ height = 0.2
 radial_segments = 8
 rings = 8
 
-[node name="Submarine" type="Node3D"]
+[sub_resource type="SphereShape3D" id="SphereShape3D_wcbqk"]
+radius = 0.3
 
-[node name="Camera Pivot" type="Node3D" parent="."]
-unique_name_in_owner = true
-transform = Transform3D(-4.37114e-08, 0.34202, -0.939693, 0, 0.939693, 0.34202, 1, 1.49502e-08, -4.10753e-08, 0, 0, 0)
-script = ExtResource("4_ue3ij")
-mouse_sensitivity = 0.002
-scroll_add_amount = 0.2
-
-[node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
-transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
-collision_mask = 9
-spring_length = 15.0
-
-[node name="Camera3D" type="Camera3D" parent="Camera Pivot/SpringArm3D"]
-unique_name_in_owner = true
-current = true
-
-[node name="Submarine" type="RigidBody3D" parent="." node_paths=PackedStringArray("lights", "light_cones", "unlocked_lights", "lens_meshes", "light_boxes") groups=["Submarine"]]
-unique_name_in_owner = true
+[node name="Submarine" type="RigidBody3D" node_paths=PackedStringArray("lights", "light_cones", "unlocked_lights", "lens_meshes", "light_boxes") groups=["Submarine"]]
 transform = Transform3D(1, -0.000806387, 0.000502234, 0.000806608, 1, -0.000440386, -0.000501879, 0.000440791, 1, 0, 0, 0)
 collision_layer = 4
 collision_mask = 15
@@ -330,41 +315,41 @@ min_z_rot = -0.25
 max_z_rot = 0.25
 metadata/_edit_horizontal_guides_ = [-93.0]
 
-[node name="Mesh" parent="Submarine" instance=ExtResource("3_wqqa5")]
+[node name="Mesh" parent="." instance=ExtResource("3_wqqa5")]
 transform = Transform3D(-0.000328756, 0.000528331, -0.655, 0.000288724, 0.655, 0.000528186, 0.655, -0.000288459, -0.000328988, 0, 0, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Submarine"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 0.331063, -1.448e-08, 1.44712e-08)
 shape = SubResource("CapsuleShape3D_45lfp")
 
-[node name="InteractionBox" type="Area3D" parent="Submarine"]
+[node name="InteractionBox" type="Area3D" parent="."]
 transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 4.44755, -6.92839e-08, 8.73112e-11)
 collision_layer = 0
 collision_mask = 8
 
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="Submarine/InteractionBox"]
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="InteractionBox"]
 transform = Transform3D(1, -2.07632e-09, -1.76951e-08, 2.11617e-09, 1, -3.16068e-08, 2.10421e-08, 4.51109e-08, 0.999993, -7.87923e-09, 1.29808, 4.53249e-08)
 shape = SubResource("SphereShape3D_wqqa5")
 
-[node name="TractorBeam" type="Node3D" parent="Submarine"]
+[node name="TractorBeam" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.05961, -3.39387e-08, -8.54925e-11)
 script = ExtResource("3_ue3ij")
 
-[node name="BeamMesh" type="MeshInstance3D" parent="Submarine/TractorBeam"]
+[node name="BeamMesh" type="MeshInstance3D" parent="TractorBeam"]
 mesh = SubResource("CylinderMesh_ue3ij")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("5_je60v")
 
-[node name="Lights" type="Node3D" parent="Submarine"]
+[node name="Lights" type="Node3D" parent="."]
 transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, 0.599938, 0.203281, 0.000211492)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Submarine/Lights"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(1, -4.44089e-16, 0, 1.07743e-18, 0.707107, -0.707107, 0, 0.707107, 0.707107, 2.10799, 1.45898, -1.08071e-09)
 layers = 64
 mesh = SubResource("BoxMesh_he876")
 skeleton = NodePath("../../..")
 
-[node name="RedLight" type="SpotLight3D" parent="Submarine/Lights"]
+[node name="RedLight" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74625e-10, 0.964077, 0.265624, 1, 8.06636e-10, -3.73319e-08, 2.25, 1.41306, 0.275676)
 light_color = Color(1, 0, 0, 1)
 light_energy = 10.0
@@ -372,14 +357,14 @@ light_cull_mask = 4294967267
 spot_range = 30.0
 spot_angle = 32.0
 
-[node name="WhiteLight" type="SpotLight3D" parent="Submarine/Lights"]
+[node name="WhiteLight" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-4.37114e-08, 0.258819, -0.965926, -8.88178e-16, 0.965926, 0.258819, 1, 7.71644e-10, -3.7514e-08, 2.25, 1.69884, 1.56242e-10)
 light_energy = 5.0
 light_cull_mask = 4294967265
 spot_range = 30.0
 spot_angle = 32.0027
 
-[node name="BlueLight" type="SpotLight3D" parent="Submarine/Lights"]
+[node name="BlueLight" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74623e-10, 0.964077, 0.265624, 1, 1.13813e-08, -4.19655e-08, 2.25, 1.162, 0)
 light_color = Color(0, 0, 1, 1)
 light_energy = 10.0
@@ -387,7 +372,7 @@ light_cull_mask = 4294967273
 spot_range = 30.0
 spot_angle = 32.0
 
-[node name="GreenLight" type="SpotLight3D" parent="Submarine/Lights"]
+[node name="GreenLight" type="SpotLight3D" parent="Lights"]
 transform = Transform3D(-4.34811e-08, 0.265624, -0.964077, 1.74624e-10, 0.964077, 0.265624, 1, 8.06638e-10, -3.73319e-08, 2.24972, 1.41305, -0.276862)
 light_color = Color(0, 1, 0, 1)
 light_energy = 10.0
@@ -395,36 +380,36 @@ light_cull_mask = 4294967269
 spot_range = 30.0
 spot_angle = 32.0
 
-[node name="LightConeWhite" type="MeshInstance3D" parent="Submarine/Lights"]
+[node name="LightConeWhite" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.258819, -0.965926, -5.23871e-10, 0.965926, 0.258819, -2.03733e-10, 2.81121e-10, 7.53263e-11, 1, 14.2883, -1.4791, -3.07074e-10)
 layers = 16
 mesh = SubResource("CylinderMesh_wqqa5")
 skeleton = NodePath("../../..")
 
-[node name="LightConeRed" type="MeshInstance3D" parent="Submarine/Lights"]
+[node name="LightConeRed" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.258819, -0.965926, -5.23871e-10, 0.965926, 0.258819, -2.03734e-10, 2.81121e-10, 7.53263e-11, 1, 14.288, -1.741, 0.292)
 visible = false
 layers = 16
 mesh = SubResource("CylinderMesh_he876")
 skeleton = NodePath("../../..")
 
-[node name="LightConeGreen" type="MeshInstance3D" parent="Submarine/Lights"]
+[node name="LightConeGreen" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.258819, -0.965926, -5.23872e-10, 0.965926, 0.258819, -2.03732e-10, 2.81121e-10, 7.53263e-11, 1, 14.288, -1.743, -0.303)
 visible = false
 layers = 16
 mesh = SubResource("CylinderMesh_48gdx")
 skeleton = NodePath("../../..")
 
-[node name="LightConeBlue" type="MeshInstance3D" parent="Submarine/Lights"]
+[node name="LightConeBlue" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(0.258819, -0.965926, -5.23869e-10, 0.965926, 0.258819, -2.03727e-10, 2.81121e-10, 7.53263e-11, 1, 14.288, -2.024, 0)
 visible = false
 layers = 16
 mesh = SubResource("CylinderMesh_fq4r3")
 skeleton = NodePath("../../..")
 
-[node name="Lights" type="Node3D" parent="Submarine/Lights"]
+[node name="Lights" type="Node3D" parent="Lights"]
 
-[node name="LightBoxGreen" type="MeshInstance3D" parent="Submarine/Lights/Lights"]
+[node name="LightBoxGreen" type="MeshInstance3D" parent="Lights/Lights"]
 transform = Transform3D(-4.38401e-08, 1, -9.08039e-09, -1, -3.90425e-08, 6.98492e-09, -2.91038e-10, 1.16415e-10, 1, 2.21041, 1.43282, -0.29)
 layers = 64
 mesh = SubResource("SphereMesh_1qcwb")
@@ -433,7 +418,7 @@ script = ExtResource("9_6jape")
 light_mat_on = ExtResource("8_he876")
 light_mat_off = ExtResource("10_1qcwb")
 
-[node name="LightBoxRed" type="MeshInstance3D" parent="Submarine/Lights/Lights"]
+[node name="LightBoxRed" type="MeshInstance3D" parent="Lights/Lights"]
 transform = Transform3D(-4.38401e-08, 1, -9.08039e-09, -1, -3.90425e-08, 6.98492e-09, -2.91038e-10, 1.16415e-10, 1, 2.21, 1.433, 0.29)
 layers = 64
 mesh = SubResource("SphereMesh_48gdx")
@@ -442,7 +427,7 @@ script = ExtResource("9_6jape")
 light_mat_on = ExtResource("8_he876")
 light_mat_off = ExtResource("10_1qcwb")
 
-[node name="LightBoxBlue" type="MeshInstance3D" parent="Submarine/Lights/Lights"]
+[node name="LightBoxBlue" type="MeshInstance3D" parent="Lights/Lights"]
 transform = Transform3D(-4.38401e-08, 1, -9.08039e-09, -1, -3.90425e-08, 6.98492e-09, -2.91039e-10, 1.16415e-10, 1, 2.21, 1.18299, -7.27636e-11)
 layers = 64
 mesh = SubResource("SphereMesh_fq4r3")
@@ -451,7 +436,7 @@ script = ExtResource("9_6jape")
 light_mat_on = ExtResource("8_he876")
 light_mat_off = ExtResource("10_1qcwb")
 
-[node name="LightBoxWhite" type="MeshInstance3D" parent="Submarine/Lights/Lights"]
+[node name="LightBoxWhite" type="MeshInstance3D" parent="Lights/Lights"]
 transform = Transform3D(-4.38401e-08, 1, -9.08039e-09, -1, -3.90425e-08, 6.98492e-09, -2.91039e-10, 1.16415e-10, 1, 2.21, 1.69713, 7.68707e-11)
 layers = 64
 mesh = SubResource("SphereMesh_wcbqk")
@@ -461,43 +446,43 @@ light_mat_on = ExtResource("8_he876")
 light_mat_off = ExtResource("10_1qcwb")
 start_enabled = true
 
-[node name="Lens_R" type="Node3D" parent="Submarine/Lights" node_paths=PackedStringArray("mesh")]
+[node name="Lens_R" type="Node3D" parent="Lights" node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 1.34466e-18, -1.77636e-15, 1.07743e-18, 0.625, -8.88178e-16, 0, 0, 0.775, 2.15551, 1.40794, 0.27)
 script = ExtResource("11_wcbqk")
 mesh = NodePath("crystal_lens_r")
 
-[node name="crystal_lens_r" type="MeshInstance3D" parent="Submarine/Lights/Lens_R"]
+[node name="crystal_lens_r" type="MeshInstance3D" parent="Lights/Lens_R"]
 transform = Transform3D(-8.74228e-11, -8.74228e-11, -0.002, -0.002, -8.74228e-11, 8.74228e-11, -8.74228e-11, 0.002, -8.74228e-11, 0, 0, 0.0236814)
 layers = 64
 mesh = SubResource("ArrayMesh_fbarn")
 skeleton = NodePath("")
 
-[node name="Lens_B" type="Node3D" parent="Submarine/Lights" node_paths=PackedStringArray("mesh")]
+[node name="Lens_B" type="Node3D" parent="Lights" node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 1.34466e-18, -8.88178e-16, 1.07743e-18, 0.625, 0, 0, 0, 0.775, 2.15551, 1.157, -9.13719e-12)
 script = ExtResource("11_wcbqk")
 mesh = NodePath("crystal_lens_b")
 
-[node name="crystal_lens_b" type="MeshInstance3D" parent="Submarine/Lights/Lens_B"]
+[node name="crystal_lens_b" type="MeshInstance3D" parent="Lights/Lens_B"]
 transform = Transform3D(-8.74228e-11, -8.74228e-11, -0.002, -0.002, -8.74228e-11, 8.74228e-11, -8.74228e-11, 0.002, -8.74228e-11, 0, 0, 0)
 layers = 64
 mesh = SubResource("ArrayMesh_wcbqk")
 skeleton = NodePath("")
 
-[node name="Lens_G" type="Node3D" parent="Submarine/Lights" node_paths=PackedStringArray("mesh")]
+[node name="Lens_G" type="Node3D" parent="Lights" node_paths=PackedStringArray("mesh")]
 transform = Transform3D(1, 1.34466e-18, -1.77636e-15, 1.07743e-18, 0.625, -8.88178e-16, 0, 0, 0.775, 2.15551, 1.4064, -0.29169)
 script = ExtResource("11_wcbqk")
 mesh = NodePath("crystal_lens_g")
 
-[node name="crystal_lens_g" type="MeshInstance3D" parent="Submarine/Lights/Lens_G"]
+[node name="crystal_lens_g" type="MeshInstance3D" parent="Lights/Lens_G"]
 transform = Transform3D(-8.74228e-11, -8.74228e-11, -0.002, -0.002, -8.74228e-11, 8.74228e-11, -8.74228e-11, 0.002, -8.74228e-11, 0, 0, 0)
 layers = 64
 mesh = SubResource("ArrayMesh_48gdx")
 skeleton = NodePath("")
 
-[node name="HoldingPosition" type="Marker3D" parent="Submarine"]
+[node name="HoldingPosition" type="Marker3D" parent="."]
 transform = Transform3D(-4.38065e-08, -1, 0, 1, -4.36213e-08, 2.91038e-11, 0, 0, 1, 8.49363, -0.00134361, 0.000836932)
 
-[node name="PropellerParticles" type="GPUParticles3D" parent="Submarine"]
+[node name="PropellerParticles" type="GPUParticles3D" parent="."]
 transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, -4.03075, 0.00325035, -0.00202438)
 amount = 200
 lifetime = 2.5
@@ -506,5 +491,30 @@ randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_s8co7")
 draw_pass_1 = SubResource("SphereMesh_wqqa5")
 
-[connection signal="body_entered" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_entered"]
-[connection signal="body_exited" from="Submarine/InteractionBox" to="Submarine" method="_on_interaction_box_body_exited"]
+[node name="Camera Pivot" type="Node3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0.34202, -0.939693, 0, 0.939693, 0.34202, 1, 1.49502e-08, -4.10753e-08, 0, 0, 0)
+top_level = true
+script = ExtResource("4_ue3ij")
+mouse_sensitivity = 0.002
+scroll_add_amount = 0.2
+forward_offset = 0.0
+y_offset = 0.0
+
+[node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
+transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
+collision_mask = 9
+shape = SubResource("SphereShape3D_wcbqk")
+spring_length = 15.0
+
+[node name="SpringPosition" type="Node3D" parent="Camera Pivot/SpringArm3D"]
+transform = Transform3D(1, 0, 0, 0, 1, -6.18076e-16, 3.55271e-15, -6.1041e-16, 1, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Camera Pivot" node_paths=PackedStringArray("spring_arm")]
+transform = Transform3D(1, 9.71898e-11, 7.10543e-15, -9.72165e-11, 1, -2.98023e-08, 0, -6.18075e-16, 1, 0, 0, 0)
+current = true
+script = ExtResource("2_wcbqk")
+spring_arm = NodePath("../SpringArm3D/SpringPosition")
+lerp_power = 6.0
+
+[connection signal="body_entered" from="InteractionBox" to="." method="_on_interaction_box_body_entered"]
+[connection signal="body_exited" from="InteractionBox" to="." method="_on_interaction_box_body_exited"]

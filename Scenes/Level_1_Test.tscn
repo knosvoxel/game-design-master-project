@@ -71,6 +71,7 @@ seamless = true
 noise = SubResource("FastNoiseLite_g8fdg")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5ciqn"]
+resource_local_to_scene = true
 shader = ExtResource("2_3h4rp")
 shader_parameter/shake = 0.015
 shader_parameter/noiseQuality = 0.1
@@ -205,17 +206,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_ncf26"]
+[sub_resource type="Gradient" id="Gradient_syoqf"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.8, 0.784314, 0.329412, 1, 0.815686, 0.619608, 0.227451, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lrwjo"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ncf26"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_ncf26")
+color_ramp = SubResource("Gradient_syoqf")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -240,7 +241,7 @@ seamless = true
 color_ramp = SubResource("Gradient_bdvj6")
 noise = SubResource("FastNoiseLite_ir874")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sfhu0"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lrwjo"]
 render_priority = 0
 shader = ExtResource("22_qah6m")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -248,7 +249,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_lrwjo")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_ncf26")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -272,17 +273,17 @@ shader_parameter/r9 = 3.0
 material = ExtResource("22_yllx8")
 size = Vector3(1, 4, 0.1)
 
-[sub_resource type="Gradient" id="Gradient_rf2kk"]
+[sub_resource type="Gradient" id="Gradient_irvfg"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.329412, 0.8, 0.337255, 1, 0.282353, 0.356863, 0.113725, 1)
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_amnog"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_sfhu0"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_rf2kk")
+color_ramp = SubResource("Gradient_irvfg")
 noise = SubResource("FastNoiseLite_jien0")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_ux6qg"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_rf2kk"]
 render_priority = 0
 shader = ExtResource("22_qah6m")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -290,7 +291,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_amnog")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_sfhu0")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -310,17 +311,17 @@ shader_parameter/r7 = 1.8
 shader_parameter/r8 = 2.655
 shader_parameter/r9 = 3.0
 
-[sub_resource type="Gradient" id="Gradient_pbr4y"]
+[sub_resource type="Gradient" id="Gradient_amnog"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3dc2d"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ux6qg"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_pbr4y")
+color_ramp = SubResource("Gradient_amnog")
 noise = SubResource("FastNoiseLite_jien0")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0d6a6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pbr4y"]
 render_priority = 0
 shader = ExtResource("22_qah6m")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -328,7 +329,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_3dc2d")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_ux6qg")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -348,17 +349,17 @@ shader_parameter/r7 = 1.8
 shader_parameter/r8 = 2.655
 shader_parameter/r9 = 3.0
 
-[sub_resource type="Gradient" id="Gradient_hdk20"]
+[sub_resource type="Gradient" id="Gradient_3dc2d"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.329412, 0.494118, 0.8, 1, 0.227451, 0.403922, 0.619608, 1)
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vjklu"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0d6a6"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_hdk20")
+color_ramp = SubResource("Gradient_3dc2d")
 noise = SubResource("FastNoiseLite_jien0")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_i5x3i"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hdk20"]
 render_priority = 0
 shader = ExtResource("22_qah6m")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -366,7 +367,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_vjklu")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_0d6a6")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -1967,7 +1968,7 @@ detail_color_1 = Color(0.8, 0.784314, 0.329412, 1)
 detail_color_2 = Color(0.815686, 0.619608, 0.227451, 1)
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue/Rotateable/vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_sfhu0")
+surface_material_override/0 = SubResource("ShaderMaterial_lrwjo")
 
 [node name="pillar" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 108.478, 2.64237, -19.5877)
@@ -1990,7 +1991,7 @@ detail_color_1 = Color(0.329412, 0.8, 0.337255, 1)
 detail_color_2 = Color(0.282353, 0.356863, 0.113725, 1)
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue2/Rotateable/vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_ux6qg")
+surface_material_override/0 = SubResource("ShaderMaterial_rf2kk")
 
 [node name="pillar2" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, -12.0051, 16.9742)
@@ -2009,7 +2010,7 @@ rotateable_locked = false
 expected_rotation_state = 2
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue3/Rotateable/vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_0d6a6")
+surface_material_override/0 = SubResource("ShaderMaterial_pbr4y")
 
 [node name="pillar3" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 87.2146, 8.79932, -11.4975)
@@ -2031,7 +2032,7 @@ detail_color_1 = Color(0.329412, 0.494118, 0.8, 1)
 detail_color_2 = Color(0.227451, 0.403922, 0.619608, 1)
 
 [node name="vase combined" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample/Rotateable Statue4/Rotateable/vase" index="0"]
-surface_material_override/0 = SubResource("ShaderMaterial_i5x3i")
+surface_material_override/0 = SubResource("ShaderMaterial_hdk20")
 
 [node name="pillar4" parent="Environment_Rocks/Third_Part/RotateablePuzzleExample" instance=ExtResource("17_pv7oh")]
 transform = Transform3D(0.5, 0, 0, 0, 0.45809, -0.200382, 0, 0.200382, 0.45809, 106.422, -13.0837, 18.734)

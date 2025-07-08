@@ -499,12 +499,13 @@ mouse_sensitivity = 0.002
 scroll_add_amount = 0.2
 forward_offset = 0.0
 y_offset = 0.0
+movement_padding_distance = 0.2
 
 [node name="SpringArm3D" type="SpringArm3D" parent="Camera Pivot"]
 transform = Transform3D(1, -8.94431e-11, 0, -9.72165e-11, 1, 5.82077e-11, 0, -5.82077e-11, 1, 0, 0, 0)
 collision_mask = 9
 shape = SubResource("SphereShape3D_wcbqk")
-spring_length = 15.0
+spring_length = 10.0
 
 [node name="SpringPosition" type="Node3D" parent="Camera Pivot/SpringArm3D"]
 transform = Transform3D(1, 0, 0, 0, 1, -6.18076e-16, 3.55271e-15, -6.1041e-16, 1, 0, 0, 0)

@@ -3,7 +3,7 @@
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_6o3mx"]
 sky_top_color = Color(0.149518, 0.487335, 0.49327, 1)
 sky_horizon_color = Color(0.536867, 0.675955, 0.77605, 1)
-sky_curve = 0.310579
+sky_curve = 2.66296
 sky_energy_multiplier = 2.0
 sun_angle_max = 60.0
 

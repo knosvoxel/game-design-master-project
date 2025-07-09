@@ -16,7 +16,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_4vbiv"]
 font_size = 18
 
-[node name="UI" type="Control" node_paths=PackedStringArray("lens_sprites", "lens_selection_boxes") groups=["UI"]]
+[node name="UI" type="Control" node_paths=PackedStringArray("lens_sprites") groups=["UI"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -28,9 +28,9 @@ script = ExtResource("1_2246s")
 lens_sprites = [NodePath("LensStates/Lenses2/HBoxContainer/LensSprite"), NodePath("LensStates/Lenses2/HBoxContainer/LensSprite2"), NodePath("LensStates/Lenses2/HBoxContainer/LensSprite3")]
 ui_border = ExtResource("2_ryf15")
 ui_border_filled = ExtResource("3_4vbiv")
-lens_selection_boxes = [NodePath("LensStates/Lenses/GridContainer/Outline"), NodePath("LensStates/Lenses/GridContainer/Outline2"), NodePath("LensStates/Lenses/GridContainer/Outline3")]
 
 [node name="LensStates" type="MarginContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -166,6 +166,7 @@ expand_mode = 2
 stretch_mode = 5
 
 [node name="SwapLenses" type="HBoxContainer" parent="AvailableControls/GridContainer"]
+visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="AvailableControls/GridContainer/SwapLenses"]

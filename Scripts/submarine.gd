@@ -23,15 +23,6 @@ var propeller_speed := 0.0
 @export var damping := 4.0
 @export var rotation_strength := 0.01
 
-var current_light_state = 0
-var saved_light_state = 0
-@export var lights : Array[SpotLight3D]
-@export var light_cones : Array[MeshInstance3D]
-@export var unlocked_lights : Array[SpotLight3D]
-@export var lens_meshes : Array[Node3D]
-
-@export var light_boxes : Array[MeshInstance3D]
-
 @export var button_prompt_offset := Vector3.ZERO
 
 var z_rot_target := 0.0
@@ -69,18 +60,6 @@ var sprinting := false
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
-	for light in lights:
-		light.visible = false
-	
-	for light_cone in light_cones:
-		light_cone.visible = false
-		
-	for mesh in lens_meshes:
-		mesh.visible = false
-	
-	lights[0].visible = true
-	light_cones[0].visible = true
-	
 	beam.visible = false
 	emit_signal("update_interaction_box", false, "Interact")
 
@@ -106,60 +85,11 @@ func _physics_process(delta):
 		lift_progress += delta
 		
 	rotation_last_frame = global_rotation
-
-func _update_light_state(new_state):
-	unlocked_lights[current_light_state].visible = false
-	light_cones[current_light_state].visible = false
-	light_boxes[current_light_state].disable_light()
-	if current_light_state != 0:
-		lens_meshes[current_light_state - 1].disable_glow()
-
-	current_light_state = new_state
-	emit_signal("light_state_changed", new_state)
-	unlocked_lights[current_light_state].visible = true
-	light_cones[current_light_state].visible = true
-	light_boxes[current_light_state].enable_light()
-	if current_light_state != 0:
-		lens_meshes[current_light_state - 1].enable_glow()
 			
 func _unhandled_input(event : InputEvent) -> void:
-	if Global.lens_ui_popup_visible: return
+	#if Global.lens_ui_popup_visible: return
 	if event.is_action_pressed("interact"):
 		_interact()
-			
-	if event.is_action_pressed("light_switch"):
-		if current_light_state == 0:
-			_update_light_state(saved_light_state)
-		else:
-			_update_light_state(0)
-
-	if event.is_action_pressed("lens_1"):
-		if unlocked_lights.size() >= 2:
-			if current_light_state == 1:
-				_update_light_state(0)
-			else:
-				_update_light_state(1)
-				saved_light_state = 1
-		else:
-			_update_light_state(0)
-	if event.is_action_pressed("lens_2"):
-		if unlocked_lights.size() >= 3:
-			if current_light_state == 2:
-				_update_light_state(0)
-			else:
-				_update_light_state(2)
-				saved_light_state = 2
-		else:
-			_update_light_state(0)
-	if event.is_action_pressed("lens_3"):
-		if unlocked_lights.size() >= 4:
-			if current_light_state == 3:
-				_update_light_state(0)
-			else:
-				_update_light_state(3)
-				saved_light_state = 3
-		else:
-			_update_light_state(0)
 	
 	if event.is_action_pressed("sprint"):
 		sprinting = true
@@ -167,9 +97,6 @@ func _unhandled_input(event : InputEvent) -> void:
 		sprinting = false
 	
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
-	if Global.lens_ui_popup_visible: 
-		state.set_linear_velocity(Vector3.ZERO)
-		return
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
 	vertical_input = Input.get_action_strength("move_up") - Input.get_action_strength("move_down")
@@ -189,7 +116,6 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	rotate_object_local(Vector3(0, 1, 0), -y_rot_input * rotation_strength * steer_mult)
 	
 	var basis = global_transform.basis
-	#forward = camera.global_basis * Vector3.FORWARD
 	forward = basis.x.normalized()
 	
 	var movement_dir = (forward * movement_input).normalized()
@@ -299,13 +225,3 @@ func _on_interaction_box_body_entered(body):
 func _on_interaction_box_body_exited(body):
 	if body.is_in_group("Interactable") && objects_in_range.has(body):
 		objects_in_range.erase(body)
-
-func unlock_lens(type : Global.LensType):
-	match type:
-		Global.LensType.RED: 
-			lens_meshes[0].visible = true
-			saved_light_state = 1
-		Global.LensType.GREEN: lens_meshes[1].visible = true
-		Global.LensType.BLUE: lens_meshes[2].visible = true
-	
-	unlocked_lights.push_back(lights[int(type) + 1])

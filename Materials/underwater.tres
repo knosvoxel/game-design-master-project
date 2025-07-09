@@ -6,5 +6,5 @@
 render_priority = -1
 shader = ExtResource("1_sjj6h")
 shader_parameter/fog_intensity = 0.35
-shader_parameter/near_water_color = Color(0.30116, 0.780981, 0.765539, 1)
-shader_parameter/far_water_color = Color(0.129294, 0.307268, 0.338541, 1)
+shader_parameter/near_water_color = Color(0.0785066, 0.288232, 0.28182, 1)
+shader_parameter/far_water_color = Color(0.0704445, 0.193303, 0.214854, 1)

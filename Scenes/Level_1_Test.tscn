@@ -1216,6 +1216,7 @@ mesh = SubResource("QuadMesh_gmg0q")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+visible = false
 light_cull_mask = 4294967293
 shadow_enabled = true
 directional_shadow_max_distance = 250.0
@@ -2304,7 +2305,6 @@ transform = Transform3D(0.265162, -2.11745, -2.62116, 3.15312, 1.08311, -0.55599
 
 [node name="lens_unlock" parent="Environment_Rocks/Fourth_Part" node_paths=PackedStringArray("unlock_camera") instance=ExtResource("27_ih1iq")]
 transform = Transform3D(-4.37114e-08, -1, -2.2619e-14, 0.916181, -4.00475e-08, -0.400765, 0.400765, -1.7518e-08, 0.916181, 156.819, 10.2035, -17.444)
-lens_to_unlock = 1
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("31_syoqf")
 
@@ -2986,7 +2986,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501841, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")

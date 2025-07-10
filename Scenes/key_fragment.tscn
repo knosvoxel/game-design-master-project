@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://dke0so7er00bc"]
+
+[ext_resource type="Script" uid="uid://ee8owvaah1tn" path="res://Scripts/key_fragment.gd" id="1_40jba"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_40jba"]
+albedo_color = Color(1, 0, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5khub"]
+material = SubResource("StandardMaterial3D_40jba")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_40jba"]
+
+[node name="KeyFragment" type="StaticBody3D" node_paths=PackedStringArray("mesh") groups=["Interactable"]]
+collision_layer = 8
+script = ExtResource("1_40jba")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_5khub")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_40jba")

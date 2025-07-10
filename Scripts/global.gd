@@ -1,1 +1,17 @@
 extends Node
+
+@onready var ui : Control = get_tree().get_first_node_in_group("UI")
+
+var key_fragments_to_collect := 5
+var collected_fragments := 0
+
+func key_fragment_added():
+	collected_fragments += 1
+	
+	ui.update_keyfragment_amount(collected_fragments)
+	
+	if collected_fragments >= key_fragments_to_collect:
+		complete_key()
+	
+func complete_key():
+	print("Key unlocked")

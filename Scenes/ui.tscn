@@ -1,14 +1,8 @@
-[gd_scene load_steps=14 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=8 format=3 uid="uid://dd7jl6jk4qu7j"]
 
 [ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
-[ext_resource type="Texture2D" uid="uid://dkpjl04vc2kgr" path="res://Textures/lens_red.png" id="2_q7pk6"]
 [ext_resource type="Texture2D" uid="uid://dvohvdo7lse2m" path="res://Textures/ui_border.png" id="2_ryf15"]
 [ext_resource type="Texture2D" uid="uid://0l4ji0hbt6uy" path="res://Textures/ui_border_filled.png" id="3_4vbiv"]
-[ext_resource type="Texture2D" uid="uid://bsr2l4x6mnnqa" path="res://Textures/lens_green.png" id="3_m78vo"]
-[ext_resource type="Texture2D" uid="uid://b25t8eq6kpe1k" path="res://Textures/InputPrompts/keyboard_1.png" id="3_mmixe"]
-[ext_resource type="Texture2D" uid="uid://dkq2wmyra4wdp" path="res://Textures/InputPrompts/keyboard_2.png" id="4_nt8jn"]
-[ext_resource type="Texture2D" uid="uid://fmkkmtrhnnvm" path="res://Textures/lens_blue.png" id="4_smcll"]
-[ext_resource type="Texture2D" uid="uid://cawfetvtohau0" path="res://Textures/InputPrompts/keyboard_3.png" id="5_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="10_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://yy5blden0peb" path="res://Textures/InputPrompts/keyboard_shift_icon.png" id="11_g0wmg"]
@@ -16,7 +10,7 @@
 [sub_resource type="LabelSettings" id="LabelSettings_4vbiv"]
 font_size = 18
 
-[node name="UI" type="Control" node_paths=PackedStringArray("lens_sprites") groups=["UI"]]
+[node name="UI" type="Control" groups=["UI"]]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -25,12 +19,10 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_2246s")
-lens_sprites = [NodePath("LensStates/Lenses2/HBoxContainer/LensSprite"), NodePath("LensStates/Lenses2/HBoxContainer/LensSprite2"), NodePath("LensStates/Lenses2/HBoxContainer/LensSprite3")]
 ui_border = ExtResource("2_ryf15")
 ui_border_filled = ExtResource("3_4vbiv")
 
-[node name="LensStates" type="MarginContainer" parent="."]
-visible = false
+[node name="KeyFragments" type="MarginContainer" parent="."]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,91 +34,30 @@ offset_bottom = 36.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
-theme_override_constants/margin_left = 300
+theme_override_constants/margin_left = 210
 theme_override_constants/margin_top = 300
-
-[node name="Lenses" type="MarginContainer" parent="LensStates"]
-layout_mode = 2
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="GridContainer" type="GridContainer" parent="LensStates/Lenses"]
+[node name="GridContainer" type="VBoxContainer" parent="KeyFragments"]
 layout_mode = 2
-theme_override_constants/v_separation = -20
-columns = 3
+theme_override_constants/separation = -25
 
-[node name="Outline" type="TextureRect" parent="LensStates/Lenses/GridContainer"]
+[node name="Outline" type="TextureRect" parent="KeyFragments/GridContainer"]
 layout_mode = 2
 texture = ExtResource("2_ryf15")
 
-[node name="Outline2" type="TextureRect" parent="LensStates/Lenses/GridContainer"]
-layout_mode = 2
-texture = ExtResource("2_ryf15")
-
-[node name="Outline3" type="TextureRect" parent="LensStates/Lenses/GridContainer"]
-layout_mode = 2
-texture = ExtResource("2_ryf15")
-
-[node name="MarginContainer" type="MarginContainer" parent="LensStates/Lenses/GridContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="KeyFragments/GridContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="KeyPrompt" type="TextureRect" parent="LensStates/Lenses/GridContainer/MarginContainer"]
+[node name="Label" type="Label" parent="KeyFragments/GridContainer/MarginContainer"]
 layout_mode = 2
-texture = ExtResource("3_mmixe")
-expand_mode = 4
-
-[node name="MarginContainer2" type="MarginContainer" parent="LensStates/Lenses/GridContainer"]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="KeyPrompt2" type="TextureRect" parent="LensStates/Lenses/GridContainer/MarginContainer2"]
-layout_mode = 2
-texture = ExtResource("4_nt8jn")
-expand_mode = 4
-
-[node name="MarginContainer3" type="MarginContainer" parent="LensStates/Lenses/GridContainer"]
-layout_mode = 2
-theme_override_constants/margin_left = 15
-theme_override_constants/margin_top = 15
-theme_override_constants/margin_right = 15
-theme_override_constants/margin_bottom = 15
-
-[node name="KeyPrompt3" type="TextureRect" parent="LensStates/Lenses/GridContainer/MarginContainer3"]
-layout_mode = 2
-texture = ExtResource("5_g0wmg")
-expand_mode = 4
-
-[node name="Lenses2" type="MarginContainer" parent="LensStates"]
-layout_mode = 2
-theme_override_constants/margin_left = 11
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_bottom = 70
-
-[node name="HBoxContainer" type="HBoxContainer" parent="LensStates/Lenses2"]
-layout_mode = 2
-theme_override_constants/separation = 25
-
-[node name="LensSprite" type="TextureRect" parent="LensStates/Lenses2/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("2_q7pk6")
-expand_mode = 3
-
-[node name="LensSprite2" type="TextureRect" parent="LensStates/Lenses2/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("3_m78vo")
-expand_mode = 3
-
-[node name="LensSprite3" type="TextureRect" parent="LensStates/Lenses2/HBoxContainer"]
-layout_mode = 2
-texture = ExtResource("4_smcll")
-expand_mode = 3
+text = "0/0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="AvailableControls" type="MarginContainer" parent="."]
 layout_mode = 1

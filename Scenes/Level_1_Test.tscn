@@ -207,17 +207,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_lrwjo"]
+[sub_resource type="Gradient" id="Gradient_ncf26"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.8, 0.784314, 0.329412, 1, 0.815686, 0.619608, 0.227451, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_irvfg"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lrwjo"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_lrwjo")
+color_ramp = SubResource("Gradient_ncf26")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -250,7 +250,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_irvfg")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_lrwjo")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -2651,7 +2651,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Environment_Rocks/Fourth_Part/Path3D5"]
-transform = Transform3D(0.436491, -0.0305264, 0.899111, 0.0564744, 0.998303, 0.00647834, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
+transform = Transform3D(0.436492, -0.0305264, 0.899111, 0.0564744, 0.998303, 0.0064783, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
 progress = 151.788
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0
@@ -2947,7 +2947,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.5135, 9.55329, 24.1992)
 curve = SubResource("Curve3D_sfhu0")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45015e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
+transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45016e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
 visible = false
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D"]

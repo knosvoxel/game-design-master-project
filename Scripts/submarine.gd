@@ -57,6 +57,8 @@ var lift_progress := 0.0
 
 var sprinting := false
 
+var stream_addition := Vector3.ZERO
+
 func _ready():
 	Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
 	
@@ -120,13 +122,15 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	var movement_dir = (forward * movement_input).normalized()
 	
+	var force = Vector3.ZERO
+	
 	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.0:
 		var vertical_force = Vector3.UP * vertical_input
-		var force = (movement_dir + vertical_force) * acell
+		force = (movement_dir + vertical_force) * acell
 		if sprinting:
 			force *= sprinting_bonus
 		
-		state.apply_central_force(force)
+	state.apply_central_force(force + stream_addition)
 	
 	var damp_factor = exp(-damping * state.get_step())
 	

@@ -1,0 +1,64 @@
+[gd_scene load_steps=10 format=3 uid="uid://clacne4batrx8"]
+
+[ext_resource type="Script" uid="uid://2nfu2wxbfhsf" path="res://Scripts/water_stream.gd" id="1_merou"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4fg5s"]
+size = Vector3(10, 5, 5)
+
+[sub_resource type="Curve" id="Curve_merou"]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 4.86392, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_wcbqk"]
+curve = SubResource("Curve_merou")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6kv8"]
+emission_shape = 3
+emission_box_extents = Vector3(1, 1.5, 1.5)
+gravity = Vector3(-7, 0.5, 0)
+scale_min = 0.5
+hue_variation_curve = SubResource("CurveTexture_wcbqk")
+
+[sub_resource type="Gradient" id="Gradient_wcbqk"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.0717574, 0.461645, 0.434239, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_4t6p3"]
+gradient = SubResource("Gradient_wcbqk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wcbqk"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.588235)
+albedo_texture = SubResource("GradientTexture1D_4t6p3")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.248606, 0.502115, 0.433398, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_o7two"]
+material = SubResource("StandardMaterial3D_wcbqk")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 8
+
+[node name="WaterStream" type="Area3D"]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("1_merou")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.51422, 0)
+shape = SubResource("BoxShape3D_4fg5s")
+
+[node name="PropellerParticles" type="GPUParticles3D" parent="."]
+transform = Transform3D(1.00011, 0.00133688, -0.000837715, -0.000806479, 1.65739, 0.000735776, 0.000502292, -0.000729894, 1.66918, 4.48245, -1.5093, -0.00202438)
+amount = 200
+lifetime = 1.6
+preprocess = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_m6kv8")
+draw_pass_1 = SubResource("SphereMesh_o7two")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]

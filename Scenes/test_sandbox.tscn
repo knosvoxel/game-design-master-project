@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=96 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -27,6 +27,7 @@
 [ext_resource type="PackedScene" uid="uid://cysqrhq03j6ee" path="res://Scenes/statue_rotateable_static.tscn" id="28_ywofw"]
 [ext_resource type="Script" uid="uid://mp1qyogr8y8q" path="res://Scripts/rotateable_puzzle.gd" id="30_tyn4n"]
 [ext_resource type="PackedScene" uid="uid://legh0j0k60vs" path="res://Scenes/Mesh Scenes/vase.tscn" id="31_0tguw"]
+[ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="31_hpkc0"]
 [ext_resource type="PackedScene" uid="uid://bi21cbwt3wmre" path="res://Scenes/control panels/control_panel_lights_hidden.tscn" id="32_gmtt5"]
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="32_k4owh"]
 [ext_resource type="PackedScene" uid="uid://41ck4wr28q7c" path="res://Scenes/rotateable_statue_stoneplate.tscn" id="33_ljan6"]
@@ -1317,3 +1318,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.77305, 1.90366, 29.7363)
 [node name="Rotateable Statue" parent="." instance=ExtResource("33_ljan6")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46818, 19.0075)
 start_frozen = true
+
+[node name="WaterStream" parent="." instance=ExtResource("31_hpkc0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.66335, 5.27169, 48.9781)
+velocity_bonus = 4000.0

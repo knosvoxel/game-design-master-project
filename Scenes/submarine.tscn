@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=32 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
@@ -11,6 +11,7 @@
 [ext_resource type="Material" uid="uid://ba0ugtn4nb7rc" path="res://Materials/light_on.tres" id="8_he876"]
 [ext_resource type="Script" uid="uid://bmqxv5redp4ko" path="res://Scripts/light_box.gd" id="9_6jape"]
 [ext_resource type="Material" uid="uid://hekkfg3x8gcm" path="res://Materials/light_off.tres" id="10_1qcwb"]
+[ext_resource type="Script" uid="uid://dmgg6pc881fv5" path="res://Scripts/particles.gd" id="10_he876"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45lfp"]
 radius = 1.6159
@@ -190,7 +191,7 @@ start_enabled = true
 [node name="HoldingPosition" type="Marker3D" parent="."]
 transform = Transform3D(-4.38065e-08, -1, 0, 1, -4.36213e-08, 2.91038e-11, 0, 0, 1, 8.49363, -0.00134361, 0.000836932)
 
-[node name="PropellerParticles" type="GPUParticles3D" parent="."]
+[node name="PropellerParticles" type="GPUParticles3D" parent="." node_paths=PackedStringArray("parent")]
 transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, -4.03075, 0.00325035, -0.00202438)
 amount = 200
 lifetime = 2.5
@@ -198,6 +199,9 @@ preprocess = 1.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_s8co7")
 draw_pass_1 = SubResource("SphereMesh_wqqa5")
+script = ExtResource("10_he876")
+parent = NodePath("..")
+gravity = Vector3(-1.66, 0.5, 0)
 
 [node name="Camera Pivot" type="Node3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0.34202, -0.939693, 0, 0.939693, 0.34202, 1, 1.49502e-08, -4.10753e-08, 0, 0, 0)

@@ -1,6 +1,7 @@
-[gd_scene load_steps=10 format=3 uid="uid://clacne4batrx8"]
+[gd_scene load_steps=11 format=3 uid="uid://clacne4batrx8"]
 
 [ext_resource type="Script" uid="uid://2nfu2wxbfhsf" path="res://Scripts/water_stream.gd" id="1_merou"]
+[ext_resource type="Script" uid="uid://dmgg6pc881fv5" path="res://Scripts/particles.gd" id="2_m6kv8"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4fg5s"]
 size = Vector3(10, 5, 5)
@@ -15,7 +16,7 @@ curve = SubResource("Curve_merou")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6kv8"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
-gravity = Vector3(-7, 0.5, 0)
+gravity = Vector3(-4.49118, 0.5, 5.36929)
 scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wcbqk")
 
@@ -51,7 +52,7 @@ script = ExtResource("1_merou")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.51422, 0)
 shape = SubResource("BoxShape3D_4fg5s")
 
-[node name="PropellerParticles" type="GPUParticles3D" parent="."]
+[node name="Particles" type="GPUParticles3D" parent="." node_paths=PackedStringArray("parent")]
 transform = Transform3D(1.00011, 0.00133688, -0.000837715, -0.000806479, 1.65739, 0.000735776, 0.000502292, -0.000729894, 1.66918, 4.48245, -1.5093, -0.00202438)
 amount = 200
 lifetime = 1.6
@@ -59,6 +60,9 @@ preprocess = 1.0
 randomness = 1.0
 process_material = SubResource("ParticleProcessMaterial_m6kv8")
 draw_pass_1 = SubResource("SphereMesh_o7two")
+script = ExtResource("2_m6kv8")
+parent = NodePath("..")
+gravity = Vector3(-7, 0.5, 0)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]

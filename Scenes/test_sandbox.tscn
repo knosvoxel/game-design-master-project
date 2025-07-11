@@ -1320,5 +1320,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.46818, 19.0075)
 start_frozen = true
 
 [node name="WaterStream" parent="." instance=ExtResource("31_hpkc0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.66335, 5.27169, 48.9781)
+transform = Transform3D(0.641597, 0, 0.767042, 0, 1, 0, -0.767042, 0, 0.641597, 2.66335, 5.27169, 48.9781)
 velocity_bonus = 4000.0

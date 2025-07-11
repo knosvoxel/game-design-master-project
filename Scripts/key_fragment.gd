@@ -1,9 +1,13 @@
-extends Interactable
+extends Examinable
 
-func _ready():
-	pass
-
-func interact():
-	Global.key_fragment_added()
+func _unhandled_input(event):
+	if event.is_action_pressed("interact") && popup_visible:
+		Global.ui_popup_visible = false
+		popup_visible = false
+		
+		popup_parent.visible = false
 	
-	queue_free()
+		Global.key_fragment_added()
+	
+		queue_free()
+		submarine_camera.current = true

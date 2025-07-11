@@ -5,6 +5,8 @@ extends Node
 var key_fragments_to_collect := 5
 var collected_fragments := 0
 
+var ui_popup_visible := false
+
 func key_fragment_added():
 	collected_fragments += 1
 	

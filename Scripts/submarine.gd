@@ -99,6 +99,7 @@ func _unhandled_input(event : InputEvent) -> void:
 		sprinting = false
 	
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
+	if Global.ui_popup_visible: return
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
 		
 	vertical_input = Input.get_action_strength("move_up") - Input.get_action_strength("move_down")

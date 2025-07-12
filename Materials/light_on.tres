@@ -5,6 +5,6 @@
 [resource]
 render_priority = 0
 shader = ExtResource("1_7n1ga")
-shader_parameter/light_color = Color(1, 1, 1, 1)
+shader_parameter/light_color = Color(0.223529, 0.223529, 0.223529, 1)
 shader_parameter/emissive_color = Color(1, 1, 1, 1)
 shader_parameter/emissive_strength = 5.0

@@ -1,24 +1,19 @@
 extends MeshInstance3D
+class_name LightBox
 
-@export var light_mat_on : ShaderMaterial
-@export var light_mat_off : StandardMaterial3D
-
-var light_mat_on_local : ShaderMaterial
-var light_mat_off_local : StandardMaterial3D
+@export var light_mat : ShaderMaterial
+var light_mat_local : ShaderMaterial
 
 @export var start_enabled := false
 
 func _ready():
-	light_mat_on_local = light_mat_on.duplicate()
-	light_mat_off_local = light_mat_off.duplicate()
-	
+	light_mat_local = light_mat.duplicate()
+	mesh.surface_set_material(0, light_mat_local)
+
 	if start_enabled:
-		enable_light()
+		set_emissive_strength(5.0)
 	else:
-		disable_light()
+		set_emissive_strength(0.0)
 
-func enable_light():
-	mesh.surface_set_material(0, light_mat_on_local)
-
-func disable_light():
-	mesh.surface_set_material(0, light_mat_off_local)
+func set_emissive_strength(strength):
+	light_mat_local.set_shader_parameter("emissive_strength", strength)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=31 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
@@ -10,7 +10,6 @@
 [ext_resource type="Shader" uid="uid://tnsavhtnmakw" path="res://Shaders/light_cone.gdshader" id="7_wcbqk"]
 [ext_resource type="Material" uid="uid://ba0ugtn4nb7rc" path="res://Materials/light_on.tres" id="8_he876"]
 [ext_resource type="Script" uid="uid://bmqxv5redp4ko" path="res://Scripts/light_box.gd" id="9_6jape"]
-[ext_resource type="Material" uid="uid://hekkfg3x8gcm" path="res://Materials/light_off.tres" id="10_1qcwb"]
 [ext_resource type="Script" uid="uid://dmgg6pc881fv5" path="res://Scripts/particles.gd" id="10_he876"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45lfp"]
@@ -67,7 +66,7 @@ cap_top = false
 cap_bottom = false
 
 [sub_resource type="SphereMesh" id="SphereMesh_wcbqk"]
-material = ExtResource("10_1qcwb")
+material = ExtResource("8_he876")
 radius = 0.165
 height = 0.1
 radial_segments = 8
@@ -83,7 +82,7 @@ curve = SubResource("Curve_s8co7")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8co7"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
-gravity = Vector3(-1.66, 0.5, 0)
+gravity = Vector3(-1.6604, 0.498661, 0.00105351)
 scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wcbqk")
 
@@ -121,6 +120,7 @@ mass = 50.0
 gravity_scale = 0.0
 lock_rotation = true
 script = ExtResource("2_je60v")
+flicker_duration = 1.0
 propeller_speed_scale = 0.5
 acell = 600.0
 sprinting_rotation_divide = 0.3
@@ -184,8 +184,7 @@ layers = 64
 mesh = SubResource("SphereMesh_wcbqk")
 skeleton = NodePath("../../root/@EditorNode@21272/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11482/@VSplitContainer@11134/@HSplitContainer@11136/@HSplitContainer@11138/@Control@11139/@SubViewportContainer@11140/@SubViewport@11141/Submarine")
 script = ExtResource("9_6jape")
-light_mat_on = ExtResource("8_he876")
-light_mat_off = ExtResource("10_1qcwb")
+light_mat = ExtResource("8_he876")
 start_enabled = true
 
 [node name="HoldingPosition" type="Marker3D" parent="."]
@@ -229,5 +228,10 @@ script = ExtResource("2_wcbqk")
 spring_arm = NodePath("../SpringArm3D/SpringPosition")
 lerp_power = 6.0
 
+[node name="FlickerTimer" type="Timer" parent="."]
+wait_time = 0.1
+autostart = true
+
 [connection signal="body_entered" from="InteractionBox" to="." method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="InteractionBox" to="." method="_on_interaction_box_body_exited"]
+[connection signal="timeout" from="FlickerTimer" to="." method="_on_flicker_timer_timeout"]

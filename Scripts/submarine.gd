@@ -1,7 +1,6 @@
 extends RigidBody3D
 class_name Submarine
 
-signal light_state_changed(new_state)
 signal update_interaction_box(visible : bool, text : String)
 
 @onready var cam_pivot = $"Camera Pivot"
@@ -13,6 +12,16 @@ signal update_interaction_box(visible : bool, text : String)
 @onready var propeller_particles : GPUParticles3D = $PropellerParticles
 
 @onready var camera : Camera3D = $"Camera Pivot/Camera3D"
+
+@onready var spotlight : SpotLight3D = $Lights/WhiteLight
+@onready var light_cone : MeshInstance3D = $Lights/LightConeWhite
+var light_cone_mat : ShaderMaterial
+@onready var light_box : LightBox = $Lights/LightBoxWhite
+var first_input := false
+var random_value := 0.0
+@export var flicker_duration := 2.0
+var flicker_progress := 0.0
+var flicker_done := false
 
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
@@ -64,6 +73,20 @@ func _ready():
 	
 	beam.visible = false
 	emit_signal("update_interaction_box", false, "Interact")
+	
+	light_cone_mat = light_cone.mesh.surface_get_material(0)
+	
+	_disable_light()
+
+
+func _process(delta):
+	if first_input and not flicker_done:
+		if flicker_progress < flicker_duration:
+			_flicker_light()
+			flicker_progress += delta
+		else:
+			flicker_done = true
+			_enable_light()
 
 
 func _physics_process(delta):
@@ -87,9 +110,16 @@ func _physics_process(delta):
 		lift_progress += delta
 		
 	rotation_last_frame = global_rotation
-			
+
+
 func _unhandled_input(event : InputEvent) -> void:
-	#if Global.lens_ui_popup_visible: return
+	if Global.ui_popup_visible: return
+	if !first_input:
+		if event.is_action_pressed("move_forward") or event.is_action_pressed("move_backward") or \
+		event.is_action_pressed("move_up") or event.is_action_pressed("move_down") or \
+		event.is_action_pressed("rotate_left") or event.is_action_pressed("rotate_right"):
+			first_input = true
+	
 	if event.is_action_pressed("interact"):
 		_interact()
 	
@@ -97,7 +127,8 @@ func _unhandled_input(event : InputEvent) -> void:
 		sprinting = true
 	if event.is_action_released("sprint"):
 		sprinting = false
-	
+
+
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	if Global.ui_popup_visible: return
 	movement_input = Input.get_action_strength("move_forward") - Input.get_action_strength("move_backward")
@@ -155,6 +186,7 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	
 	z_rot_target = clamp(current_velocity.y * z_rot_scalar * rot_mult, min_z_rot, max_z_rot)
 
+
 func _find_closest_object() -> void:
 	if closest_object:
 		closest_object.mesh.set_layer_mask_value(6, false)
@@ -198,6 +230,7 @@ func _find_closest_object() -> void:
 		closest_object.mesh.set_layer_mask_value(6, true)
 		emit_signal("update_interaction_box", true, "Interact")
  
+
 func _interact() -> void:
 	# Liftables
 	if held_liftable:
@@ -230,3 +263,25 @@ func _on_interaction_box_body_entered(body):
 func _on_interaction_box_body_exited(body):
 	if body.is_in_group("Interactable") && objects_in_range.has(body):
 		objects_in_range.erase(body)
+
+
+func _flicker_light():
+	var new_lerped_value = lerp(spotlight.light_energy, random_value, 0.3)
+	
+	spotlight.light_energy = new_lerped_value
+	light_cone_mat.set_shader_parameter("alpha", new_lerped_value / 100.0)
+	light_box.set_emissive_strength(new_lerped_value)
+
+
+func _on_flicker_timer_timeout():
+	random_value = randf_range(0, 5)
+
+func _disable_light():
+	spotlight.light_energy = 0.0
+	light_cone_mat.set_shader_parameter("alpha", 0.0)
+	light_box.set_emissive_strength(0.0)
+
+func _enable_light():
+	spotlight.light_energy = 5.0
+	light_cone_mat.set_shader_parameter("alpha", 0.05)
+	light_box.set_emissive_strength(5.0)

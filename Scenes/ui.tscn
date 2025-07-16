@@ -1,8 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=7 format=3 uid="uid://dd7jl6jk4qu7j"]
 
 [ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
 [ext_resource type="Texture2D" uid="uid://dvohvdo7lse2m" path="res://Textures/ui_border.png" id="2_ryf15"]
-[ext_resource type="Texture2D" uid="uid://0l4ji0hbt6uy" path="res://Textures/ui_border_filled.png" id="3_4vbiv"]
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="10_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://yy5blden0peb" path="res://Textures/InputPrompts/keyboard_shift_icon.png" id="11_g0wmg"]
@@ -19,8 +18,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_2246s")
-ui_border = ExtResource("2_ryf15")
-ui_border_filled = ExtResource("3_4vbiv")
 
 [node name="KeyFragments" type="MarginContainer" parent="."]
 layout_mode = 1

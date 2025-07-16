@@ -7,6 +7,8 @@ var collected_fragments := 0
 
 var ui_popup_visible := false
 
+var key_completed := false
+
 func key_fragment_added():
 	collected_fragments += 1
 	
@@ -16,4 +18,6 @@ func key_fragment_added():
 		complete_key()
 	
 func complete_key():
-	print("Key unlocked")
+	key_completed = true
+	
+	ui.complete_key()

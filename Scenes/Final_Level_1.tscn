@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=22 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="2_b2ptr"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ewp5td4ctxuq" path="res://Scenes/Mesh Scenes/rock_combined.tscn" id="8_4g5p2"]
 [ext_resource type="Material" uid="uid://c2ru0rgprbuh5" path="res://Materials/rock_liftable.tres" id="9_b2ptr"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="9_d4ip7"]
+[ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="11_1ew83"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -564,3 +565,14 @@ transform = Transform3D(0.320457, 1.38219e-06, 4.64059, -2.10635e-08, 7.96566, -
 
 [node name="rock_combined112" parent="Basic/Third_Part" instance=ExtResource("8_4g5p2")]
 transform = Transform3D(-1.89802, 1.14988e-08, 0.3375, -2.10633e-08, 7.96566, -8.19831e-07, -0.136418, -1.38991e-06, -4.69572, 316.398, -8.31227, -1.31807)
+
+[node name="WaterStream" parent="." instance=ExtResource("11_1ew83")]
+transform = Transform3D(-0.999241, 0, 0.0389633, 0, 1, 0, -0.0389633, 0, -0.999241, 42.0562, 12.371, 17.1792)
+
+[node name="CollisionShape3D" parent="WaterStream" index="0"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
+
+[node name="Particles" parent="WaterStream" index="1"]
+transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
+
+[editable path="WaterStream"]

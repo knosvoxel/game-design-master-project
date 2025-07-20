@@ -16,7 +16,7 @@ curve = SubResource("Curve_merou")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_m6kv8"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
-gravity = Vector3(6.99469, 0.5, 0.272743)
+gravity = Vector3(0.5, -6.99469, 0.272743)
 scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wcbqk")
 

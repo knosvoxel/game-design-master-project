@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=25 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -12,6 +12,8 @@
 [ext_resource type="Material" uid="uid://c2ru0rgprbuh5" path="res://Materials/rock_liftable.tres" id="9_b2ptr"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="9_d4ip7"]
 [ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="11_1ew83"]
+[ext_resource type="PackedScene" uid="uid://dke0so7er00bc" path="res://Scenes/key_fragment.tscn" id="13_821u0"]
+[ext_resource type="PackedScene" uid="uid://vlckbmnaixcv" path="res://Scenes/key_fragment_popup.tscn" id="14_mraqe"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -580,5 +582,60 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
 [node name="Particles" parent="WaterStream" index="1"]
 transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
 
+[node name="WaterStream2" parent="." instance=ExtResource("11_1ew83")]
+transform = Transform3D(4.36782e-08, 1, -1.70314e-09, 0.999241, -4.37114e-08, -0.0389633, -0.0389633, 0, -0.999241, 305.317, 11.3813, 2.03008)
+
+[node name="CollisionShape3D" parent="WaterStream2" index="0"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
+
+[node name="Particles" parent="WaterStream2" index="1"]
+transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
+
+[node name="KeyFragment" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.23105, 7.81243, 16.303)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("14_mraqe")
+
+[node name="Camera3D" type="Camera3D" parent="KeyFragment"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 14.1364, 10.1852, 20.1963)
+top_level = true
+
+[node name="KeyFragment2" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8112, 7.81243, -111.98)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("14_mraqe")
+
+[node name="Camera3D" type="Camera3D" parent="KeyFragment2"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 46.8278, 10.1852, -108.702)
+top_level = true
+
+[node name="KeyFragment3" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.327061, 7.81243, 179.934)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("14_mraqe")
+
+[node name="Camera3D" type="Camera3D" parent="KeyFragment3"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 5.65, 10.1852, 183.861)
+top_level = true
+
+[node name="KeyFragment4" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.9194, 7.81243, 92.9632)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("14_mraqe")
+
+[node name="Camera3D" type="Camera3D" parent="KeyFragment4"]
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, -70.3, 10.1852, 96.0876)
+top_level = true
+
+[node name="KeyFragment5" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.6069, 53.8864, 16.303)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("14_mraqe")
+
+[node name="Camera3D" type="Camera3D" parent="KeyFragment5"]
+transform = Transform3D(0.478922, 0, -0.877858, 0, 1, 0, 0.877858, 0, 0.478922, 68.6754, 55.1391, 19.9953)
+top_level = true
+
 [editable path="Submarine"]
 [editable path="WaterStream"]
+[editable path="WaterStream2"]

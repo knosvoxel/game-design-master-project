@@ -4,6 +4,8 @@ class_name Examinable
 @onready var popup_parent = $PopupParent
 
 @export var unlock_camera : Camera3D
+
+@onready var submarine : Node3D = get_tree().get_first_node_in_group("Submarine")
 var submarine_camera : Camera3D
 
 @export var popup_nodes : PackedScene
@@ -17,7 +19,7 @@ func _ready():
 	if !unlock_camera:
 		printerr("Select a camera to use for lens unlock ", self.name)
 		
-	submarine_camera = get_viewport().get_camera_3d()
+	submarine_camera = submarine.camera
 	
 	if popup_parent:
 		popup_parent.visible = false

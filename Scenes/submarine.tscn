@@ -82,7 +82,7 @@ curve = SubResource("Curve_s8co7")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8co7"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
-gravity = Vector3(-1.6604, 0.498661, 0.00105351)
+gravity = Vector3(-1.56293, 0.723215, 0.199504)
 scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wcbqk")
 
@@ -223,7 +223,6 @@ transform = Transform3D(1, 0, 0, 0, 1, -6.18076e-16, 3.55271e-15, -6.1041e-16, 1
 
 [node name="Camera3D" type="Camera3D" parent="Camera Pivot" node_paths=PackedStringArray("spring_arm")]
 transform = Transform3D(1, 9.71898e-11, 7.10543e-15, -9.72165e-11, 1, -2.98023e-08, 0, -6.18075e-16, 1, 0, 0, 0)
-current = true
 script = ExtResource("2_wcbqk")
 spring_arm = NodePath("../SpringArm3D/SpringPosition")
 lerp_power = 6.0

@@ -27,3 +27,9 @@ func update_keyfragment_amount(amount):
 func complete_key():
 	fragment_amount_label.text = ""
 	key_texture_box.texture = key_texture
+
+
+func _on_start_menu_start():
+	visible = true
+	
+	submarine.camera.current = true

@@ -1,6 +1,7 @@
-[gd_scene load_steps=22 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=23 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
+[ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="2_b2ptr"]
 [ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="3_d4ip7"]
 [ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/wobble.gd" id="4_1ew83"]
@@ -91,6 +92,10 @@ shadow_mesh = SubResource("ArrayMesh_1ew83")
 points = PackedVector3Array(0.59454, 5.77784, 0.532759, -3.0285, 0.065238, -0.466347, -2.13662, 0.0432236, -2.28941, 1.61634, 0.108236, 1.09274, 1.50687, 3.59446, -2.3818, -1.69637, 4.70877, -2.22272, -2.02417, 2.59854, 1.50984, 1.51266, 0.0334999, -2.38786, 1.95522, 3.5926, 0.985415, -2.05272, 0.579138, 1.8182, 0.865136, 5.86357, -1.28511, -0.766786, 5.82938, 0.432006, 2.06915, 0.666365, -0.835422, -2.06718, 0.00290681, 1.19123, 2.03994, 3.591, -0.829171, 0.938874, 3.31567, 1.32922, -2.02598, 3.67559, -2.3541, -2.98284, 0.916383, -0.374369, -1.21196, 5.1895, 0.78586, 1.86978, 0.590441, 1.17066, -0.768971, 5.85269, -1.28097, -2.06912, -0.000749441, -2.41248, 1.04699, 5.22792, -1.83012, 0.853376, 5.83849, 0.434283, 0.947754, 0.699862, 1.42991, 0.596055, 5.59963, 0.716104, -3.07141, 0.0162123, -0.194155, -0.586462, 3.31307, 1.40696, 1.84265, 3.5867, 1.15397, 1.49526, 0.0588137, 1.16327, -2.00011, 3.04494, 1.39318, 2.06958, 0.665974, 0.0801343)
 
 [node name="FinalLevel1" type="Node3D"]
+script = ExtResource("1_bo56x")
+
+[node name="MenuCam" type="Camera3D" parent="."]
+current = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = ExtResource("1_00vc3")
@@ -211,7 +216,7 @@ mesh = NodePath("Mesh")
 start_frozen = true
 
 [node name="Mesh" type="MeshInstance3D" parent="Basic/First_Part/Liftable"]
-transform = Transform3D(0.74626, -0.0264911, 0.513755, 0.494475, -0.0841642, -0.765379, 0.0772039, 0.795119, -0.0638994, -0.208811, 3.15931, -1.23683)
+transform = Transform3D(0.74626, -0.026491, 0.513754, 0.494475, -0.0841642, -0.765379, 0.0772039, 0.795119, -0.0638994, -0.208811, 3.15931, -1.23683)
 mesh = SubResource("ArrayMesh_bo56x")
 skeleton = NodePath("")
 surface_material_override/0 = ExtResource("9_b2ptr")
@@ -575,4 +580,5 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
 [node name="Particles" parent="WaterStream" index="1"]
 transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
 
+[editable path="Submarine"]
 [editable path="WaterStream"]

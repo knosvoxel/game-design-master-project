@@ -1,6 +1,7 @@
-[gd_scene load_steps=7 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=8 format=3 uid="uid://dd7jl6jk4qu7j"]
 
 [ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
+[ext_resource type="PackedScene" uid="uid://cbk87jk3yxr3m" path="res://Scenes/main_menu.tscn" id="1_m78vo"]
 [ext_resource type="Texture2D" uid="uid://dvohvdo7lse2m" path="res://Textures/ui_border.png" id="2_ryf15"]
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="10_g0wmg"]
@@ -9,17 +10,31 @@
 [sub_resource type="LabelSettings" id="LabelSettings_4vbiv"]
 font_size = 18
 
-[node name="UI" type="Control" groups=["UI"]]
+[node name="UI" type="Control"]
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Start Menu" parent="." instance=ExtResource("1_m78vo")]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 16.0
+anchor_bottom = 12.0
+offset_bottom = -3.05176e-05
+
+[node name="Ingame UI" type="Control" parent="." groups=["UI"]]
+visible = false
+layout_mode = 1
+anchor_right = 16.0
+anchor_bottom = 12.0
+offset_bottom = -3.05176e-05
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_2246s")
 
-[node name="KeyFragments" type="MarginContainer" parent="."]
+[node name="KeyFragments" type="MarginContainer" parent="Ingame UI"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -36,27 +51,27 @@ theme_override_constants/margin_top = 300
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="GridContainer" type="VBoxContainer" parent="KeyFragments"]
+[node name="GridContainer" type="VBoxContainer" parent="Ingame UI/KeyFragments"]
 layout_mode = 2
 theme_override_constants/separation = -25
 
-[node name="Outline" type="TextureRect" parent="KeyFragments/GridContainer"]
+[node name="Outline" type="TextureRect" parent="Ingame UI/KeyFragments/GridContainer"]
 layout_mode = 2
 texture = ExtResource("2_ryf15")
 
-[node name="MarginContainer" type="MarginContainer" parent="KeyFragments/GridContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="Ingame UI/KeyFragments/GridContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_top = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="Label" type="Label" parent="KeyFragments/GridContainer/MarginContainer"]
+[node name="Label" type="Label" parent="Ingame UI/KeyFragments/GridContainer/MarginContainer"]
 layout_mode = 2
 text = "0/0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="AvailableControls" type="MarginContainer" parent="."]
+[node name="AvailableControls" type="MarginContainer" parent="Ingame UI"]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -74,43 +89,43 @@ theme_override_constants/margin_top = -155
 theme_override_constants/margin_right = 55
 theme_override_constants/margin_bottom = 100
 
-[node name="GridContainer" type="VBoxContainer" parent="AvailableControls"]
+[node name="GridContainer" type="VBoxContainer" parent="Ingame UI/AvailableControls"]
 layout_mode = 2
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="AvailableControls/GridContainer"]
+[node name="HBoxContainer3" type="HBoxContainer" parent="Ingame UI/AvailableControls/GridContainer"]
 layout_mode = 2
 
-[node name="Label3" type="Label" parent="AvailableControls/GridContainer/HBoxContainer3"]
+[node name="Label3" type="Label" parent="Ingame UI/AvailableControls/GridContainer/HBoxContainer3"]
 layout_mode = 2
 text = "Sprint"
 
-[node name="MarginContainer3" type="MarginContainer" parent="AvailableControls/GridContainer/HBoxContainer3"]
+[node name="MarginContainer3" type="MarginContainer" parent="Ingame UI/AvailableControls/GridContainer/HBoxContainer3"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="AvailableControls/GridContainer/HBoxContainer3/MarginContainer3"]
+[node name="TextureRect" type="TextureRect" parent="Ingame UI/AvailableControls/GridContainer/HBoxContainer3/MarginContainer3"]
 layout_mode = 2
 texture = ExtResource("11_g0wmg")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="SwapLenses" type="HBoxContainer" parent="AvailableControls/GridContainer"]
+[node name="SwapLenses" type="HBoxContainer" parent="Ingame UI/AvailableControls/GridContainer"]
 visible = false
 layout_mode = 2
 
-[node name="Label" type="Label" parent="AvailableControls/GridContainer/SwapLenses"]
+[node name="Label" type="Label" parent="Ingame UI/AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2
 text = "Enable lens"
 
-[node name="MarginContainer" type="MarginContainer" parent="AvailableControls/GridContainer/SwapLenses"]
+[node name="MarginContainer" type="MarginContainer" parent="Ingame UI/AvailableControls/GridContainer/SwapLenses"]
 layout_mode = 2
 
-[node name="TextureRect" type="TextureRect" parent="AvailableControls/GridContainer/SwapLenses/MarginContainer"]
+[node name="TextureRect" type="TextureRect" parent="Ingame UI/AvailableControls/GridContainer/SwapLenses/MarginContainer"]
 layout_mode = 2
 texture = ExtResource("9_nt8jn")
 expand_mode = 2
 stretch_mode = 5
 
-[node name="Interactions" type="MarginContainer" parent="."]
+[node name="Interactions" type="MarginContainer" parent="Ingame UI"]
 clip_contents = true
 layout_mode = 1
 anchors_preset = 7
@@ -125,12 +140,12 @@ offset_bottom = -94.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Interactions" type="VBoxContainer" parent="Interactions"]
+[node name="Interactions" type="VBoxContainer" parent="Ingame UI/Interactions"]
 layout_mode = 2
 theme_override_constants/separation = -3
 alignment = 1
 
-[node name="Label" type="Label" parent="Interactions/Interactions"]
+[node name="Label" type="Label" parent="Ingame UI/Interactions/Interactions"]
 clip_contents = true
 custom_minimum_size = Vector2(200, 30)
 layout_mode = 2
@@ -139,15 +154,17 @@ label_settings = SubResource("LabelSettings_4vbiv")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MarginContainer2" type="MarginContainer" parent="Interactions/Interactions"]
+[node name="MarginContainer2" type="MarginContainer" parent="Ingame UI/Interactions/Interactions"]
 layout_mode = 2
 theme_override_constants/margin_left = 15
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
-[node name="TextureRect" type="TextureRect" parent="Interactions/Interactions/MarginContainer2"]
+[node name="TextureRect" type="TextureRect" parent="Ingame UI/Interactions/Interactions/MarginContainer2"]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
 texture = ExtResource("10_g0wmg")
 expand_mode = 1
 stretch_mode = 5
+
+[connection signal="Start" from="Start Menu" to="Ingame UI" method="_on_start_menu_start"]

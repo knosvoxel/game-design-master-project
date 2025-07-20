@@ -5,7 +5,7 @@ func _unhandled_input(event):
 		Global.ui_popup_visible = false
 		popup_visible = false
 		
-		popup_parent.visible = false
+		popup_nodes_instance.visible = false
 	
 		Global.key_fragment_added()
 	

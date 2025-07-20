@@ -1,7 +1,7 @@
 extends Interactable
 class_name Examinable
 
-@onready var popup_parent = $PopupParent
+var popup_nodes_instance
 
 @export var unlock_camera : Camera3D
 
@@ -21,17 +21,17 @@ func _ready():
 		
 	submarine_camera = submarine.camera
 	
-	if popup_parent:
-		popup_parent.visible = false
 	if popup_nodes:
-		popup_parent.add_child(popup_nodes.instantiate())
+		popup_nodes_instance = popup_nodes.instantiate()
+		add_child(popup_nodes_instance)
+		popup_nodes_instance.visible = false
 
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") && popup_visible:
 		Global.ui_popup_visible = false
 		popup_visible = false
 		
-		popup_parent.visible = false
+		popup_nodes_instance.visible = false
 	
 		queue_free()
 		submarine_camera.current = true
@@ -44,6 +44,6 @@ func interact():
 		_enable_ui_popup()
 
 func _enable_ui_popup():
-	popup_parent.visible = true
+	popup_nodes_instance.visible = true
 	popup_visible = true
 	Global.ui_popup_visible = true

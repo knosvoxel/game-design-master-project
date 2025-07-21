@@ -285,3 +285,13 @@ func _enable_light():
 	spotlight.light_energy = 5.0
 	light_cone_mat.set_shader_parameter("alpha", 0.05)
 	light_box.set_emissive_strength(5.0)
+
+
+#func _on_light_cone_area_body_entered(body):
+	#if body is LightCrystal and body.placed_in_area:
+		#body.enable_laser()
+#
+#
+#func _on_light_cone_area_body_exited(body):
+	#if body is LightCrystal and body.placed_in_area:
+		#body.disable_laser()

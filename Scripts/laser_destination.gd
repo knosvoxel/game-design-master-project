@@ -1,3 +1,4 @@
+@tool
 extends StaticBody3D
 class_name LaserDestination
 
@@ -8,6 +9,7 @@ signal valid_state
 var material : Material
 
 var active_this_frame := false
+
 
 func _ready():
 	material = mesh.get_active_material(0)

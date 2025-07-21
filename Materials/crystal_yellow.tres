@@ -1,0 +1,39 @@
+[gd_resource type="ShaderMaterial" load_steps=7 format=3 uid="uid://bsd3g01ggjeae"]
+
+[ext_resource type="Shader" uid="uid://b0afiu5h0quef" path="res://Shaders/crystal.gdshader" id="1_cslx3"]
+
+[sub_resource type="Gradient" id="Gradient_okgjl"]
+offsets = PackedFloat32Array(0, 0.360927, 0.728477, 1)
+colors = PackedColorArray(1, 0.501961, 0, 1, 1, 0.741176, 0.564706, 1, 0.726493, 0.564238, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cslx3"]
+gradient = SubResource("Gradient_okgjl")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Gradient" id="Gradient_lolrb"]
+offsets = PackedFloat32Array(0.294702, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ft00l"]
+noise_type = 3
+frequency = 0.0052
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_iyqik"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_lolrb")
+noise = SubResource("FastNoiseLite_ft00l")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_cslx3")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("GradientTexture2D_cslx3")
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 0.5
+shader_parameter/texture_roughness = SubResource("NoiseTexture2D_iyqik")
+shader_parameter/specular = 1.0
+shader_parameter/metallic = 1.0
+shader_parameter/uv1_scale = Vector3(0.2, 0.2, 0.2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv1_blend_sharpness = 0.0

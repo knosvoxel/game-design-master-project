@@ -1,10 +1,16 @@
+@tool
 extends Node3D
+class_name Laser
 
 # Raycast Direction in -Z direction
 @export var raycast_length := 10.0
 @export var max_bounces = 10
-@export var ray_material : ShaderMaterial
-@export var no_hit_material : ShaderMaterial
+
+@export var only_collide_with_interactable := false
+@export var disabled := false
+
+@export var ray_material : Material
+@export var no_hit_material : Material
 
 @export var laser_width := 0.025
 
@@ -22,6 +28,8 @@ func _ready():
 		printerr("Laser '", self.name, "' has no valid target destinations")
 
 func _physics_process(delta):
+	if disabled: return
+	
 	hit_wrong_object = false
 	
 	var space_state = get_world_3d().direct_space_state
@@ -54,7 +62,7 @@ func _physics_process(delta):
 			break
 		else:
 			#laser bounces
-			if !result["collider"].is_in_group("Interactable"):
+			if !result["collider"].is_in_group("Interactable") and only_collide_with_interactable:
 				hit_wrong_object = true
 			
 			if not hit_wrong_object:
@@ -99,6 +107,7 @@ func line(pos1 : Vector3, pos2 : Vector3, material : Material, persist_ms = 0):
 	mesh_instance.transform = transform
 
 	get_tree().root.add_child(mesh_instance)
+
 	
 	return await final_cleanup(mesh_instance, persist_ms)
 

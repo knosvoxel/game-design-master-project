@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=32 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
@@ -25,6 +25,9 @@ height = 0.01
 rings = 0
 cap_top = false
 cap_bottom = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yuwep"]
+points = PackedVector3Array(0, -20, -35, -6.83144, -20, -34.3285, 0, -12.0008, -28.0452, 6.82459, -20, -34.3285, -2.76136, 3.99765, -13.8547, -13.3957, -20, -32.3414, 0, 20, -0.205559, 2.7545, 3.99765, -13.8547, 13.3888, -20, -32.3414, -0.041111, 20, -0.198708, -19.446, -20, -29.1073, -0.116486, 20, -0.171299, -8.07165, -4.00157, -19.4802, 0.0342598, 20, -0.198708, 8.0648, -4.00157, -19.4802, 0.109631, 20, -0.171299, 19.4391, -20, -29.1073, -0.0822258, 20, -0.185005, -24.7494, -20, -24.7494, -9.99021, 3.99765, -9.99021, -0.171299, 20, -0.116486, 0.0753708, 20, -0.185005, 0.164448, 20, -0.116486, 9.98336, 3.99765, -9.99021, 24.7426, -20, -24.7494, -29.1073, -20, -19.446, -0.185005, 20, -0.0822258, -32.3414, -20, -13.3957, -19.4802, -4.00157, -8.07165, 0.17815, 20, -0.0822258, 19.4734, -4.00157, -8.07165, 32.3346, -20, -13.3957, 29.1004, -20, -19.446, -0.198708, 20, -0.041111, -34.3285, -20, -6.83144, -13.8547, 3.99765, -2.76136, 0.191856, 20, -0.041111, 34.3216, -20, -6.83144, 13.8479, 3.99765, -2.76136, -0.205559, 20, 0, -35, -20, 0, -28.0452, -12.0008, 0, 0.198708, 20, 0, 35, -20, 0, -0.198708, 20, 0.0342598, -13.8547, 3.99765, 2.7545, -34.3285, -20, 6.82459, 0.191856, 20, 0.0342598, 13.8479, 3.99765, 2.7545, 34.3216, -20, 6.82459, -0.185005, 20, 0.0753708, -32.3414, -20, 13.3888, -19.4802, -4.00157, 8.0648, 0.17815, 20, 0.0753708, 19.4734, -4.00157, 8.0648, 32.3346, -20, 13.3888, -0.171299, 20, 0.109631, -29.1073, -20, 19.4391, 0.164448, 20, 0.109631, 29.1004, -20, 19.4391, -0.116486, 20, 0.164448, -9.99021, 3.99765, 9.98336, -24.7494, -20, 24.7426, 0.109631, 20, 0.164448, 9.98336, 3.99765, 9.98336, 24.7426, -20, 24.7426, -0.0822258, 20, 0.17815, -19.446, -20, 29.1004, -13.3957, -20, 32.3346, -8.07165, -4.00157, 19.4734, 0.0753708, 20, 0.17815, 8.0648, -4.00157, 19.4734, 13.3888, -20, 32.3346, 19.4391, -20, 29.1004, -0.041111, 20, 0.191856, -6.83144, -20, 34.3216, -2.76136, 3.99765, 13.8479, 0.0342598, 20, 0.191856, 6.82459, -20, 34.3216, 2.7545, 3.99765, 13.8479, 0, 20, 0.198708, 0, -20, 35)
 
 [sub_resource type="BoxMesh" id="BoxMesh_he876"]
 material = ExtResource("6_he876")
@@ -82,7 +85,7 @@ curve = SubResource("Curve_s8co7")
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_s8co7"]
 emission_shape = 3
 emission_box_extents = Vector3(1, 1.5, 1.5)
-gravity = Vector3(-1.56293, 0.723215, 0.199504)
+gravity = Vector3(-1.66, 0.5, 0)
 scale_min = 0.5
 hue_variation_curve = SubResource("CurveTexture_wcbqk")
 
@@ -157,6 +160,15 @@ surface_material_override/0 = ExtResource("5_je60v")
 
 [node name="Lights" type="Node3D" parent="."]
 transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, 0.599938, 0.203281, 0.000211492)
+
+[node name="LightConeArea" type="Area3D" parent="Lights"]
+transform = Transform3D(1, -0.000806392, 0.000502227, 0.000806608, 1, -0.000440395, -0.000501879, 0.000440791, 1, -0.599774, -0.203765, -2.04822e-10)
+collision_layer = 0
+collision_mask = 64
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lights/LightConeArea"]
+transform = Transform3D(0.259598, -0.965716, -0.000501872, 0.965716, 0.259598, 0.0004408, -0.000295392, -0.000599101, 1, 22.067, -3.45803, 0.0155992)
+shape = SubResource("ConvexPolygonShape3D_yuwep")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Lights"]
 transform = Transform3D(1, -4.44089e-16, 0, 1.07743e-18, 0.707107, -0.707107, 0, 0.707107, 0.707107, 2.10799, 1.45898, -1.08071e-09)
@@ -233,4 +245,6 @@ autostart = true
 
 [connection signal="body_entered" from="InteractionBox" to="." method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="InteractionBox" to="." method="_on_interaction_box_body_exited"]
+[connection signal="body_entered" from="Lights/LightConeArea" to="." method="_on_light_cone_area_body_entered"]
+[connection signal="body_exited" from="Lights/LightConeArea" to="." method="_on_light_cone_area_body_exited"]
 [connection signal="timeout" from="FlickerTimer" to="." method="_on_flicker_timer_timeout"]

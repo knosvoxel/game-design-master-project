@@ -23,6 +23,9 @@ var random_value := 0.0
 var flicker_progress := 0.0
 var flicker_done := false
 
+@onready var generator_power_up_sound : AudioStreamPlayer3D = $GeneratorPowerUp
+@onready var collision_sound : AudioStreamPlayer3D = $CollisionSound
+
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
 
@@ -67,6 +70,8 @@ var lift_progress := 0.0
 var sprinting := false
 
 var stream_addition := Vector3.ZERO
+
+var collision_sound_played := false
 
 func _ready():
 	#Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
@@ -118,7 +123,12 @@ func _unhandled_input(event : InputEvent) -> void:
 		if event.is_action_pressed("move_forward") or event.is_action_pressed("move_backward") or \
 		event.is_action_pressed("move_up") or event.is_action_pressed("move_down") or \
 		event.is_action_pressed("rotate_left") or event.is_action_pressed("rotate_right"):
+			generator_power_up_sound.play()
+			var tween := create_tween()
+			tween.tween_property(generator_power_up_sound, "volume_db", -50.0, 10.0)
+			
 			first_input = true
+			
 	
 	if event.is_action_pressed("interact"):
 		_interact()
@@ -185,6 +195,16 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	propeller_particles.amount_ratio = current_velocity.length()
 	
 	z_rot_target = clamp(current_velocity.y * z_rot_scalar * rot_mult, min_z_rot, max_z_rot)
+	
+	var contact_count = state.get_contact_count()
+	if contact_count > 0 and not collision_sound_played:
+		var contact_position = state.get_contact_collider_position(0)
+		
+		collision_sound.global_position = contact_position
+		collision_sound.play()
+		collision_sound_played = true
+	elif contact_count == 0:
+		collision_sound_played = false
 
 
 func _find_closest_object() -> void:

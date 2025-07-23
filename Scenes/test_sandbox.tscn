@@ -1612,6 +1612,7 @@ script = ExtResource("40_l77kj")
 transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 60.993, 1.25337, 51.8739)
 activator = NodePath("../CrystalHitsManager")
 activator_signal_name = "open_door"
+rotation_duration = 10.0
 
 [connection signal="laser_hit_this_frame" from="LightCrystalPuzzle/CrystalDestinationRed" to="LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_hit_this_frame"]
 [connection signal="laser_miss_this_frame" from="LightCrystalPuzzle/CrystalDestinationRed" to="LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_miss_this_frame"]

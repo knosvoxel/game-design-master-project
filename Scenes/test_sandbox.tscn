@@ -838,6 +838,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, 25.8326)
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16302, 0)
+layers = 512
 mesh = SubResource("PlaneMesh_d4v58")
 surface_material_override/0 = ExtResource("5_7pm4n")
 
@@ -1502,6 +1503,15 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 36.76, 0.990466, 45.084
 
 [node name="Rotateable3" parent="LightCrystalPuzzle/pillar" instance=ExtResource("32_k4owh")]
 transform = Transform3D(1.41421, 0, -1.41421, 0, 2, 0, 1.41421, 0, 1.41421, 0, 9.49035, 0)
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="LightCrystalPuzzle/pillar/Rotateable3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.09691, 0)
+update_mode = 1
+max_distance = 285.2
+size = Vector3(20, 19.1052, 20)
+box_projection = true
+enable_shadows = true
+reflection_mask = 1048063
 
 [node name="pillar2" parent="LightCrystalPuzzle" instance=ExtResource("33_gmtt5")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 48.6173, 0.990466, 45.0849)

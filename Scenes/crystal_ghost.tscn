@@ -1,0 +1,15 @@
+[gd_scene load_steps=3 format=3 uid="uid://6ftv0xpl10a6"]
+
+[ext_resource type="PackedScene" uid="uid://ddy7vprdiad3q" path="res://Meshes/crystal_1.blend" id="1_gcgsu"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gcgsu"]
+transparency = 4
+albedo_color = Color(0, 1, 1, 0.0196078)
+emission_enabled = true
+emission = Color(0, 1, 1, 1)
+emission_energy_multiplier = 0.5
+
+[node name="crystal_ghost" instance=ExtResource("1_gcgsu")]
+
+[node name="crystal_1" parent="." index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_gcgsu")

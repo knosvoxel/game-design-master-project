@@ -1,0 +1,35 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3 uid="uid://dlw50lqw7rylw"]
+
+[ext_resource type="Shader" uid="uid://dnqen20wu0ue0" path="res://Shaders/pillar.gdshader" id="1_030fv"]
+
+[sub_resource type="Gradient" id="Gradient_j5oom"]
+offsets = PackedFloat32Array(0, 0.539735)
+colors = PackedColorArray(0.724352, 0.626396, 0.540168, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ir874"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_vqvve"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_j5oom")
+noise = SubResource("FastNoiseLite_ir874")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_37wue"]
+width = 256
+height = 256
+seamless = true
+noise = SubResource("FastNoiseLite_ir874")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_030fv")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
+shader_parameter/point_size = 0.0
+shader_parameter/roughness = 1.0
+shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(0.2, 0.2, 0.2)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)

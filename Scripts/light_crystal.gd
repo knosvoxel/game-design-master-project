@@ -2,6 +2,7 @@ extends Liftable
 class_name LightCrystal
 
 @export var light_laser : Laser
+@export var crystal_ghost : Node3D
 
 var placed_in_area := false
 
@@ -17,6 +18,7 @@ func placed_correctly():
 	placed_in_area = true
 	light_laser.visible = true
 	light_laser.disabled = false
+	crystal_ghost.visible = false
 	
 #func enable_laser():
 	#light_laser.visible = true

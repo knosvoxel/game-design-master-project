@@ -2654,7 +2654,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Environment_Rocks/Fourth_Part/Path3D5"]
-transform = Transform3D(0.436491, -0.0305264, 0.899111, 0.0564744, 0.998303, 0.00647834, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
+transform = Transform3D(0.436492, -0.0305264, 0.899111, 0.0564744, 0.998303, 0.0064783, -0.89786, 0.0479519, 0.437507, 116.784, 6.09865, -42.2463)
 progress = 151.788
 script = ExtResource("43_4u2t4")
 duration_per_loop = 75.0
@@ -2990,7 +2990,7 @@ capsule_height = 10.0
 radius_distribution_curve = SubResource("Curve_syoqf")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501841, 0.974153, -0.219949, 0.825162, -0.0836049, -0.558576, -18.89, 5.92724, 19.9387)
+transform = Transform3D(-0.562557, -0.209534, -0.799702, -0.0501842, 0.974153, -0.219949, 0.825162, -0.083605, -0.558576, -18.89, 5.92724, 19.9387)
 visible = false
 progress = 43.9811
 script = ExtResource("43_4u2t4")

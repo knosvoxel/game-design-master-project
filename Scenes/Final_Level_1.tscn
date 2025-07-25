@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=41 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -25,6 +25,8 @@
 [ext_resource type="PackedScene" uid="uid://bcriikchkmm1x" path="res://Scenes/Mesh Scenes/algae_rough.tscn" id="23_00lg3"]
 [ext_resource type="PackedScene" uid="uid://c8i1ow6umhwlj" path="res://Scenes/Mesh Scenes/pillar_shattered.tscn" id="24_n8gal"]
 [ext_resource type="PackedScene" uid="uid://cu2fd5r0ow4t0" path="res://Scenes/Mesh Scenes/pillar.tscn" id="25_758w3"]
+[ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="26_n8gal"]
+[ext_resource type="Script" uid="uid://bv5jnn4dsn0hq" path="res://Scripts/button.gd" id="27_758w3"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
@@ -103,6 +105,17 @@ shadow_mesh = SubResource("ArrayMesh_1ew83")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_821u0"]
 points = PackedVector3Array(0.59454, 5.77784, 0.532759, -3.0285, 0.065238, -0.466347, -2.13662, 0.0432236, -2.28941, 1.61634, 0.108236, 1.09274, 1.50687, 3.59446, -2.3818, -1.69637, 4.70877, -2.22272, -2.02417, 2.59854, 1.50984, 1.51266, 0.0334999, -2.38786, 1.95522, 3.5926, 0.985415, -2.05272, 0.579138, 1.8182, 0.865136, 5.86357, -1.28511, -0.766786, 5.82938, 0.432006, 2.06915, 0.666365, -0.835422, -2.06718, 0.00290681, 1.19123, 2.03994, 3.591, -0.829171, 0.938874, 3.31567, 1.32922, -2.02598, 3.67559, -2.3541, -2.98284, 0.916383, -0.374369, -1.21196, 5.1895, 0.78586, 1.86978, 0.590441, 1.17066, -0.768971, 5.85269, -1.28097, -2.06912, -0.000749441, -2.41248, 1.04699, 5.22792, -1.83012, 0.853376, 5.83849, 0.434283, 0.947754, 0.699862, 1.42991, 0.596055, 5.59963, 0.716104, -3.07141, 0.0162123, -0.194155, -0.586462, 3.31307, 1.40696, 1.84265, 3.5867, 1.15397, 1.49526, 0.0588137, 1.16327, -2.00011, 3.04494, 1.39318, 2.06958, 0.665974, 0.0801343)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xfct7"]
+albedo_color = Color(0.411765, 0.435294, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u27qc"]
+material = SubResource("StandardMaterial3D_xfct7")
+bottom_radius = 1.0
+height = 0.942
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_04cxj"]
+points = PackedVector3Array(0, -0.471, -1, -0.0980814, -0.471, -0.995301, 0, -0.282618, -0.900157, 0.0978857, -0.471, -0.995301, -0.0882929, -0.282618, -0.89585, -0.195184, -0.471, -0.980814, 0, 0.471, -0.5, 0.0587314, 0.282526, -0.597298, 0.0880971, -0.282618, -0.89585, -0.0589272, 0.282526, -0.597298, 0.194988, -0.471, -0.980814, -0.145262, 0.471, -0.478661, -0.0976899, 0.471, -0.490407, -0.290329, -0.471, -0.957126, -0.0491386, 0.471, -0.497651, 0.0489428, 0.471, -0.497651, 0.0974941, 0.471, -0.490407, 0.145067, 0.471, -0.478661, 0.290133, -0.471, -0.957126, -0.191464, 0.471, -0.46202, -0.382733, -0.471, -0.924041, -0.344558, -0.282618, -0.831637, 0.191269, 0.471, -0.46202, 0.344362, -0.282618, -0.831637, 0.382537, -0.471, -0.924041, -0.235709, 0.471, -0.441073, -0.424432, -0.282618, -0.793853, -0.471417, -0.471, -0.88195, 0.235513, 0.471, -0.441073, 0.424237, -0.282618, -0.793853, 0.471222, -0.471, -0.88195, -0.388998, 0.0941447, -0.582224, -0.2778, 0.471, -0.415818, -0.555599, -0.471, -0.831637, -0.500196, -0.282618, -0.748434, 0.277604, 0.471, -0.415818, 0.388802, 0.0941447, -0.582224, 0.5, -0.282618, -0.748434, 0.555403, -0.471, -0.831637, -0.317345, 0.471, -0.386648, -0.634495, -0.471, -0.773101, 0.31715, 0.471, -0.386648, 0.634299, -0.471, -0.773101, -0.424432, 0.282526, -0.424432, -0.353563, 0.471, -0.353563, -0.707126, -0.471, -0.707126, 0.353367, 0.471, -0.353563, 0.424237, 0.282526, -0.424432, 0.70693, -0.471, -0.707126, -0.386648, 0.471, -0.317345, -0.773101, -0.471, -0.634495, 0.386453, 0.471, -0.317345, 0.772905, -0.471, -0.634495, -0.415818, 0.471, -0.2778, -0.748434, -0.282618, -0.500196, -0.582224, 0.0941447, -0.388998, -0.831637, -0.471, -0.555599, 0.415623, 0.471, -0.2778, 0.582028, 0.0941447, -0.388998, 0.748238, -0.282618, -0.500196, 0.831441, -0.471, -0.555599, -0.441073, 0.471, -0.235709, -0.793853, -0.282618, -0.424432, -0.88195, -0.471, -0.471417, 0.440877, 0.471, -0.235709, 0.793657, -0.282618, -0.424432, 0.881754, -0.471, -0.471417, -0.46202, 0.471, -0.191464, -0.924041, -0.471, -0.382733, -0.831637, -0.282618, -0.344558, 0.461825, 0.471, -0.191464, 0.831441, -0.282618, -0.344558, 0.923845, -0.471, -0.382733, -0.478661, 0.471, -0.145262, -0.957126, -0.471, -0.290329, 0.478465, 0.471, -0.145262, 0.95693, -0.471, -0.290329, -0.980814, -0.471, -0.195184, -0.490407, 0.471, -0.0976899, 0.490211, 0.471, -0.0976899, 0.980619, -0.471, -0.195184, -0.995301, -0.471, -0.0980814, -0.89585, -0.282618, -0.0882929, -0.597298, 0.282526, -0.0589272, -0.497651, 0.471, -0.0491386, 0.497455, 0.471, -0.0491386, 0.597103, 0.282526, -0.0589272, 0.895654, -0.282618, -0.0882929, 0.995106, -0.471, -0.0980814, -1, -0.471, 0, -0.900157, -0.282618, 0, -0.5, 0.471, 0, 0.5, 0.471, 0, 1, -0.471, 0, -0.995301, -0.471, 0.0978857, -0.89585, -0.282618, 0.0880971, -0.597298, 0.282526, 0.0587314, -0.497651, 0.471, 0.0489428, 0.497455, 0.471, 0.0489428, 0.597103, 0.282526, 0.0587314, 0.895654, -0.282618, 0.0880971, 0.995106, -0.471, 0.0978857, -0.980814, -0.471, 0.194988, -0.490407, 0.471, 0.0974941, 0.490211, 0.471, 0.0974941, 0.980619, -0.471, 0.194988, -0.957126, -0.471, 0.290133, -0.478661, 0.471, 0.145067, 0.478465, 0.471, 0.145067, 0.95693, -0.471, 0.290133, -0.924041, -0.471, 0.382537, -0.831637, -0.282618, 0.344362, -0.46202, 0.471, 0.191269, 0.831441, -0.282618, 0.344362, 0.923845, -0.471, 0.382537, 0.461825, 0.471, 0.191269, -0.88195, -0.471, 0.471222, -0.793853, -0.282618, 0.424237, -0.441073, 0.471, 0.235513, 0.793657, -0.282618, 0.424237, 0.881754, -0.471, 0.471222, 0.440877, 0.471, 0.235513, -0.831637, -0.471, 0.555403, -0.748434, -0.282618, 0.5, -0.582224, 0.0941447, 0.388802, -0.415818, 0.471, 0.277604, 0.582028, 0.0941447, 0.388802, 0.748238, -0.282618, 0.5, 0.831441, -0.471, 0.555403, 0.415623, 0.471, 0.277604, -0.773101, -0.471, 0.634299, -0.386648, 0.471, 0.31715, 0.386453, 0.471, 0.31715, 0.772905, -0.471, 0.634299, -0.707126, -0.471, 0.70693, -0.424432, 0.282526, 0.424237, -0.353563, 0.471, 0.353367, 0.353367, 0.471, 0.353367, 0.424237, 0.282526, 0.424237, 0.70693, -0.471, 0.70693, -0.634495, -0.471, 0.772905, -0.317345, 0.471, 0.386453, 0.31715, 0.471, 0.386453, 0.634299, -0.471, 0.772905, -0.555599, -0.471, 0.831441, -0.500196, -0.282618, 0.748238, -0.388998, 0.0941447, 0.582028, -0.2778, 0.471, 0.415623, 0.277604, 0.471, 0.415623, 0.388802, 0.0941447, 0.582028, 0.5, -0.282618, 0.748238, 0.555403, -0.471, 0.831441, -0.471417, -0.471, 0.881754, -0.424432, -0.282618, 0.793657, -0.235709, 0.471, 0.440877, 0.235513, 0.471, 0.440877, 0.424237, -0.282618, 0.793657, 0.471222, -0.471, 0.881754, -0.382733, -0.471, 0.923845, -0.344558, -0.282618, 0.831441, -0.191464, 0.471, 0.461825, 0.191269, 0.471, 0.461825, 0.344362, -0.282618, 0.831441, 0.382537, -0.471, 0.923845, -0.290329, -0.471, 0.95693, -0.145262, 0.471, 0.478465, 0.145067, 0.471, 0.478465, 0.290133, -0.471, 0.95693, -0.195184, -0.471, 0.980619, -0.0976899, 0.471, 0.490211, 0.0974941, 0.471, 0.490211, 0.194988, -0.471, 0.980619, -0.0980814, -0.471, 0.995106, -0.0882929, -0.282618, 0.895654, -0.0589272, 0.282526, 0.597103, -0.0491386, 0.471, 0.497455, 0.0489428, 0.471, 0.497455, 0.0587314, 0.282526, 0.597103, 0.0880971, -0.282618, 0.895654, 0.0978857, -0.471, 0.995106, 0, -0.471, 1, 0, 0.471, 0.5)
 
 [node name="FinalLevel1" type="Node3D"]
 script = ExtResource("1_bo56x")
@@ -492,6 +505,15 @@ transform = Transform3D(-1.79455, -5.44572e-07, -1.566, -2.10633e-08, 7.96566, -
 [node name="rock_combined82" parent="Basic/Second_Part" instance=ExtResource("8_4g5p2")]
 transform = Transform3D(-1.64229, -7.7679e-07, -2.37807, -2.10633e-08, 7.96566, -8.19831e-07, 0.961218, -1.15264e-06, -4.06306, 73.4425, 13.0154, -43.0147)
 
+[node name="rock_2" parent="Basic/Second_Part" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.4179, -0.814947, -1.15981, 0, 2.29326, -1.61137, 1.4175, 1.3901, 1.97835, 78.2792, 26.1265, -136.428)
+
+[node name="rock_combined83" parent="Basic/Second_Part" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-1.87851, -3.08463e-07, -0.751477, -2.10634e-08, 7.96566, -8.19831e-07, 0.303748, -1.3553e-06, -4.64747, -91.2312, -8.31228, 165.656)
+
+[node name="rock_1" parent="Basic/Second_Part" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.68718, 0, -1.25838, 0, 2.51389, 0, 2.02646, 0, 1.0477, -55.5604, 21.312, 159.402)
+
 [node name="Third_Part" type="Node3D" parent="Basic"]
 
 [node name="rock_combined83" parent="Basic/Third_Part" instance=ExtResource("8_4g5p2")]
@@ -586,6 +608,7 @@ transform = Transform3D(-1.89802, 1.14988e-08, 0.3375, -2.10633e-08, 7.96566, -8
 
 [node name="WaterStream" parent="." instance=ExtResource("11_1ew83")]
 transform = Transform3D(-0.999241, 0, 0.0389633, 0, 1, 0, -0.0389633, 0, -0.999241, 42.0562, 12.371, 17.1792)
+velocity_bonus = 400.0
 
 [node name="CollisionShape3D" parent="WaterStream" index="0"]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
@@ -612,31 +635,43 @@ transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 
 top_level = true
 
 [node name="KeyFragment2" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40.8081, 11.3705, -112.946)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4443, 10.8901, -112.507)
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
 [node name="Camera3D" type="Camera3D" parent="KeyFragment2"]
-transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 44.4962, 12.2725, -111.014)
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 47.0993, 12.1427, -110.206)
 top_level = true
 
 [node name="KeyFragment3" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.327061, 7.81243, 179.934)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.21485, 11.1349, 176.163)
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
 [node name="Camera3D" type="Camera3D" parent="KeyFragment3"]
-transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 5.65, 10.1852, 183.861)
+transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 12.1838, 12.2475, 179.707)
 top_level = true
 
+[node name="rock_2" parent="KeyFragment3" instance=ExtResource("16_17xj2")]
+transform = Transform3D(1.18966, 0, 0, 0, 2.93796, 0, 0, 0, 1.18966, -6.33407, -8.10233, -32.138)
+
+[node name="rock_1" parent="KeyFragment3" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.23935, 0, 0, 0, 1.71819, -0.670008, 0, 1.02559, 1.12248, -6.99418, -9.1559, -39.8456)
+
+[node name="rock_combined" parent="KeyFragment3" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-1.27358, 0, 0.218319, 0, 1.48347, 0, -0.231495, 0, -1.20109, -2.22404, -7.51996, -32.3912)
+
 [node name="KeyFragment4" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -75.9194, 7.81243, 92.9632)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0249, 11.0123, 96.4831)
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
 [node name="Camera3D" type="Camera3D" parent="KeyFragment4"]
-transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, -70.3, 10.1852, 96.0876)
+transform = Transform3D(-0.979519, 0, 0.201351, 0, 1, 0, -0.201351, 0, -0.979519, -77.7407, 11.483, 91.804)
 top_level = true
+
+[node name="rock_combined" parent="KeyFragment4" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.341632, 0.0996171, 2.7558, -0.412472, 2.7829, 0, -1.95444, -0.569899, 0.481707, 16.6541, -9.88331, -27.0262)
 
 [node name="KeyFragment5" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.6069, 53.8864, 16.303)
@@ -729,439 +764,1161 @@ transform = Transform3D(-0.980196, -1.88039, -2.30284, 2.33192, -1.99038, 0.6326
 
 [node name="Second_Area" type="Node3D" parent="."]
 
-[node name="pillar_shattered" parent="Second_Area" instance=ExtResource("24_n8gal")]
+[node name="Left" type="Node3D" parent="Second_Area"]
+
+[node name="pillar_shattered" parent="Second_Area/Left" instance=ExtResource("24_n8gal")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.111, 3.94507, -65.0789)
 
-[node name="pillar" parent="Second_Area" instance=ExtResource("25_758w3")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 40.4915, 3.1925, -112.652)
+[node name="pillar" parent="Second_Area/Left" instance=ExtResource("25_758w3")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 43.4376, 3.1925, -112.533)
 
-[node name="Flora" type="Node3D" parent="Second_Area"]
+[node name="Flora" type="Node3D" parent="Second_Area/Left"]
 
-[node name="algae_smooth" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 33.1559, 3.05764, -116.196)
 
-[node name="algae_smooth2" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth2" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.441735, 0, 1.95061, 0, 2, 0, -1.95061, 0, 0.441735, 45.0889, 2.52711, -119.502)
 
-[node name="algae_smooth3" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth3" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.21943, 0, -1.58524, 0, 2, 0, 1.58524, 0, -1.21943, 51.0815, 2.5271, -127.349)
 
-[node name="algae_smooth4" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth4" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.40306, 0, -1.42528, 0, 2, 0, 1.42528, 0, 1.40306, 65.0236, 2.5271, -126.622)
 
-[node name="algae_smooth5" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth5" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.55581, 0, -1.25677, 0, 2, 0, 1.25677, 0, 1.55581, 33.36, 2.52711, -104.237)
 
-[node name="algae_smooth6" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth6" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.74921, 0, -0.96968, 0, 2, 0, 0.96968, 0, -1.74921, 46.386, 1.55697, -103.254)
 
-[node name="algae_smooth7" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth7" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.03381, 0, -1.71208, 0, 2, 0, 1.71208, 0, -1.03381, 58.464, 3.21165, -106.842)
 
-[node name="algae_smooth8" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth8" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.68661, 0, -1.07486, 0, 2, 0, 1.07486, 0, -1.68661, 70.4328, 3.21165, -114.745)
 
-[node name="algae_smooth9" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth9" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.04287, 0, -1.07815, 0, 1.5, 0, 1.07815, 0, -1.04287, 63.2043, 3.21165, -117.126)
 
-[node name="algae_smooth10" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth10" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.48016, 0, -0.243181, 0, 1.5, 0, 0.243181, 0, -1.48016, 63.4422, 3.30228, -110.794)
 
-[node name="algae_smooth11" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth11" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.48016, 0, -0.243181, 0, 1.5, 0, 0.243181, 0, -1.48016, 38.8137, 3.30228, -117.65)
 
-[node name="algae_smooth12" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth12" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.48016, 0, -0.243181, 0, 1.5, 0, 0.243181, 0, -1.48016, 34.0656, 3.30228, -110.435)
 
-[node name="algae_smooth13" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
-transform = Transform3D(-1.48016, 0, -0.243181, 0, 1.5, 0, 0.243181, 0, -1.48016, 38.8929, 3.30228, -108.478)
-
-[node name="algae_smooth14" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth14" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.23875, 0, 0.845873, 0, 1.5, 0, -0.845873, 0, -1.23875, 39.7872, 3.30228, -102.589)
 
-[node name="algae_smooth15" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth15" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.49682, 0, -0.0975559, 0, 1.5, 0, 0.0975559, 0, -1.49682, 53.304, 3.30228, -105.481)
 
-[node name="algae_smooth16" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth16" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.14697, 0, -0.0736958, 0, 2.04273, 0, 0.0747542, 0, -1.13073, 47.3177, 3.30228, -101.86)
 
-[node name="algae_smooth17" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth17" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.19874, 0, -0.901677, 0, 1.5, 0, 0.901677, 0, -1.19874, 41.7083, 3.30228, -123.516)
 
-[node name="algae_smooth18" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
-transform = Transform3D(-1.19874, 0, -0.901677, 0, 1.5, 0, 0.901677, 0, -1.19874, 41.4648, 3.30228, -106.726)
-
-[node name="algae_smooth19" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
-transform = Transform3D(-0.40222, 0, -1.44507, 0, 1.5, 0, 1.44507, 0, -0.40222, 48.4218, 3.30228, -109.418)
-
-[node name="algae_smooth20" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth20" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.46116, 0, 1.42735, 0, 1.5, 0, -1.42735, 0, -0.46116, 53.6806, 3.30228, -110.283)
 
-[node name="algae_smooth21" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth21" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.46116, 0, 1.42735, 0, 1.5, 0, -1.42735, 0, -0.46116, 49.9105, 3.30228, -122.14)
 
-[node name="algae_smooth22" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth22" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.26729, 0, 0.80248, 0, 1.5, 0, -0.80248, 0, -1.26729, 45.6359, 3.30228, -126.831)
 
-[node name="algae_smooth23" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth23" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.26729, 0, 0.80248, 0, 1.5, 0, -0.80248, 0, -1.26729, 56.9329, 3.30228, -113.182)
 
-[node name="algae_smooth24" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth24" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.26729, 0, 0.80248, 0, 1.5, 0, -0.80248, 0, -1.26729, 59.0208, 3.30228, -119.037)
 
-[node name="algae_smooth25" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth25" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.37612, 0, -0.596899, 0, 1.5, 0, 0.596899, 0, -1.37612, 57.2379, 3.30228, -127.219)
 
-[node name="algae_smooth26" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth26" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.37612, 0, -0.596899, 0, 1.5, 0, 0.596899, 0, -1.37612, 62.6948, 3.30228, -129.293)
 
-[node name="algae_smooth27" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth27" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.0597007, 0, -1.49881, 0, 1.5, 0, 1.49881, 0, -0.0597007, 69.7657, 3.21165, -126.455)
 
-[node name="algae_smooth28" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth28" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.0597007, 0, -1.49881, 0, 1.5, 0, 1.49881, 0, -0.0597007, 65.984, 3.21165, -116.053)
 
-[node name="algae_smooth29" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth29" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.0597007, 0, -1.49881, 0, 1.5, 0, 1.49881, 0, -0.0597007, 73.6328, 3.21165, -125.761)
 
-[node name="algae_smooth30" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth30" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.68661, 0, -1.07486, 0, 2, 0, 1.07486, 0, -1.68661, 74.4255, 3.21165, -122.735)
 
-[node name="algae_rough" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 40.9691, 3.88466, -98.0148)
 
-[node name="algae_rough2" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough2" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.404453, 0, 0.631599, 0, 0.75, 0, -0.631599, 0, 0.404453, 35.8034, 3.88466, -99.2411)
 
-[node name="algae_rough3" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough3" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.404453, 0, 0.631599, 0, 0.75, 0, -0.631599, 0, 0.404453, 49.3353, 3.28086, -99.7082)
 
-[node name="algae_rough4" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough4" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(-0.153154, 0, 0.734196, 0, 0.75, 0, -0.734196, 0, -0.153154, 53.7335, 2.68478, -103.742)
 
-[node name="algae_smooth31" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth31" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2.22204, 0, 1.14565, 0, 2.5, 0, -1.14565, 0, 2.22204, 32.0103, 3.32768, -103.745)
 
-[node name="algae_smooth32" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth32" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2.22204, 0, 1.14565, 0, 3.20908, 0, -1.14565, 0, 2.22204, 50.2609, 3.32768, -127.465)
 
-[node name="algae_smooth33" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
-transform = Transform3D(2.22204, 0, 1.14565, 0, 3.20908, 0, -1.14565, 0, 2.22204, 49.7346, 3.32768, -109.479)
-
-[node name="algae_smooth34" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth34" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2.22204, 0, 1.14565, 0, 2.5, 0, -1.14565, 0, 2.22204, 62.868, 3.32768, -108.749)
 
-[node name="algae_smooth35" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth35" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2.22204, 0, 1.14565, 0, 2.5, 0, -1.14565, 0, 2.22204, 81.4373, 3.32768, -118.585)
 
-[node name="algae_smooth36" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth36" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(2.22204, 0, 1.14565, 0, 3.20908, 0, -1.14565, 0, 2.22204, -17.8299, 3.32768, -55.4749)
 
-[node name="algae_smooth37" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth37" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.313862, 0, 2.75061, 0, 3.85255, 0, -3.02016, 0, 0.285849, -24.8554, 3.32768, -54.4874)
 
-[node name="algae_smooth38" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth38" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.48849, 0, 2.00858, 0, 3.20908, 0, -2.00858, 0, -1.48849, -21.9201, 3.32768, -60.6019)
 
-[node name="algae_smooth39" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth39" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.435435, 0, -1.95202, 0, 2, 0, 1.95202, 0, -0.435435, 79.2745, 3.05764, -112.004)
 
-[node name="algae_smooth40" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth40" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.80764, 0, -0.85582, 0, 2, 0, 0.85582, 0, 1.80764, 79.9038, 2.52711, -99.6369)
 
-[node name="algae_smooth41" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth41" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.28172, 0, 1.53532, 0, 2, 0, -1.53532, 0, -1.28172, 86.2576, 2.5271, -92.0797)
 
-[node name="algae_smooth42" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth42" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.69656, 0, -1.0591, 0, 2, 0, 1.0591, 0, -1.69656, 82.5127, 2.5271, -78.6303)
 
-[node name="algae_smooth43" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth43" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.56535, 0, -1.24487, 0, 2, 0, 1.24487, 0, -1.56535, 67.5583, 2.52711, -114.408)
 
-[node name="algae_smooth44" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth44" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.565587, 0, 1.91836, 0, 2, 0, -1.91836, 0, -0.565587, 63.763, 1.55697, -101.908)
 
-[node name="algae_smooth45" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth45" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.44593, 0, 1.38177, 0, 2, 0, -1.38177, 0, -1.44593, 64.6348, 3.21165, -89.3391)
 
-[node name="algae_smooth46" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth46" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.681875, 0, 1.88017, 0, 2, 0, -1.88017, 0, -0.681875, 69.7431, 3.21165, -75.9366)
 
-[node name="algae_smooth47" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth47" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.82524, 0, 1.25259, 0, 1.5, 0, -1.25259, 0, -0.82524, 73.6406, 3.21165, -82.4734)
 
-[node name="algae_smooth48" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth48" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0849085, 0, 1.49759, 0, 1.5, 0, -1.49759, 0, 0.0849085, 67.4086, 3.30228, -83.6198)
 
-[node name="algae_smooth49" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth49" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0849085, 0, 1.49759, 0, 1.5, 0, -1.49759, 0, 0.0849085, 79.4616, 3.30228, -106.165)
 
-[node name="algae_smooth50" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth50" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0849085, 0, 1.49759, 0, 1.5, 0, -1.49759, 0, 0.0849085, 73.4537, 3.30228, -112.37)
 
-[node name="algae_smooth51" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth51" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0849085, 0, 1.49759, 0, 1.5, 0, -1.49759, 0, 0.0849085, 70.493, 3.30228, -108.084)
 
-[node name="algae_smooth52" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth52" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.09528, 0, 1.02487, 0, 1.5, 0, -1.02487, 0, 1.09528, 64.5506, 3.30228, -108.494)
 
-[node name="algae_smooth53" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth53" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.230669, 0, 1.48216, 0, 1.5, 0, -1.48216, 0, 0.230669, 64.4303, 3.30228, -94.6715)
 
-[node name="algae_smooth54" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth54" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.176755, 0, 1.11965, 0, 2.04273, 0, -1.13573, 0, 0.174252, 62.1995, 3.30228, -101.303)
 
-[node name="algae_smooth55" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth55" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.619061, 0, 1.3663, 0, 1.5, 0, -1.3663, 0, -0.619061, 84.557, 3.30228, -102.063)
 
-[node name="algae_smooth56" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth56" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.619061, 0, 1.3663, 0, 1.5, 0, -1.3663, 0, -0.619061, 68.2226, 3.30228, -105.956)
 
-[node name="algae_smooth57" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth57" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.32283, 0, 0.707187, 0, 1.5, 0, -0.707187, 0, -1.32283, 69.3361, 3.30228, -98.5794)
 
-[node name="algae_smooth58" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth58" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.49351, 0, 0.139338, 0, 1.5, 0, -0.139338, 0, 1.49351, 69.0345, 3.30228, -93.2586)
 
-[node name="algae_smooth59" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth59" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.49351, 0, 0.139338, 0, 1.5, 0, -0.139338, 0, 1.49351, 81.4283, 3.30228, -94.3568)
 
-[node name="algae_smooth60" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth60" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.05914, 0, 1.06218, 0, 1.5, 0, -1.06218, 0, 1.05914, 86.9376, 3.30228, -97.5074)
 
-[node name="algae_smooth61" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth61" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.05914, 0, 1.06218, 0, 1.5, 0, -1.06218, 0, 1.05914, 71.1566, 3.30228, -89.453)
 
-[node name="algae_smooth62" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth62" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.05914, 0, 1.06218, 0, 1.5, 0, -1.06218, 0, 1.05914, 76.4167, 3.30228, -86.1404)
 
-[node name="algae_smooth63" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth63" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.282975, 0, 1.47307, 0, 1.5, 0, -1.47307, 0, -0.282975, 84.7899, 3.30228, -86.0994)
 
-[node name="algae_smooth64" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth64" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.282975, 0, 1.47307, 0, 1.5, 0, -1.47307, 0, -0.282975, 85.6264, 3.30228, -80.3218)
 
-[node name="algae_smooth65" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth65" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.44986, 0, 0.384586, 0, 1.5, 0, -0.384586, 0, -1.44986, 81.3167, 3.21165, -74.0384)
 
-[node name="algae_smooth66" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth66" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.44986, 0, 0.384586, 0, 1.5, 0, -0.384586, 0, -1.44986, 71.9882, 3.21165, -79.9939)
 
-[node name="algae_smooth67" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth67" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.44986, 0, 0.384586, 0, 1.5, 0, -0.384586, 0, -1.44986, 79.7979, 3.21165, -70.415)
 
-[node name="algae_smooth68" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth68" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.681875, 0, 1.88017, 0, 2, 0, -1.88017, 0, -0.681875, 76.6719, 3.21165, -70.3002)
 
-[node name="algae_rough5" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough5" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(-0.163288, 0, -0.732009, 0, 0.75, 0, 0.732009, 0, -0.163288, 59.8285, 3.88466, -108.336)
 
-[node name="algae_rough6" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough6" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.528392, 0, -0.532261, 0, 0.75, 0, 0.532261, 0, 0.528392, 62.1501, 3.88466, -113.111)
 
-[node name="algae_rough7" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough7" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.528392, 0, -0.532261, 0, 0.75, 0, 0.532261, 0, 0.528392, 59.6599, 3.28086, -99.802)
 
-[node name="algae_rough8" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough8" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.749928, 0, -0.0103669, 0, 0.75, 0, 0.0103669, 0, 0.749928, 62.6392, 2.68478, -94.631)
 
-[node name="algae_smooth69" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth69" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.634395, 0, -2.41817, 0, 2.5, 0, 2.41817, 0, 0.634395, 67.3713, 3.32768, -115.833)
 
-[node name="algae_smooth70" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth70" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.634395, 0, -2.41817, 0, 3.20908, 0, 2.41817, 0, 0.634395, 86.5493, 3.32768, -92.8554)
 
-[node name="algae_smooth71" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth71" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.634395, 0, -2.41817, 0, 3.20908, 0, 2.41817, 0, 0.634395, 69.1092, 3.32768, -97.285)
 
-[node name="algae_smooth72" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth72" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.634395, 0, -2.41817, 0, 2.5, 0, 2.41817, 0, 0.634395, 65.5377, 3.32768, -84.6255)
 
-[node name="algae_smooth73" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth73" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.634395, 0, -2.41817, 0, 2.5, 0, 2.41817, 0, 0.634395, 71.0943, 3.32768, -64.3603)
 
-[node name="algae_smooth76" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth76" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.96259, 0, -0.38501, 0, 2, 0, 0.38501, 0, -1.96259, 68.1106, 3.05765, -60.8019)
 
-[node name="algae_smooth77" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth77" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.0579716, 0, -1.99916, 0, 2, 0, 1.99916, 0, -0.0579716, 57.0374, 2.52711, -55.26)
 
-[node name="algae_smooth78" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth78" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.891458, 0, 1.79034, 0, 2, 0, -1.79034, 0, 0.891458, 52.6674, 2.52711, -46.4064)
 
-[node name="algae_smooth79" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth79" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.65119, 0, 1.12852, 0, 2, 0, -1.12852, 0, -1.65119, 38.8462, 2.52711, -44.4357)
 
-[node name="algae_smooth80" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth80" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.76864, 0, 0.933761, 0, 2, 0, -0.933761, 0, -1.76864, 65.6083, 2.52711, -72.4975)
 
-[node name="algae_smooth81" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth81" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.52982, 0, 1.28827, 0, 2, 0, -1.28827, 0, 1.52982, 52.6367, 1.55697, -70.9546)
 
-[node name="algae_smooth82" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth82" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.684893, 0, 1.87908, 0, 2, 0, -1.87908, 0, 0.684893, 41.4752, 3.21165, -65.1091)
 
-[node name="algae_smooth83" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth83" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.44815, 0, 1.37944, 0, 2, 0, -1.37944, 0, 1.44815, 31.2517, 3.21165, -55.0492)
 
-[node name="algae_smooth84" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth84" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.815817, 0, 1.25875, 0, 1.5, 0, -1.25875, 0, 0.815817, 38.8034, 3.21165, -54.1043)
 
-[node name="algae_smooth85" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth85" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.40566, 0, 0.52357, 0, 1.5, 0, -0.52357, 0, 1.40566, 37.3509, 3.30228, -60.2722)
 
-[node name="algae_smooth86" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth86" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.40566, 0, 0.52357, 0, 1.5, 0, -0.52357, 0, 1.40566, 62.8386, 3.30228, -58.2862)
 
-[node name="algae_smooth87" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth87" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.40566, 0, 0.52357, 0, 1.5, 0, -0.52357, 0, 1.40566, 66.109, 3.30228, -66.28)
 
-[node name="algae_smooth88" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth88" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.40566, 0, 0.52357, 0, 1.5, 0, -0.52357, 0, 1.40566, 60.9953, 3.30228, -67.2707)
 
-[node name="algae_smooth89" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth89" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.37841, 0, -0.591587, 0, 1.5, 0, 0.591587, 0, 1.37841, 58.984, 3.30228, -72.8774)
 
-[node name="algae_smooth90" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth90" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.45005, 0, 0.383877, 0, 1.5, 0, -0.383877, 0, 1.45005, 46.2767, 3.30228, -67.4375)
 
-[node name="algae_smooth91" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth91" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.11113, 0, 0.289989, 0, 2.04273, 0, -0.294154, 0, 1.0954, 51.454, 3.30228, -72.1432)
 
-[node name="algae_smooth92" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth92" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.00274, 0, 1.11558, 0, 1.5, 0, -1.11558, 0, 1.00274, 61.1273, 3.30228, -51.9723)
 
-[node name="algae_smooth93" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth93" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.00274, 0, 1.11558, 0, 1.5, 0, -1.11558, 0, 1.00274, 58.1341, 3.30228, -68.4953)
 
-[node name="algae_smooth94" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth94" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.116514, 0, 1.49547, 0, 1.5, 0, -1.49547, 0, 0.116514, 51.8256, 3.30228, -64.5137)
 
-[node name="algae_smooth95" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth95" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.727306, 0, -1.31188, 0, 1.5, 0, 1.31188, 0, 0.727306, 46.8315, 3.30228, -62.6534)
 
-[node name="algae_smooth96" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth96" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.727306, 0, -1.31188, 0, 1.5, 0, 1.31188, 0, 0.727306, 52.8137, 3.30228, -51.7436)
 
-[node name="algae_smooth97" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth97" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.39807, 0, -0.54351, 0, 1.5, 0, 0.54351, 0, 1.39807, 57.9114, 3.30228, -47.9631)
 
-[node name="algae_smooth98" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth98" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.39807, 0, -0.54351, 0, 1.5, 0, 0.54351, 0, 1.39807, 44.1983, 3.30228, -59.1819)
 
-[node name="algae_smooth99" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth99" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.39807, 0, -0.54351, 0, 1.5, 0, 0.54351, 0, 1.39807, 43.2765, 3.30228, -53.0343)
 
-[node name="algae_smooth100" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth100" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.23548, 0, 0.850645, 0, 1.5, 0, -0.850645, 0, 1.23548, 46.601, 3.30228, -45.3493)
 
-[node name="algae_smooth101" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth101" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.23548, 0, 0.850645, 0, 1.5, 0, -0.850645, 0, 1.23548, 41.6455, 3.30228, -42.2633)
 
-[node name="algae_smooth102" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth102" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.229944, 0, 1.48227, 0, 1.5, 0, -1.48227, 0, -0.229944, 34.1605, 3.21165, -43.6873)
 
-[node name="algae_smooth103" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth103" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.229944, 0, 1.48227, 0, 1.5, 0, -1.48227, 0, -0.229944, 35.8691, 3.21165, -54.6221)
 
-[node name="algae_smooth104" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth104" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.229944, 0, 1.48227, 0, 1.5, 0, -1.48227, 0, -0.229944, 30.2321, 3.21165, -43.6235)
 
-[node name="algae_smooth105" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth105" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.44815, 0, 1.37944, 0, 2, 0, -1.37944, 0, 1.44815, 28.8718, 3.21165, -46.4403)
 
-[node name="algae_rough9" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough9" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(-0.735972, 0, -0.144379, 0, 0.75, 0, 0.144379, 0, -0.735972, 56.9436, 3.88466, -77.1388)
 
-[node name="algae_rough10" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough10" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(-0.275302, 0, -0.697645, 0, 0.75, 0, 0.697645, 0, -0.275302, 62.2488, 3.88466, -76.9299)
 
-[node name="algae_rough11" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough11" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(-0.275302, 0, -0.697645, 0, 0.75, 0, 0.697645, 0, -0.275302, 49.06, 3.28087, -73.8665)
 
-[node name="algae_rough12" parent="Second_Area/Flora" instance=ExtResource("23_00lg3")]
+[node name="algae_rough12" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
 transform = Transform3D(0.291626, 0, -0.69098, 0, 0.75, 0, 0.69098, 0, 0.291626, 45.5204, 2.68478, -69.0616)
 
-[node name="algae_smooth106" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth106" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.95994, 0, -1.55198, 0, 2.5, 0, 1.55198, 0, -1.95994, 66.8379, 3.32769, -73.2409)
 
-[node name="algae_smooth107" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth107" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.95994, 0, -1.55198, 0, 3.20908, 0, 1.55198, 0, -1.95994, 53.4949, 3.32769, -46.4507)
 
-[node name="algae_smooth108" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth108" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.95994, 0, -1.55198, 0, 3.20908, 0, 1.55198, 0, -1.95994, 50.549, 3.32769, -64.2018)
 
-[node name="algae_smooth109" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth109" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.95994, 0, -1.55198, 0, 2.5, 0, 1.55198, 0, -1.95994, 37.5207, 3.32769, -62.3895)
 
-[node name="algae_smooth110" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth110" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-1.95994, 0, -1.55198, 0, 2.5, 0, 1.55198, 0, -1.95994, 22.154, 3.32769, -45.6941)
 
-[node name="algae_smooth111" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth111" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.1437, 0, -0.970544, 0, 1.5, 0, 0.970544, 0, 1.1437, 60.3301, 3.30228, -81.9879)
 
-[node name="algae_smooth112" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth112" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.1437, 0, -0.970544, 0, 1.5, 0, 0.970544, 0, 1.1437, 58.6956, 3.30228, -86.9336)
 
-[node name="algae_smooth113" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth113" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.157444, 0, -1.49171, 0, 1.5, 0, 1.49171, 0, 0.157444, 62.6044, 3.30228, -91.4282)
 
-[node name="algae_smooth114" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth114" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.04351, 0, -1.07754, 0, 1.5, 0, 1.07754, 0, 1.04351, 51.6487, 3.30228, -99.8566)
 
-[node name="algae_smooth115" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth115" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.799612, 0, -0.813993, 0, 2.04273, 0, 0.825683, 0, 0.788291, 58.2841, 3.30228, -97.6391)
 
-[node name="algae_smooth116" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth116" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.1437, 0, -0.970544, 0, 1.5, 0, 0.970544, 0, 1.1437, 58.4251, 3.30228, -77.1322)
 
-[node name="algae_smooth117" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth117" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.1437, 0, -0.970544, 0, 1.5, 0, 0.970544, 0, 1.1437, 56.7906, 3.30228, -82.0779)
 
-[node name="algae_smooth118" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth118" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.157444, 0, -1.49171, 0, 1.5, 0, 1.49171, 0, 0.157444, 60.6994, 3.30228, -86.5725)
 
-[node name="algae_smooth119" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth119" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.04351, 0, -1.07754, 0, 1.5, 0, 1.07754, 0, 1.04351, 49.7437, 3.30228, -95.0009)
 
-[node name="algae_smooth120" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth120" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.799612, 0, -0.813993, 0, 2.04273, 0, 0.825683, 0, 0.788291, 56.3791, 3.30228, -92.7834)
 
-[node name="algae_smooth121" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth121" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.193739, 0, -1.48744, 0, 1.5, 0, 1.48744, 0, 0.193739, 44.4481, 3.30228, -74.6254)
 
-[node name="algae_smooth122" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth122" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.193739, 0, -1.48744, 0, 1.5, 0, 1.48744, 0, 0.193739, 46.5645, 3.30228, -79.3849)
 
-[node name="algae_smooth123" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth123" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(-0.886669, 0, -1.20988, 0, 1.5, 0, 1.20988, 0, -0.886669, 52.48, 3.30228, -80.0825)
 
-[node name="algae_smooth124" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth124" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0476395, 0, -1.49924, 0, 1.5, 0, 1.49924, 0, 0.0476395, 50.0399, 3.30228, -93.6881)
 
-[node name="algae_smooth125" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth125" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.0365046, 0, -1.13256, 0, 2.04273, 0, 1.14883, 0, 0.035988, 53.4595, 3.30228, -87.5846)
 
-[node name="algae_smooth126" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth126" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 47.1934, 3.88466, -86.2132)
 
-[node name="algae_smooth127" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
+[node name="algae_smooth127" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.927806, 0, 0.837661, 0, 1.25, 0, -0.837661, 0, 0.927806, 44.1124, 3.88466, -94.9161)
 
-[node name="rock_2" parent="." instance=ExtResource("16_17xj2")]
+[node name="algae_smooth129" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.32675, 0, 1.49657, 0, 2, 0, -1.49657, 0, -1.32675, 11.8248, 2.5271, -14.7377)
+
+[node name="algae_smooth131" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.79744, 0, 0.877055, 0, 2, 0, -0.877055, 0, 1.79744, 31.6567, 1.55697, -37.1011)
+
+[node name="algae_smooth132" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.12177, 0, 1.65578, 0, 2, 0, -1.65578, 0, 1.12177, 19.4079, 3.21165, -34.1484)
+
+[node name="algae_smooth133" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.74041, 0, 0.98536, 0, 2, 0, -0.98536, 0, 1.74041, 7.04288, 3.21165, -26.8809)
+
+[node name="algae_smooth134" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.09772, 0, 1.02225, 0, 1.5, 0, -1.02225, 0, 1.09772, 14.1372, 3.21165, -24.1258)
+
+[node name="algae_smooth135" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.49084, 0, 0.16559, 0, 1.5, 0, -0.16559, 0, 1.49084, 14.2302, 3.30228, -30.4616)
+
+[node name="algae_smooth139" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.19291, 0, -0.909378, 0, 1.5, 0, 0.909378, 0, 1.19291, 38.2812, 3.30228, -37.4207)
+
+[node name="algae_smooth140" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.49987, 0, 0.0192941, 0, 1.5, 0, -0.0192941, 0, 1.49987, 24.6319, 3.30228, -35.2382)
+
+[node name="algae_smooth141" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.14931, 0, 0.0145751, 0, 2.04273, 0, -0.0147844, 0, 1.13304, 30.799, 3.30228, -38.5418)
+
+[node name="algae_smooth145" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.386029, 0, -1.44948, 0, 1.5, 0, 1.44948, 0, 0.386029, 24.0051, 3.30228, -30.4624)
+
+[node name="algae_smooth148" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.22368, 0, -0.867534, 0, 1.5, 0, 0.867534, 0, 1.22368, 20.606, 3.30228, -27.7371)
+
+[node name="algae_smooth149" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.22368, 0, -0.867534, 0, 1.5, 0, 0.867534, 0, 1.22368, 18.2153, 3.30228, -21.9991)
+
+[node name="algae_smooth150" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.4054, 0, 0.524257, 0, 1.5, 0, -0.524257, 0, 1.4054, 19.5687, 3.30228, -13.7352)
+
+[node name="algae_smooth151" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.4054, 0, 0.524257, 0, 1.5, 0, -0.524257, 0, 1.4054, 14.011, 3.30228, -11.9488)
+
+[node name="algae_smooth152" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.137852, 0, 1.49365, 0, 1.5, 0, -1.49365, 0, 0.137852, 7.09785, 3.21165, -15.152)
+
+[node name="algae_smooth153" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.137852, 0, 1.49365, 0, 1.5, 0, -1.49365, 0, 0.137852, 11.4173, 3.21165, -25.3425)
+
+[node name="algae_smooth154" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.137852, 0, 1.49365, 0, 1.5, 0, -1.49365, 0, 0.137852, 3.27225, 3.21165, -16.0469)
+
+[node name="algae_smooth155" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.74041, 0, 0.98536, 0, 2, 0, -0.98536, 0, 1.74041, 2.63858, 3.21165, -19.1102)
+
+[node name="algae_rough13" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.748978, 0, 0.0391474, 0, 0.75, 0, -0.0391474, 0, -0.748978, 37.3397, 3.88466, -42.0504)
+
+[node name="algae_rough14" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.436869, 0, -0.609627, 0, 0.75, 0, 0.609627, 0, -0.436869, 42.4343, 3.88466, -40.5561)
+
+[node name="algae_rough15" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.436869, 0, -0.609627, 0, 0.75, 0, 0.609627, 0, -0.436869, 28.8965, 3.28086, -40.796)
+
+[node name="algae_rough16" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(0.114623, 0, -0.741189, 0, 0.75, 0, 0.741189, 0, 0.114623, 24.2937, 2.68478, -36.9973)
+
+[node name="algae_smooth159" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-2.27881, 0, -1.02811, 0, 2.5, 0, 1.02811, 0, -2.27881, 14.9103, 3.32768, -32.4739)
+
+[node name="algae_smooth160" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-2.27881, 0, -1.02811, 0, 2.5, 0, 1.02811, 0, -2.27881, -4.14705, 3.32768, -23.6205)
+
+[node name="algae_smooth161" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-2.27881, 0, -1.02811, 0, 3.20908, 0, 1.02811, 0, -2.27881, 98.279, 3.32768, -81.4632)
+
+[node name="algae_smooth162" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.471076, 0, -2.73194, 0, 3.85255, 0, 2.99966, 0, -0.429032, 105.346, 3.32768, -82.0826)
+
+[node name="algae_smooth163" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.38162, 0, -2.08354, 0, 3.20908, 0, 2.08354, 0, 1.38162, 102.096, 3.32768, -76.1297)
+
+[node name="algae_smooth164" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.53673, 0, 1.92663, 0, 2, 0, -1.92663, 0, 0.53673, -1.64369, 3.05764, -30.0797)
+
+[node name="algae_smooth165" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.76051, 0, 0.949006, 0, 2, 0, -0.949006, 0, -1.76051, -1.62662, 2.52711, -42.4628)
+
+[node name="algae_smooth166" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.19983, 0, -1.60013, 0, 2, 0, 1.60013, 0, 1.19983, -7.57729, 2.5271, -50.3413)
+
+[node name="algae_smooth167" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.74953, 0, 0.969102, 0, 2, 0, -0.969102, 0, 1.74953, -3.13549, 2.5271, -63.5769)
+
+[node name="algae_smooth168" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.62819, 0, 1.16147, 0, 2, 0, -1.16147, 0, 1.62819, 9.93106, 2.52711, -27.0674)
+
+[node name="algae_smooth169" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.464684, 0, -1.94527, 0, 2, 0, 1.94527, 0, 0.464684, 14.3736, 1.55697, -39.3523)
+
+[node name="algae_smooth170" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.37184, 0, -1.45536, 0, 2, 0, 1.45536, 0, 1.37184, 14.1591, 3.21165, -51.9495)
+
+[node name="algae_smooth171" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.582807, 0, -1.9132, 0, 2, 0, 1.9132, 0, 0.582807, 9.75731, 3.21165, -65.6004)
+
+[node name="algae_smooth172" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.758734, 0, -1.29396, 0, 1.5, 0, 1.29396, 0, 0.758734, 5.52392, 3.21165, -59.2759)
+
+[node name="algae_smooth173" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.162962, 0, -1.49112, 0, 1.5, 0, 1.49112, 0, -0.162962, 11.6876, 3.30228, -57.8058)
+
+[node name="algae_smooth174" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.162962, 0, -1.49112, 0, 1.5, 0, 1.49112, 0, -0.162962, -1.52576, 3.30228, -35.9205)
+
+[node name="algae_smooth175" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.162962, 0, -1.49112, 0, 1.5, 0, 1.49112, 0, -0.162962, 4.15007, 3.30228, -29.4103)
+
+[node name="algae_smooth176" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.162962, 0, -1.49112, 0, 1.5, 0, 1.49112, 0, -0.162962, 7.33045, 3.30228, -33.536)
+
+[node name="algae_smooth177" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.14728, 0, -0.966303, 0, 1.5, 0, 0.966303, 0, -1.14728, 13.2434, 3.30228, -32.8163)
+
+[node name="algae_smooth178" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.307718, 0, -1.4681, 0, 1.5, 0, 1.4681, 0, -0.307718, 14.085, 3.30228, -46.6137)
+
+[node name="algae_smooth179" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.235795, 0, -1.10903, 0, 2.04273, 0, 1.12496, 0, -0.232456, 15.9666, 3.30228, -39.8748)
+
+[node name="algae_smooth180" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.546901, 0, -1.39675, 0, 1.5, 0, 1.39675, 0, 0.546901, -6.4001, 3.30228, -40.2828)
+
+[node name="algae_smooth181" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.546901, 0, -1.39675, 0, 1.5, 0, 1.39675, 0, 0.546901, 9.70882, 3.30228, -35.5426)
+
+[node name="algae_smooth182" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.28411, 0, -0.77527, 0, 1.5, 0, 0.77527, 0, 1.28411, 8.98188, 3.30228, -42.9672)
+
+[node name="algae_smooth183" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.49875, 0, -0.061192, 0, 1.5, 0, 0.061192, 0, -1.49875, 9.56079, 3.30228, -48.265)
+
+[node name="algae_smooth184" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.49875, 0, -0.061192, 0, 1.5, 0, 0.061192, 0, -1.49875, -2.87343, 3.30228, -47.8152)
+
+[node name="algae_smooth185" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.11314, 0, -1.00545, 0, 1.5, 0, 1.00545, 0, -1.11314, -8.53967, 3.30228, -44.9565)
+
+[node name="algae_smooth186" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.11314, 0, -1.00545, 0, 1.5, 0, 1.00545, 0, -1.11314, 7.64022, 3.30228, -52.1762)
+
+[node name="algae_smooth187" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.11314, 0, -1.00545, 0, 1.5, 0, 1.00545, 0, -1.11314, 2.5602, 3.30228, -55.7588)
+
+[node name="algae_smooth188" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.2057, 0, -1.48583, 0, 1.5, 0, 1.48583, 0, 0.2057, -5.79945, 3.30228, -56.2368)
+
+[node name="algae_smooth189" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.2057, 0, -1.48583, 0, 1.5, 0, 1.48583, 0, 0.2057, -6.33324, 3.30228, -62.0502)
+
+[node name="algae_smooth190" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.42781, 0, -0.459739, 0, 1.5, 0, 0.459739, 0, 1.42781, -1.70144, 3.21165, -68.1001)
+
+[node name="algae_smooth191" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.42781, 0, -0.459739, 0, 1.5, 0, 0.459739, 0, 1.42781, 7.30349, 3.21165, -61.6658)
+
+[node name="algae_smooth192" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.42781, 0, -0.459739, 0, 1.5, 0, 0.459739, 0, 1.42781, 0.00442505, 3.21165, -71.6393)
+
+[node name="algae_smooth193" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.582807, 0, -1.9132, 0, 2, 0, 1.9132, 0, 0.582807, 3.13215, 3.21165, -71.5908)
+
+[node name="algae_rough17" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(0.201274, 0, 0.722488, 0, 0.75, 0, -0.722488, 0, 0.201274, 17.9673, 3.88466, -32.7277)
+
+[node name="algae_rough18" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.49989, 0, 0.559116, 0, 0.75, 0, -0.559116, 0, -0.49989, 15.3996, 3.88466, -28.0803)
+
+[node name="algae_rough19" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.49989, 0, 0.559116, 0, 0.75, 0, -0.559116, 0, -0.49989, 18.5811, 3.28086, -41.2412)
+
+[node name="algae_rough20" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.748365, 0, 0.0494964, 0, 0.75, 0, -0.0494964, 0, -0.748365, 15.8757, 2.68478, -46.5607)
+
+[node name="algae_smooth194" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.50731, 0, 2.44799, 0, 2.5, 0, -2.44799, 0, -0.50731, 10.0434, 3.32768, -25.6346)
+
+[node name="algae_smooth195" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.50731, 0, 2.44799, 0, 3.20908, 0, -2.44799, 0, -0.50731, -7.90908, 3.32768, -49.5819)
+
+[node name="algae_smooth196" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.50731, 0, 2.44799, 0, 3.20908, 0, -2.44799, 0, -0.50731, 9.27603, 3.32768, -44.248)
+
+[node name="algae_smooth197" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.50731, 0, 2.44799, 0, 2.5, 0, -2.44799, 0, -0.50731, 13.5034, 3.32768, -56.7038)
+
+[node name="algae_smooth198" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.50731, 0, 2.44799, 0, 2.5, 0, -2.44799, 0, -0.50731, 9.0122, 3.32768, -77.2314)
+
+[node name="algae_smooth199" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.98001, 0, 0.282045, 0, 2, 0, -0.282045, 0, 1.98001, 12.1776, 3.05765, -80.6293)
+
+[node name="algae_smooth200" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.162242, 0, 1.99341, 0, 2, 0, -1.99341, 0, 0.162242, 23.5249, 2.52711, -85.5856)
+
+[node name="algae_smooth201" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.983692, 0, -1.74137, 0, 2, 0, 1.74137, 0, -0.983692, 28.3511, 2.52711, -94.1991)
+
+[node name="algae_smooth202" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.59003, 0, -1.21317, 0, 2, 0, 1.21317, 0, 1.59003, 42.2563, 2.52711, -95.4456)
+
+[node name="algae_smooth203" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.71749, 0, -1.02481, 0, 2, 0, 1.02481, 0, 1.71749, 14.066, 2.52711, -68.819)
+
+[node name="algae_smooth204" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.59498, 0, -1.20666, 0, 2, 0, 1.20666, 0, -1.59498, 27.1004, 1.55697, -69.6827)
+
+[node name="algae_smooth205" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.782041, 0, -1.84077, 0, 2, 0, 1.84077, 0, -0.782041, 38.5518, 3.21165, -74.9377)
+
+[node name="algae_smooth206" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.51818, 0, -1.30197, 0, 2, 0, 1.30197, 0, -1.51818, 49.2865, 3.21165, -84.4502)
+
+[node name="algae_smooth207" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.880407, 0, -1.21445, 0, 1.5, 0, 1.21445, 0, -0.880407, 41.7944, 3.21165, -85.788)
+
+[node name="algae_smooth208" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.43107, 0, -0.449486, 0, 1.5, 0, 0.449486, 0, -1.43107, 42.923, 3.30228, -79.5527)
+
+[node name="algae_smooth209" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.43107, 0, -0.449486, 0, 1.5, 0, 0.449486, 0, -1.43107, 17.5737, 3.30228, -82.8663)
+
+[node name="algae_smooth210" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.43107, 0, -0.449486, 0, 1.5, 0, 0.449486, 0, -1.43107, 13.8905, 3.30228, -75.0541)
+
+[node name="algae_smooth211" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.43107, 0, -0.449486, 0, 1.5, 0, 0.449486, 0, -1.43107, 18.9455, 3.30228, -73.7979)
+
+[node name="algae_smooth212" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.34565, 0, 0.662729, 0, 1.5, 0, -0.662729, 0, -1.34565, 20.6614, 3.30228, -68.0938)
+
+[node name="algae_smooth213" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.46811, 0, -0.307666, 0, 1.5, 0, 0.307666, 0, -1.46811, 33.6353, 3.30228, -72.8631)
+
+[node name="algae_smooth214" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.12497, 0, -0.232418, 0, 2.04273, 0, 0.235756, 0, -1.10904, 28.2195, 3.30228, -68.434)
+
+[node name="algae_smooth215" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.0596, 0, -1.06172, 0, 1.5, 0, 1.06172, 0, -1.0596, 19.6122, 3.30228, -89.0823)
+
+[node name="algae_smooth216" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.0596, 0, -1.06172, 0, 1.5, 0, 1.06172, 0, -1.0596, 21.7389, 3.30228, -72.4256)
+
+[node name="algae_smooth217" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.194414, 0, -1.48735, 0, 1.5, 0, 1.48735, 0, -0.194414, 28.2466, 3.30228, -76.0725)
+
+[node name="algae_smooth218" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.657839, 0, 1.34805, 0, 1.5, 0, -1.34805, 0, -0.657839, 33.331, 3.30228, -77.6696)
+
+[node name="algae_smooth219" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.657839, 0, 1.34805, 0, 1.5, 0, -1.34805, 0, -0.657839, 27.9264, 3.30228, -88.8768)
+
+[node name="algae_smooth220" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.36779, 0, 0.615744, 0, 1.5, 0, -0.615744, 0, -1.36779, 23.033, 3.30228, -92.9182)
+
+[node name="algae_smooth221" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.36779, 0, 0.615744, 0, 1.5, 0, -0.615744, 0, -1.36779, 36.1418, 3.30228, -80.9989)
+
+[node name="algae_smooth222" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.36779, 0, 0.615744, 0, 1.5, 0, -0.615744, 0, -1.36779, 37.3833, 3.30228, -87.09)
+
+[node name="algae_smooth223" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.2782, 0, -0.784998, 0, 1.5, 0, 0.784998, 0, -1.2782, 34.4644, 3.30228, -94.9381)
+
+[node name="algae_smooth224" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.2782, 0, -0.784998, 0, 1.5, 0, 0.784998, 0, -1.2782, 39.5742, 3.30228, -97.7612)
+
+[node name="algae_smooth225" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.152261, 0, -1.49225, 0, 1.5, 0, 1.49225, 0, 0.152261, 46.9747, 3.21165, -95.9484)
+
+[node name="algae_smooth226" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.152261, 0, -1.49225, 0, 1.5, 0, 1.49225, 0, 0.152261, 44.6977, 3.21165, -85.1177)
+
+[node name="algae_smooth227" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.152261, 0, -1.49225, 0, 1.5, 0, 1.49225, 0, 0.152261, 50.9011, 3.21165, -95.8071)
+
+[node name="algae_smooth228" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.51818, 0, -1.30197, 0, 2, 0, 1.30197, 0, -1.51818, 52.1125, 3.21165, -92.9231)
+
+[node name="algae_rough21" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(0.742505, 0, 0.105767, 0, 0.75, 0, -0.105767, 0, 0.742505, 22.4766, 3.88466, -63.7317)
+
+[node name="algae_rough22" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(0.311341, 0, 0.682324, 0, 0.75, 0, -0.682324, 0, 0.311341, 17.1895, 3.88466, -64.2173)
+
+[node name="algae_rough23" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(0.311341, 0, 0.682324, 0, 0.75, 0, -0.682324, 0, 0.311341, 30.5203, 3.28087, -66.5881)
+
+[node name="algae_rough24" parent="Second_Area/Left/Flora" instance=ExtResource("23_00lg3")]
+transform = Transform3D(-0.255162, 0, 0.70526, 0, 0.75, 0, -0.70526, 0, -0.255162, 34.3058, 2.68478, -71.2017)
+
+[node name="algae_smooth229" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(2.03828, 0, 1.44756, 0, 2.5, 0, -1.44756, 0, 2.03828, 12.7993, 3.32769, -68.1408)
+
+[node name="algae_smooth230" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(2.03828, 0, 1.44756, 0, 3.20908, 0, -1.44756, 0, 2.03828, 27.5224, 3.32769, -94.198)
+
+[node name="algae_smooth231" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(2.03828, 0, 1.44756, 0, 3.20908, 0, -1.44756, 0, 2.03828, 29.5378, 3.32769, -76.3173)
+
+[node name="algae_smooth232" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(2.03828, 0, 1.44756, 0, 2.5, 0, -1.44756, 0, 2.03828, 42.6429, 3.32769, -77.4471)
+
+[node name="algae_smooth233" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(2.03828, 0, 1.44756, 0, 2.5, 0, -1.44756, 0, 2.03828, 58.8601, 3.32769, -93.3177)
+
+[node name="algae_smooth234" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.09148, 0, 1.02892, 0, 1.5, 0, -1.02892, 0, -1.09148, 18.8416, 3.30228, -59.066)
+
+[node name="algae_smooth235" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.09148, 0, 1.02892, 0, 1.5, 0, -1.02892, 0, -1.09148, 20.2157, 3.30228, -54.0417)
+
+[node name="algae_smooth236" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.0793673, 0, 1.49789, 0, 1.5, 0, -1.49789, 0, -0.0793673, 16.0777, 3.30228, -49.7573)
+
+[node name="algae_smooth237" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.985844, 0, 1.13054, 0, 1.5, 0, -1.13054, 0, -0.985844, 26.5785, 3.30228, -40.7685)
+
+[node name="algae_smooth238" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.755424, 0, 0.854029, 0, 2.04273, 0, -0.866295, 0, -0.744729, 20.0679, 3.30228, -43.3294)
+
+[node name="algae_smooth239" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.09148, 0, 1.02892, 0, 1.5, 0, -1.02892, 0, -1.09148, 20.9975, 3.30228, -63.8157)
+
+[node name="algae_smooth240" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.09148, 0, 1.02892, 0, 1.5, 0, -1.02892, 0, -1.09148, 22.3716, 3.30228, -58.7914)
+
+[node name="algae_smooth241" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.0793673, 0, 1.49789, 0, 1.5, 0, -1.49789, 0, -0.0793673, 18.2335, 3.30228, -54.5069)
+
+[node name="algae_smooth242" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.985844, 0, 1.13054, 0, 1.5, 0, -1.13054, 0, -0.985844, 28.7344, 3.30228, -45.5182)
+
+[node name="algae_smooth243" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.755424, 0, 0.854029, 0, 2.04273, 0, -0.866295, 0, -0.744729, 22.2237, 3.30228, -48.079)
+
+[node name="algae_smooth244" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.115836, 0, 1.49552, 0, 1.5, 0, -1.49552, 0, -0.115836, 35.0863, 3.30228, -65.5895)
+
+[node name="algae_smooth245" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.115836, 0, 1.49552, 0, 1.5, 0, -1.49552, 0, -0.115836, 32.7243, 3.30228, -60.947)
+
+[node name="algae_smooth246" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.948612, 0, 1.16195, 0, 1.5, 0, -1.16195, 0, 0.948612, 26.7805, 3.30228, -60.5591)
+
+[node name="algae_smooth247" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.0306806, 0, 1.49968, 0, 1.5, 0, -1.49968, 0, 0.0306806, 28.5071, 3.30228, -46.8447)
+
+[node name="algae_smooth248" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.0235101, 0, 1.13289, 0, 2.04273, 0, -1.14917, 0, 0.0231768, 25.4107, 3.30228, -53.1183)
+
+[node name="algae_smooth249" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.2483, 0, 0.0652457, 0, 1.25, 0, -0.0652457, 0, -1.2483, 31.7399, 3.88466, -54.1608)
+
+[node name="algae_smooth250" parent="Second_Area/Left/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.970264, 0, -0.788091, 0, 1.25, 0, 0.788091, 0, -0.970264, 34.3624, 3.88466, -45.3089)
+
+[node name="rock_2" parent="Second_Area/Left/Flora" instance=ExtResource("16_17xj2")]
+transform = Transform3D(6.15362, 0, -2.64169, 0, 6.21009, 0, 2.44596, 0, 6.64605, -28.0938, 3.99978, -31.4518)
+
+[node name="rock_combined" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.378414, 6.68933, 0, -2.00885, 1.26009, 0, 0, 0, 6.49666, -77.9492, 27.454, -62.8893)
+
+[node name="rock_1" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(3.36019, 1.06979, 0, -1.02002, 3.20386, -1.0631, -0.322511, 1.013, 3.36231, -71.4054, 18.3262, -76.3237)
+
+[node name="rock_combined2" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(1.33932e-08, -3.11177e-07, -6.49666, -2.00885, 1.26009, 0, 0.378414, 6.68933, -2.83978e-07, -42.1557, 33.9649, -77.6678)
+
+[node name="rock_2" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(10.5655, 0, -3.3658, 0, 11.0887, 0, 3.3658, 0, 10.5655, -24.8613, -12.4704, -87.313)
+
+[node name="rock_3" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(-0.225393, 0, 5.56095, 0, 5.56551, 0, -5.56095, 0, -0.225393, -41.8027, 3.99978, -40.6927)
+
+[node name="rock_4" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(4.62201, 0.377679, -0.507517, 0, 2.24905, 1.56524, 1.10913, -1.57387, 2.11493, -40.8959, 25.7592, -43.709)
+
+[node name="rock_combined3" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.708404, -0.444362, -6.0793, -1.8798, 1.17914, -2.29099, 0.378414, 6.68933, -2.83978e-07, -19.2626, 36.8056, -79.5069)
+
+[node name="rock_combined4" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.54996, 5.14163, -3.88209, -1.92856, 2.25642, -0.0373257, 0.396041, 3.848, 5.20908, 0.0950394, 36.8056, -93.8208)
+
+[node name="rock_combined5" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.395134, 3.64785, -5.33932, -1.92856, 2.25642, -0.0373256, 0.550612, 5.28552, 3.70091, 23.6709, 36.8056, -124.054)
+
+[node name="rock_combined6" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(1.55442, -0.0796319, -1.60515, -1.05855, 1.62955, -1.10594, 1.20926, 1.52882, 1.0952, 36.0912, 28.1094, -132.542)
+
+[node name="rock_combined7" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.119929, -1.25236, -6.37437, -1.92856, 2.25642, -0.0373256, 0.667024, 6.29882, -1.25401, 64.135, 36.8056, -133.35)
+
+[node name="rock_5" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.57912, 0, 0, 0, 6.05642, 0, 0, 0, 1.77959, 77.2722, 3.99978, -132.715)
+
+[node name="rock_6" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.52891, 0, 0, 0, 6.05642, 0, 0, 0, 2.35301, 48.1527, 3.99979, -75.3926)
+
+[node name="rock_combined8" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.559033, -5.36322, -3.5845, -1.92856, 2.25642, -0.0373256, 0.383126, 3.53261, -5.41816, 96.8954, 36.8056, -114.314)
+
+[node name="rock_7" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.61192, 0, 0.976918, 0, 6.57011, 0, -0.640243, 0, 3.98541, 91.4939, 2.02352, -114.096)
+
+[node name="rock_combined9" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.653031, -6.15557, 1.83963, -1.92856, 2.25642, -0.0373256, -0.181258, -1.83098, -6.23064, 93.9618, 36.8056, -80.1783)
+
+[node name="rock_combined10" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.548859, -5.13094, 3.89653, -1.92856, 2.25642, -0.0373257, -0.397566, -3.86225, -5.19828, 88.2133, 36.8056, -67.9741)
+
+[node name="rock_combined11" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.309072, -2.82331, 5.82931, -1.92856, 2.25642, -0.0373259, -0.603141, -5.76823, -2.8678, 43.2724, 36.8056, -38.2715)
+
+[node name="rock_combined12" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.399699, 3.88219, 5.18308, -1.92856, 2.25642, -0.0373259, -0.547307, -5.11587, 3.91674, -18.4886, 36.8056, -26.2566)
+
+[node name="rock_8" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.53121, -0.393457, 3.32618, 0.164531, 3.6617, 0.357404, -3.34532, 4.98976e-08, 1.54002, 99.0637, 18.0959, -93.7432)
+
+[node name="rock_9" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(3.41304, -0.285488, 1.35371, 0.164531, 3.6617, 0.357404, -1.37367, -0.270748, 3.40626, 94.5696, 18.0959, -77.5295)
+
+[node name="rock_10" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.90261, -1.38783, 0.481982, 1.03123, 2.68483, 1.52045, -1.04639, -1.2038, 2.8354, 84.2165, 22.6357, -57.0493)
+
+[node name="rock_11" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.52891, 0, 0, 0, -6.05642, 2.05707e-07, 0, -5.29469e-07, -2.35301, 48.1527, 65.0082, -75.3926)
+
+[node name="rock_12" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(5.42425, 0, 0, 0, -1.84973e-07, -2.15427, 0, 4.23168, -9.4166e-08, 35.2367, 48.5835, -101.541)
+
+[node name="rock_13" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(4.75403, -2.03759, 4.53418e-08, 0, -1.84973e-07, -2.15427, 2.61182, 3.70882, -8.25309e-08, 58.8152, 49.2652, -98.0101)
+
+[node name="rock_14" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(-3.46338, 3.2568, -7.24723e-08, 4.70695e-15, -1.84973e-07, -2.15427, -4.17462, -2.70193, 6.01249e-08, 29.6731, 49.2652, -63.58)
+
+[node name="rock_15" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(5.24629, 1.07504, -2.39224e-08, -2.70867e-15, -1.84973e-07, -2.15427, -1.378, 4.09285, -9.10766e-08, 16.5704, 47.5422, -77.2641)
+
+[node name="rock_combined13" parent="Second_Area/Left" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(7.33295, 0, -3.05827, 0, 7.94514, 0, 3.05827, 0, 7.33295, -0.779837, 3.96386, -88.4691)
+
+[node name="rock_17" parent="Second_Area/Left" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.03678, 0, 6.35563, 0, 6.67401, 0, -6.35563, 0, 2.03678, 20.2009, 3.99977, -121.139)
+
+[node name="rock_18" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(9.3362, 0, 0, 0, 7.69291, 0, 0, 0, 5.48993, 55.462, 3.88259, -139.129)
+
+[node name="rock_16" parent="Second_Area/Left" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(-0.0720433, 4.23131, -9.41577e-08, -7.36831e-15, -1.84973e-07, -2.15427, -5.42377, -0.0562043, 1.25066e-09, -4.228, 47.8714, -58.63)
+
+[node name="Right" type="Node3D" parent="Second_Area"]
+
+[node name="rock_2" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
 transform = Transform3D(3.76506, 0, 3.24579, 0, 4.971, 0, -3.24579, 0, 3.76506, -33.2304, 3.99978, 149.556)
 
-[node name="rock_3" parent="." instance=ExtResource("16_17xj2")]
+[node name="rock_3" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
 transform = Transform3D(3.76506, 0, 3.24579, 0, 4.971, 0, -3.24579, 0, 3.76506, -59.311, 3.99978, 125.749)
 
-[node name="rock_1" parent="." instance=ExtResource("15_7bd1f")]
+[node name="rock_1" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
 transform = Transform3D(1.15802, 0, -5.20716, 0, 5.33437, 0, 5.20716, 0, 1.15802, -42.5402, 3.88259, 128.38)
 
-[node name="rock_4" parent="." instance=ExtResource("16_17xj2")]
+[node name="rock_4" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
 transform = Transform3D(3.83758, 0, 0, 0, 3.83758, 0, 0, 0, 2.69666, -42.0784, 24.7114, 159.44)
 
-[node name="rock_combined" parent="." instance=ExtResource("8_4g5p2")]
+[node name="rock_combined" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
 transform = Transform3D(-1.77945, -0.401427, -0.774678, -0.169304, 4.21914, -0.073706, 0.470773, -4.57466e-08, -2.95467, -62.6096, 17.2972, 139.417)
+
+[node name="fence_gate" parent="Second_Area/Right" node_paths=PackedStringArray("activator") instance=ExtResource("26_n8gal")]
+transform = Transform3D(-0.521514, 0, -1.93081, 0, 3.5, 0, 1.93081, 0, -0.521514, -30.2829, 3.83983, 114.514)
+activator = NodePath("../TestButton")
+activator_signal_name = "on_pressed"
+
+[node name="fence_gate2" parent="Second_Area/Right" node_paths=PackedStringArray("activator") instance=ExtResource("26_n8gal")]
+transform = Transform3D(0.521515, 0, 1.93081, 0, 3.5, 0, -1.93081, 0, 0.521515, -25.091, 3.83983, 95.2919)
+activator = NodePath("../TestButton")
+activator_signal_name = "on_pressed"
+angle_addition = -90.0
+
+[node name="Flora" type="Node3D" parent="Second_Area/Right"]
+
+[node name="algae_smooth" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.181543, 0, 1.99174, 0, 2, 0, -1.99174, 0, 0.181543, 17.5116, 3.05764, 141.037)
+
+[node name="algae_smooth2" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.90246, 0, 0.616972, 0, 2.56386, 0, -0.616972, 0, -1.90246, 21.6362, 2.52711, 127.782)
+
+[node name="algae_smooth3" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.46801, 0, -1.35829, 0, 2, 0, 1.35829, 0, 1.46801, 20.5377, 2.5271, 119.522)
+
+[node name="algae_smooth4" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.54675, 0, 1.26789, 0, 2, 0, -1.26789, 0, 1.54675, 10.0214, 2.5271, 108.355)
+
+[node name="algae_smooth5" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.39281, 0, 1.43531, 0, 2, 0, -1.43531, 0, 1.39281, 29.4398, 2.52711, 141.92)
+
+[node name="algae_smooth6" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.806898, 0, -1.83001, 0, 2, 0, 1.83001, 0, 0.806898, 31.6011, 1.55697, 129.037)
+
+[node name="algae_smooth7" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.61117, 0, -1.18495, 0, 2, 0, 1.18495, 0, 1.61117, 29.1243, 3.21165, 116.683)
+
+[node name="algae_smooth8" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.917326, 0, -1.77721, 0, 2, 0, 1.77721, 0, 0.917326, 22.3403, 3.21165, 104.046)
+
+[node name="algae_smooth9" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.979036, 0, -1.13643, 0, 1.5, 0, 1.13643, 0, 0.979036, 19.313, 3.21165, 111.029)
+
+[node name="algae_smooth10" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.27081, 0, -1.54436, 0, 1.46757, 0, 1.54436, 0, -1.27081, -80.3303, 3.05764, 80.0527)
+
+[node name="algae_smooth11" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(1.22554, 0, -1.58053, 0, 2.56386, 0, 1.58053, 0, 1.22554, -86.2677, 2.52711, 89.5465)
+
+[node name="algae_smooth12" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.449258, 0, 1.94889, 0, 2, 0, -1.94889, 0, -0.449258, -90.0072, 2.5271, 96.9927)
+
+[node name="algae_smooth13" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.96737, 0, -0.202493, 0, 2.69796, 0, 0.175579, 0, -2.26895, -90.4961, 2.5271, 110.804)
+
+[node name="algae_smooth14" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-1.95902, 0, -0.402807, 0, 2, 0, 0.402807, 0, -1.95902, -84.7635, 2.52711, 73.4683)
+
+[node name="algae_smooth15" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.362689, 0, 1.96684, 0, 2, 0, -1.96684, 0, 0.362689, -93.7993, 1.55697, 82.9021)
+
+[node name="algae_smooth16" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.665145, 0, 1.88615, 0, 2, 0, -1.88615, 0, -0.665145, -98.7031, 3.21165, 94.5083)
+
+[node name="algae_smooth17" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(0.241695, 0, 1.98534, 0, 2, 0, -1.98534, 0, 0.241695, -100.206, 3.21165, 108.772)
+
+[node name="algae_smooth18" parent="Second_Area/Right/Flora" instance=ExtResource("22_8fva4")]
+transform = Transform3D(-0.169881, 0, 1.49034, 0, 1.5, 0, -1.49034, 0, -0.169881, -93.774, 3.21165, 104.703)
+
+[node name="anemone" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -93.3614, 3.48435, 89.1158)
+
+[node name="anemone2" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.54219, 0, -0.733637, 0, 1.70779, 0, 0.733637, 0, 1.54219, -93.8962, 3.48435, 84.885)
+
+[node name="anemone3" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.54219, 0, -0.733637, 0, 1.70779, 0, 0.733637, 0, 1.54219, -97.2889, 3.24119, 97.994)
+
+[node name="anemone4" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.679774, 0, 0.733421, 0, 1, 0, -0.733421, 0, 0.679774, -96.9069, 3.48435, 93.0169)
+
+[node name="anemone5" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.343512, 0, 0.939148, 0, 1, 0, -0.939148, 0, 0.343512, -97.6163, 3.48435, 89.1317)
+
+[node name="anemone6" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.479722, 0, 1.31154, 0, 1.39652, 0, -1.31154, 0, 0.479722, -92.9405, 3.48435, 79.3579)
+
+[node name="anemone7" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.479722, 0, 1.31154, 0, 1.39652, 0, -1.31154, 0, 0.479722, -89.7629, 3.48435, 84.3275)
+
+[node name="coral" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(1.61248, 0, 0, 0, 1.61248, 0, 0, 0, 1.61248, -93.5063, 3.83983, 92.8682)
+
+[node name="coral2" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(0.340523, 0, 0.744178, 0, 0.818387, 0, -0.744178, 0, 0.340523, -94.6389, 3.83983, 104.836)
+
+[node name="anemone8" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.679774, 0, 0.733421, 0, 1, 0, -0.733421, 0, 0.679774, -92.5983, 3.48435, 100.518)
+
+[node name="anemone9" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.308921, 0, 1.36192, 0, 1.39652, 0, -1.36192, 0, -0.308921, -93.3587, 3.48435, 96.3277)
+
+[node name="anemone10" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.43498, 0, 0.90044, 0, 1, 0, -0.90044, 0, 0.43498, -73.994, 3.48435, 175.04)
+
+[node name="anemone11" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.33142, 0, 1.06953, 0, 1.70779, 0, -1.06953, 0, 1.33142, -78.0363, 3.48435, 173.682)
+
+[node name="anemone12" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.33142, 0, 1.06953, 0, 1.70779, 0, -1.06953, 0, 1.33142, -67.7082, 3.24119, 182.439)
+
+[node name="anemone13" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.364714, 0, 0.93112, 0, 1, 0, -0.93112, 0, -0.364714, -72.0236, 3.48435, 179.93)
+
+[node name="anemone14" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.696226, 0, 0.717823, 0, 1, 0, -0.717823, 0, -0.696226, -75.8306, 3.48435, 178.879)
+
+[node name="anemone15" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.972293, 0, 1.00245, 0, 1.39652, 0, -1.00245, 0, -0.972293, -82.5974, 3.48435, 170.417)
+
+[node name="anemone16" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.972293, 0, 1.00245, 0, 1.39652, 0, -1.00245, 0, -0.972293, -76.7403, 3.48435, 169.717)
+
+[node name="anemone17" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.792268, 0, 0.610173, 0, 1, 0, -0.610173, 0, 0.792268, -18.3963, 3.28748, 134.291)
+
+[node name="anemone18" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.66947, 0, 0.359763, 0, 1.70779, 0, -0.359763, 0, 1.66947, -21.4016, 3.28748, 131.265)
+
+[node name="anemone19" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(1.66947, 0, 0.359763, 0, 1.70779, 0, -0.359763, 0, 1.66947, -16.0907, 3.04432, 143.721)
+
+[node name="anemone20" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(0.0910498, 0, 0.995846, 0, 1, 0, -0.995846, 0, 0.0910498, -18.8249, 3.28748, 139.545)
+
+[node name="anemone21" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.300889, 0, 0.953659, 0, 1, 0, -0.953659, 0, -0.300889, -21.7577, 3.28748, 136.9)
+
+[node name="anemone22" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.420197, 0, 1.3318, 0, 1.39652, 0, -1.3318, 0, -0.420197, -24.0169, 3.28748, 126.303)
+
+[node name="anemone23" parent="Second_Area/Right/Flora" instance=ExtResource("19_3aoob")]
+transform = Transform3D(-0.420197, 0, 1.3318, 0, 1.39652, 0, -1.3318, 0, -0.420197, -18.467, 3.28748, 128.302)
+
+[node name="coral3" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(1, 0, 0, 0, 1.37441, 0, 0, 0, 1, 17.2072, 3.328, 174.685)
+
+[node name="coral4" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(0.42619, 0, -0.904634, 0, 1.37441, 0, 0.904634, 0, 0.42619, 6.92855, 3.328, 184.559)
+
+[node name="coral5" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(0.997484, 0, 0.070888, 0, 1.37441, 0, -0.070888, 0, 0.997484, 1.37984, 3.26345, 175.457)
+
+[node name="coral6" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(0.502794, 0, 1.18067, 0, 1.76373, 0, -1.18067, 0, 0.502794, -3.51163, 3.26345, 185.925)
+
+[node name="coral7" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(-0.831114, 0, 0.977765, 0, 1.76373, 0, -0.977765, 0, -0.831114, 12.809, 3.26345, 168.38)
+
+[node name="coral8" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(0.771958, 0, 0.635674, 0, 1.37441, 0, -0.635674, 0, 0.771958, -17.7286, 3.26345, 191.204)
+
+[node name="coral9" parent="Second_Area/Right/Flora" instance=ExtResource("20_8fva4")]
+transform = Transform3D(-0.619106, 0, 0.449543, 0, 1.05156, 0, -0.449543, 0, -0.619106, -12.663, 3.26345, 179.413)
+
+[node name="pillar" parent="Second_Area/Right/Flora" instance=ExtResource("25_758w3")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 8.30079, 3.32331, 176.225)
+
+[node name="rock_5" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(-0.371017, 0, -2.20214, 0, 4.10721, 0, 1.54992, 0, -0.527142, -25.7911, 3.99978, 91.7562)
+
+[node name="rock_6" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(0.712987, -1.64852, 1.37793, 1.40887, -1.19209e-07, -0.761322, 0.215983, 5.44197, 0.417414, -26.5889, 26.246, 90.4782)
+
+[node name="rock_combined11" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.629351, -5.91899, 2.50858, -1.92856, 2.25642, -0.0373259, -0.251438, -2.49178, -5.99268, -24.8605, 30.4697, 97.4539)
+
+[node name="rock_combined12" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.569115, -5.45611, -3.43779, -1.92856, 2.25642, -0.037326, 0.367984, 3.38739, -5.51242, -37.186, 28.4068, 62.8713)
+
+[node name="rock_combined13" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.484636, -0.0231099, -6.31139, -1.86775, 2.30748, -1.45631, 0.674747, 6.4039, 0.501967, -72.9279, 30.5134, 50.5287)
+
+[node name="rock_combined14" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.676007, 4.87494, -3.99289, -1.88833, 2.57934, -0.360574, 0.394817, 3.9896, 5.11208, -105.356, 31.5594, 74.7617)
+
+[node name="rock_combined15" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.78221, 6.2566, -0.607664, -1.88833, 2.57934, -0.360574, -0.0318302, 0.732713, 6.45811, -114.859, 33.9674, 108.261)
+
+[node name="rock_combined16" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.681511, 5.90165, 2.40606, -1.88833, 2.57934, -0.360574, -0.385239, -2.20284, 6.0239, -104.668, 33.0742, 139.908)
+
+[node name="rock_combined17" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.421375, -3.89991, 5.15354, -1.92856, 2.25642, -0.037326, -0.530799, -5.10237, -3.95552, -43.9833, 31.6216, 113.406)
+
+[node name="rock_combined18" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.661682, -6.24356, 1.50849, -1.92856, 2.25642, -0.037326, -0.146566, -1.50381, -6.31899, -54.5147, 33.8062, 120.026)
+
+[node name="rock_8" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(3.73797, 0, 0, 0, 1.4605, 0, 0, 0, 4.16037, -71.3381, 40.1793, 94.2522)
+
+[node name="rock_7" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.33565, 0, 0, 0, 8.22491, 0, 0, 0, 2.72199, -68.6657, 1.0122, 95.2856)
+
+[node name="TestButton" type="StaticBody3D" parent="Second_Area/Right" node_paths=PackedStringArray("mesh")]
+transform = Transform3D(1, 0, 0, 0, 0.999799, -0.0200522, 0, 0.0200522, 0.999799, -24.3813, 13.3223, 116.221)
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("27_758w3")
+mesh = NodePath("Mesh")
+
+[node name="Mesh" type="MeshInstance3D" parent="Second_Area/Right/TestButton"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115282, 0.300326)
+mesh = SubResource("CylinderMesh_u27qc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Second_Area/Right/TestButton" groups=["Interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.115, 0.3)
+shape = SubResource("ConvexPolygonShape3D_04cxj")
+
+[node name="pillar" parent="Second_Area/Right" instance=ExtResource("25_758w3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.4826, 3.41776, 116.644)
+
+[node name="rock_9" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.40305, 0, -1.73244, 0, 2.22933, 0, 1.73244, 0, 1.40305, -53.4405, 1.6989, 66.1471)
+
+[node name="rock_10" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(1.47486, 0.51245, -0.972985, -0.33596, 2.49336, 0, 0.485424, 0.168663, 2.95622, -107.636, 19.3257, 90.1529)
+
+[node name="rock_11" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(0.930446, 0.51245, -2.44386, -0.276304, 2.49336, 0.374408, 1.25764, 0.168664, 1.89031, -92.6562, 17.6133, 69.9531)
+
+[node name="rock_12" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(0.213679, 0.239699, -3.75255, -0.618078, 3.54253, 0.0838495, 1.7407, 1.22844, 0.490415, -74.6252, 17.2412, 59.5036)
+
+[node name="rock_13" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.98446, 0, 2.304, 0, 2.60589, 0, -1.77912, 0, 2.56993, -71.8769, 2.37827, 62.2589)
+
+[node name="rock_14" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(3.72156, 0.910706, 3.28441, -0.821437, 4.95929, -0.44435, -3.30787, -0.206931, 3.80551, -114.842, 11.4256, 116.928)
+
+[node name="rock_15" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(-2.20557, -0.766176, -4.47383, 0.821437, -4.95929, 0.44435, -4.46401, -0.534022, 2.29219, -101.032, 36.643, 142.723)
+
+[node name="rock_combined19" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.681511, 5.90165, 2.40606, -1.88833, 2.57934, -0.360574, -0.385239, -2.20284, 6.0239, -97.4886, 31.8948, 165.327)
+
+[node name="rock_combined20" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.283997, 4.75458, 4.5607, -1.92513, 2.12647, -0.808512, -0.625992, -4.38258, 4.55552, -82.6671, 29.4779, 193.275)
+
+[node name="rock_combined21" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.670849, -6.37269, -0.817437, -1.92856, 2.25642, -0.0373261, 0.0962562, 0.795209, -6.44491, -50.8999, 33.8062, 135.086)
+
+[node name="rock_combined22" parent="Second_Area/Right" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-0.353762, -3.4829, -4.16792, -1.92856, 2.27642, -0.028363, 0.578063, 5.46324, -2.6453, -47.6957, 33.8062, 145.388)
+
+[node name="rock_16" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(3.92721, 0, -1.24171, 0, 6.21511, 0, 1.24171, 0, 3.92721, -56.379, 3.88258, 194.47)
+
+[node name="rock_17" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(3.92721, 0, -1.24171, 0, 6.21511, 0, 1.24171, 0, 3.92721, -47.5326, 3.88258, 172.775)
+
+[node name="rock_18" parent="Second_Area/Right" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(3.92721, 0, -1.24171, 1.08554e-07, -6.21511, 3.43327e-07, -1.24171, -5.43342e-07, -3.92721, -52.8757, 55.2282, 179.352)
+
+[node name="pillar2" parent="Second_Area/Right" instance=ExtResource("25_758w3")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -77.2701, 3.44868, 96.401)
+
+[node name="rock_19" parent="Second_Area/Right" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.05149, -1.03712, -0.4016, -0.587812, -3.47121, 0.17343, -0.659768, -0.132196, -1.40325, -64.6521, 31.0976, 193.898)
 
 [editable path="Submarine"]
 [editable path="WaterStream"]

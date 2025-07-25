@@ -729,6 +729,12 @@ transform = Transform3D(-0.980196, -1.88039, -2.30284, 2.33192, -1.99038, 0.6326
 
 [node name="Second_Area" type="Node3D" parent="."]
 
+[node name="pillar_shattered" parent="Second_Area" instance=ExtResource("24_n8gal")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.111, 3.94507, -65.0789)
+
+[node name="pillar" parent="Second_Area" instance=ExtResource("25_758w3")]
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 40.4915, 3.1925, -112.652)
+
 [node name="Flora" type="Node3D" parent="Second_Area"]
 
 [node name="algae_smooth" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
@@ -1142,11 +1148,20 @@ transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 47.1934, 3.88466, -8
 [node name="algae_smooth127" parent="Second_Area/Flora" instance=ExtResource("22_8fva4")]
 transform = Transform3D(0.927806, 0, 0.837661, 0, 1.25, 0, -0.837661, 0, 0.927806, 44.1124, 3.88466, -94.9161)
 
-[node name="pillar_shattered" parent="." instance=ExtResource("24_n8gal")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.111, 3.94507, -65.0789)
+[node name="rock_2" parent="." instance=ExtResource("16_17xj2")]
+transform = Transform3D(3.76506, 0, 3.24579, 0, 4.971, 0, -3.24579, 0, 3.76506, -33.2304, 3.99978, 149.556)
 
-[node name="pillar" parent="." instance=ExtResource("25_758w3")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 40.4915, 3.1925, -112.652)
+[node name="rock_3" parent="." instance=ExtResource("16_17xj2")]
+transform = Transform3D(3.76506, 0, 3.24579, 0, 4.971, 0, -3.24579, 0, 3.76506, -59.311, 3.99978, 125.749)
+
+[node name="rock_1" parent="." instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.15802, 0, -5.20716, 0, 5.33437, 0, 5.20716, 0, 1.15802, -42.5402, 3.88259, 128.38)
+
+[node name="rock_4" parent="." instance=ExtResource("16_17xj2")]
+transform = Transform3D(3.83758, 0, 0, 0, 3.83758, 0, 0, 0, 2.69666, -42.0784, 24.7114, 159.44)
+
+[node name="rock_combined" parent="." instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-1.77945, -0.401427, -0.774678, -0.169304, 4.21914, -0.073706, 0.470773, -4.57466e-08, -2.95467, -62.6096, 17.2972, 139.417)
 
 [editable path="Submarine"]
 [editable path="WaterStream"]

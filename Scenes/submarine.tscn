@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=35 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
@@ -116,6 +116,11 @@ rings = 8
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wcbqk"]
 radius = 0.3
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_6jape"]
+random_pitch = 1.5
+streams_count = 1
+stream_0/stream = ExtResource("13_6jape")
 
 [node name="Submarine" type="RigidBody3D" groups=["Submarine"]]
 transform = Transform3D(1, -0.000806387, 0.000502234, 0.000806608, 1, -0.000440386, -0.000501879, 0.000440791, 1, 0, 0, 0)
@@ -252,7 +257,7 @@ autostart = true
 stream = ExtResource("12_he876")
 
 [node name="CollisionSound" type="AudioStreamPlayer3D" parent="."]
-stream = ExtResource("13_6jape")
+stream = SubResource("AudioStreamRandomizer_6jape")
 pitch_scale = 0.5
 
 [connection signal="body_entered" from="InteractionBox" to="." method="_on_interaction_box_body_entered"]

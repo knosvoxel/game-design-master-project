@@ -1,6 +1,8 @@
 extends Node3D
 
 @onready var mesh = $fence_gate
+@onready var gate_opening_sound : AudioStreamPlayer3D = $fence_gate/GateOpeningSound
+
 ## node that emits a signal to activate the gate
 @export var activator : Node3D
 ## look for activator's emitted signal name at activator: Node -> Signals
@@ -9,7 +11,7 @@ extends Node3D
 ## rotation in degrees
 @export var angle_addition := 90.0
 ## duration in seconds
-@export var rotation_duration := 1.0
+@export_range(0.0, 8.4) var rotation_duration := 1.0
 
 var rotation_happened := false
 var rotating := false
@@ -52,5 +54,9 @@ func _on_activation():
 	
 	startoff_angle = deg_to_rad(startoff_angle_deg)
 	target_angle = deg_to_rad(target_angle_deg)
+	
+	gate_opening_sound.play()
+	var tween := create_tween()
+	tween.tween_property(gate_opening_sound, "volume_db", -10.0, rotation_duration)
 	
 	rotating = true

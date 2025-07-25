@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3 uid="uid://bwuo2wqpyyeem"]
+[gd_scene load_steps=34 format=3 uid="uid://bwuo2wqpyyeem"]
 
 [ext_resource type="Script" uid="uid://dwmub60q4meln" path="res://Scripts/submarine.gd" id="2_je60v"]
 [ext_resource type="Script" uid="uid://ijj2gb40gd0h" path="res://Scripts/camera_follow.gd" id="2_wcbqk"]
@@ -11,6 +11,8 @@
 [ext_resource type="Material" uid="uid://ba0ugtn4nb7rc" path="res://Materials/light_on.tres" id="8_he876"]
 [ext_resource type="Script" uid="uid://bmqxv5redp4ko" path="res://Scripts/light_box.gd" id="9_6jape"]
 [ext_resource type="Script" uid="uid://dmgg6pc881fv5" path="res://Scripts/particles.gd" id="10_he876"]
+[ext_resource type="AudioStream" uid="uid://cb3w57rsah0bp" path="res://Audio/engine_power_up/engine_power_up.wav" id="12_he876"]
+[ext_resource type="AudioStream" uid="uid://cctd1qvikroa3" path="res://Audio/collision/collision.wav" id="13_6jape"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_45lfp"]
 radius = 1.6159
@@ -122,6 +124,9 @@ collision_mask = 15
 mass = 50.0
 gravity_scale = 0.0
 lock_rotation = true
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("2_je60v")
 flicker_duration = 1.0
 propeller_speed_scale = 0.5
@@ -242,6 +247,13 @@ lerp_power = 6.0
 [node name="FlickerTimer" type="Timer" parent="."]
 wait_time = 0.1
 autostart = true
+
+[node name="GeneratorPowerUp" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("12_he876")
+
+[node name="CollisionSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("13_6jape")
+pitch_scale = 0.5
 
 [connection signal="body_entered" from="InteractionBox" to="." method="_on_interaction_box_body_entered"]
 [connection signal="body_exited" from="InteractionBox" to="." method="_on_interaction_box_body_exited"]

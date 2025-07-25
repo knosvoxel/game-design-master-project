@@ -1,4 +1,4 @@
-[gd_scene load_steps=120 format=4 uid="uid://cj831dxntpvg2"]
+[gd_scene load_steps=121 format=4 uid="uid://cj831dxntpvg2"]
 
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_4yaau"]
 [ext_resource type="Shader" uid="uid://dj4k7iwwl2hi2" path="res://Shaders/stencil.gdshader" id="1_l223m"]
@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="32_k4owh"]
 [ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="32_ljan6"]
 [ext_resource type="PackedScene" uid="uid://cu2fd5r0ow4t0" path="res://Scenes/Mesh Scenes/pillar.tscn" id="33_gmtt5"]
+[ext_resource type="PackedScene" uid="uid://6ftv0xpl10a6" path="res://Scenes/crystal_ghost.tscn" id="33_iiw7f"]
 [ext_resource type="PackedScene" uid="uid://41ck4wr28q7c" path="res://Scenes/rotateable_statue_stoneplate.tscn" id="33_ljan6"]
 [ext_resource type="PackedScene" uid="uid://b5ww8l57h778b" path="res://Scenes/light_crystal.tscn" id="34_k4owh"]
 [ext_resource type="Script" uid="uid://catdikjuran3y" path="res://Scripts/prism.gd" id="35_ljan6"]
@@ -837,6 +838,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.02542, 25.8326)
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.16302, 0)
+layers = 512
 mesh = SubResource("PlaneMesh_d4v58")
 surface_material_override/0 = ExtResource("5_7pm4n")
 
@@ -1476,6 +1478,9 @@ mesh = NodePath("MeshInstance3D")
 [node name="PlacementPosition" type="Marker3D" parent="LightCrystalPuzzle/PlacementArea"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 
+[node name="crystal_ghost" parent="LightCrystalPuzzle/PlacementArea/PlacementPosition" instance=ExtResource("33_iiw7f")]
+transform = Transform3D(0.383022, 0, -0.321394, 0, 0.5, 0, 0.321394, 0, 0.383022, 0, 0, 0)
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LightCrystalPuzzle/PlacementArea"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0292053, -0.263501, -0.000580072)
 shape = SubResource("BoxShape3D_k4owh")
@@ -1488,15 +1493,25 @@ mesh = SubResource("BoxMesh_ljan6")
 [node name="pillar8" parent="LightCrystalPuzzle/PlacementArea" instance=ExtResource("33_gmtt5")]
 transform = Transform3D(0.5, 0, 0, 0, 0.736588, 0, 0, 0, 0.5, 0, -7.24653, 0)
 
-[node name="LightCrystal" parent="LightCrystalPuzzle" node_paths=PackedStringArray("light_laser") instance=ExtResource("34_k4owh")]
+[node name="LightCrystal" parent="LightCrystalPuzzle" node_paths=PackedStringArray("light_laser", "crystal_ghost") instance=ExtResource("34_k4owh")]
 transform = Transform3D(-0.835165, 0, 0.55, 0, 1, 0, -0.55, 0, -0.835165, 38.1963, 1.51179, 22.6738)
 light_laser = NodePath("../Laser")
+crystal_ghost = NodePath("../PlacementArea/PlacementPosition/crystal_ghost")
 
 [node name="pillar" parent="LightCrystalPuzzle" instance=ExtResource("33_gmtt5")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 36.76, 0.990466, 45.0849)
 
 [node name="Rotateable3" parent="LightCrystalPuzzle/pillar" instance=ExtResource("32_k4owh")]
 transform = Transform3D(1.41421, 0, -1.41421, 0, 2, 0, 1.41421, 0, 1.41421, 0, 9.49035, 0)
+
+[node name="ReflectionProbe" type="ReflectionProbe" parent="LightCrystalPuzzle/pillar/Rotateable3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.09691, 0)
+update_mode = 1
+max_distance = 285.2
+size = Vector3(20, 19.1052, 20)
+box_projection = true
+enable_shadows = true
+reflection_mask = 1048063
 
 [node name="pillar2" parent="LightCrystalPuzzle" instance=ExtResource("33_gmtt5")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 48.6173, 0.990466, 45.0849)
@@ -1612,6 +1627,7 @@ script = ExtResource("40_l77kj")
 transform = Transform3D(0.258819, 0, 0.965926, 0, 1, 0, -0.965926, 0, 0.258819, 60.993, 1.25337, 51.8739)
 activator = NodePath("../CrystalHitsManager")
 activator_signal_name = "open_door"
+rotation_duration = 10.0
 
 [connection signal="laser_hit_this_frame" from="LightCrystalPuzzle/CrystalDestinationRed" to="LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_hit_this_frame"]
 [connection signal="laser_miss_this_frame" from="LightCrystalPuzzle/CrystalDestinationRed" to="LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_miss_this_frame"]

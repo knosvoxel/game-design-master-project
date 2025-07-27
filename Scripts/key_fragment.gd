@@ -9,13 +9,13 @@ func _ready():
 
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") && popup_visible:
+		collection_audio.play()
 		Global.ui_popup_visible = false
 		popup_visible = false
 		
 		popup_nodes_instance.visible = false
 	
 		Global.key_fragment_added(id)
-		collection_audio.play()
 	
-		queue_free()
+		visible = false
 		submarine_camera.current = true

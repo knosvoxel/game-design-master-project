@@ -1,11 +1,28 @@
-[gd_scene load_steps=8 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=11 format=3 uid="uid://dd7jl6jk4qu7j"]
 
 [ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
 [ext_resource type="PackedScene" uid="uid://cbk87jk3yxr3m" path="res://Scenes/main_menu.tscn" id="1_m78vo"]
-[ext_resource type="Texture2D" uid="uid://dvohvdo7lse2m" path="res://Textures/ui_border.png" id="2_ryf15"]
+[ext_resource type="PackedScene" uid="uid://c8b2cp8ocvbxn" path="res://Scenes/key_fragments_ui.tscn" id="7_smcll"]
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="10_g0wmg"]
 [ext_resource type="Texture2D" uid="uid://yy5blden0peb" path="res://Textures/InputPrompts/keyboard_shift_icon.png" id="11_g0wmg"]
+
+[sub_resource type="Curve" id="Curve_m78vo"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_smcll"]
+curve = SubResource("Curve_m78vo")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ryf15"]
+particle_flag_disable_z = true
+spread = 180.0
+initial_velocity_min = 400.0
+initial_velocity_max = 600.0
+gravity = Vector3(0, 0, 0)
+scale_min = 15.0
+scale_max = 20.0
+scale_curve = SubResource("CurveTexture_smcll")
 
 [sub_resource type="LabelSettings" id="LabelSettings_4vbiv"]
 font_size = 18
@@ -24,7 +41,6 @@ anchor_bottom = 12.0
 offset_bottom = -3.05176e-05
 
 [node name="Ingame UI" type="Control" parent="." groups=["UI"]]
-visible = false
 layout_mode = 1
 anchor_right = 16.0
 anchor_bottom = 12.0
@@ -47,7 +63,7 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 theme_override_constants/margin_left = 210
-theme_override_constants/margin_top = 300
+theme_override_constants/margin_top = 185
 theme_override_constants/margin_right = 15
 theme_override_constants/margin_bottom = 15
 
@@ -55,9 +71,27 @@ theme_override_constants/margin_bottom = 15
 layout_mode = 2
 theme_override_constants/separation = -25
 
-[node name="Outline" type="TextureRect" parent="Ingame UI/KeyFragments/GridContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="Ingame UI/KeyFragments/GridContainer"]
 layout_mode = 2
-texture = ExtResource("2_ryf15")
+theme_override_constants/margin_bottom = -50
+
+[node name="KeyFragmentsUI" parent="Ingame UI/KeyFragments/GridContainer/MarginContainer2" instance=ExtResource("7_smcll")]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 2
+mouse_filter = 2
+stretch = true
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="Ingame UI/KeyFragments/GridContainer/MarginContainer2/KeyFragmentsUI"]
+z_index = -1
+position = Vector2(100.065, 103.67)
+scale = Vector2(0.5, 0.5)
+emitting = false
+amount = 20
+lifetime = 0.5
+one_shot = true
+explosiveness = 1.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_ryf15")
 
 [node name="MarginContainer" type="MarginContainer" parent="Ingame UI/KeyFragments/GridContainer"]
 layout_mode = 2

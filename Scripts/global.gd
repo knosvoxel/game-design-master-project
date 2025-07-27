@@ -9,10 +9,11 @@ var ui_popup_visible := false
 
 var key_completed := false
 
-func key_fragment_added():
+func key_fragment_added(id):
 	collected_fragments += 1
 	
 	ui.update_keyfragment_amount(collected_fragments)
+	ui.enable_key_fragment(id)
 	
 	if collected_fragments >= key_fragments_to_collect:
 		complete_key()

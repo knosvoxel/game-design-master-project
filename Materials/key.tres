@@ -1,0 +1,27 @@
+[gd_resource type="ShaderMaterial" load_steps=5 format=3 uid="uid://cqjmhwqxcej4k"]
+
+[ext_resource type="Shader" uid="uid://byvsfdn41264b" path="res://Shaders/key.gdshader" id="1_wd0rq"]
+
+[sub_resource type="Gradient" id="Gradient_figs7"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_figs7"]
+noise_type = 4
+frequency = 0.0745
+domain_warp_enabled = true
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_nhi35"]
+width = 256
+height = 256
+seamless = true
+color_ramp = SubResource("Gradient_figs7")
+noise = SubResource("FastNoiseLite_figs7")
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_wd0rq")
+shader_parameter/metallic = 1.0
+shader_parameter/roughness = 0.5
+shader_parameter/albedo = Color(1, 0.815686, 0.396078, 1)
+shader_parameter/inner_dist = 0.5
+shader_parameter/outer_dist = 0.7
+shader_parameter/rune_noise = SubResource("NoiseTexture2D_nhi35")

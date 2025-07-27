@@ -2950,7 +2950,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.5135, 9.55329, 24.1992)
 curve = SubResource("Curve3D_sfhu0")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45015e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
+transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45016e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
 visible = false
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D"]

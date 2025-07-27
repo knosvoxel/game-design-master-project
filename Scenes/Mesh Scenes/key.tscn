@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://mquv12p63ugd"]
+
+[ext_resource type="PackedScene" uid="uid://cuktiyak5gndh" path="res://Meshes/Schluessel.blend" id="1_bdje7"]
+[ext_resource type="Material" uid="uid://cqjmhwqxcej4k" path="res://Materials/key.tres" id="2_figs7"]
+
+[node name="Schluessel" instance=ExtResource("1_bdje7")]
+
+[node name="Cylinder" parent="." index="0"]
+surface_material_override/0 = ExtResource("2_figs7")
+
+[node name="Cube" parent="." index="1"]
+visible = false
+
+[node name="Cube_001" parent="." index="2"]
+visible = false
+
+[node name="Cube_002" parent="." index="3"]
+visible = false
+
+[node name="Cube_003" parent="." index="4"]
+visible = false
+
+[node name="Cube_004" parent="." index="5"]
+visible = false
+
+[node name="Cube_005" parent="." index="6"]
+visible = false

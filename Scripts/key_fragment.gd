@@ -1,5 +1,10 @@
 extends Examinable
 
+@export_range(0, 4, 1) var id : int
+
+func _ready():
+	super._ready()
+
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") && popup_visible:
 		Global.ui_popup_visible = false
@@ -7,7 +12,7 @@ func _unhandled_input(event):
 		
 		popup_nodes_instance.visible = false
 	
-		Global.key_fragment_added()
+		Global.key_fragment_added(id)
 	
 		queue_free()
 		submarine_camera.current = true

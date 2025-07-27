@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=47 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -12,14 +12,18 @@
 [ext_resource type="Material" uid="uid://c2ru0rgprbuh5" path="res://Materials/rock_liftable.tres" id="9_b2ptr"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="9_d4ip7"]
 [ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="11_1ew83"]
-[ext_resource type="PackedScene" uid="uid://dke0so7er00bc" path="res://Scenes/key_fragment.tscn" id="13_821u0"]
 [ext_resource type="PackedScene" uid="uid://vlckbmnaixcv" path="res://Scenes/key_fragment_popup.tscn" id="14_mraqe"]
 [ext_resource type="PackedScene" uid="uid://e1tt0p0mhfa4" path="res://Scenes/Mesh Scenes/rock_1.tscn" id="15_7bd1f"]
+[ext_resource type="PackedScene" uid="uid://ctd7v2x7xcqgj" path="res://Scenes/Mesh Scenes/key_fragment_1.tscn" id="15_x3qkx"]
 [ext_resource type="PackedScene" uid="uid://d14gkk14hqik6" path="res://Scenes/Mesh Scenes/rock_2.tscn" id="16_17xj2"]
 [ext_resource type="PackedScene" uid="uid://i1takwbghjxk" path="res://Scenes/Mesh Scenes/crystal_2.tscn" id="17_nqw8k"]
+[ext_resource type="PackedScene" uid="uid://bh4wixarwkrev" path="res://Scenes/Mesh Scenes/key_fragment_2.tscn" id="17_otkfl"]
+[ext_resource type="PackedScene" uid="uid://cqjbenxxgn0ol" path="res://Scenes/Mesh Scenes/key_fragment_3.tscn" id="18_hkpkx"]
 [ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="18_vtvvd"]
 [ext_resource type="PackedScene" uid="uid://ciuwj2siets5q" path="res://Scenes/Mesh Scenes/anemone.tscn" id="19_3aoob"]
+[ext_resource type="PackedScene" uid="uid://djfcxvigeyymr" path="res://Scenes/Mesh Scenes/key_fragment_4.tscn" id="19_idoby"]
 [ext_resource type="PackedScene" uid="uid://bwkutyhc7dvwf" path="res://Scenes/Mesh Scenes/coral.tscn" id="20_8fva4"]
+[ext_resource type="PackedScene" uid="uid://bs7fcqmm60f5r" path="res://Scenes/Mesh Scenes/key_fragment_5.tscn" id="20_o6fax"]
 [ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="21_17xj2"]
 [ext_resource type="PackedScene" uid="uid://cw65c5e8xv27" path="res://Scenes/Mesh Scenes/algae_smooth.tscn" id="22_8fva4"]
 [ext_resource type="PackedScene" uid="uid://bcriikchkmm1x" path="res://Scenes/Mesh Scenes/algae_rough.tscn" id="23_00lg3"]
@@ -30,7 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://d4kpuhoifk46r" path="res://Scenes/Mesh Scenes/crystal_octagon.tscn" id="28_u27qc"]
 [ext_resource type="PackedScene" uid="uid://cbu8avbs6fqom" path="res://Scenes/Mesh Scenes/crystal_quad.tscn" id="29_04cxj"]
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_bcq1p"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_x3qkx"]
 viewport_path = NodePath("HighlightOutlines/StencilViewport")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ue8en"]
@@ -38,7 +42,7 @@ resource_local_to_scene = true
 shader = ExtResource("2_b2ptr")
 shader_parameter/lineWeight = 3.0
 shader_parameter/outlineColor = Color(1, 1, 1, 0.8)
-shader_parameter/stencilMask = SubResource("ViewportTexture_bcq1p")
+shader_parameter/stencilMask = SubResource("ViewportTexture_x3qkx")
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_k5rfj"]
 noise_type = 2
@@ -164,7 +168,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="UnderwaterFog" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.05508, 0)
-visible = false
 cast_shadow = 0
 extra_cull_margin = 16384.0
 mesh = SubResource("QuadMesh_jjvgu")
@@ -626,60 +629,52 @@ transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
 [node name="Particles" parent="WaterStream2" index="1"]
 transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
 
-[node name="KeyFragment" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.5499, 11.027, 13.1108)
+[node name="Key Fragment 1" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("15_x3qkx")]
+transform = Transform3D(0.571315, 0, -0.820731, 0, 1, 0, 0.820731, 0, 0.571315, 8.5499, 10.6252, 13.1108)
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
-[node name="Camera3D" type="Camera3D" parent="KeyFragment"]
+[node name="Camera3D" type="Camera3D" parent="Key Fragment 1"]
 transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 11.8972, 11.5696, 16.5333)
 top_level = true
 
-[node name="KeyFragment2" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 43.4443, 10.8901, -112.507)
+[node name="Key Fragment 2" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("17_otkfl")]
+transform = Transform3D(0.712577, 0, 0.701594, 0, 1, 0, -0.701594, 0, 0.712577, 43.4443, 10.3632, -112.507)
+id = 1
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
-[node name="Camera3D" type="Camera3D" parent="KeyFragment2"]
+[node name="Camera3D" type="Camera3D" parent="Key Fragment 2"]
 transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 47.0993, 12.1427, -110.206)
 top_level = true
 
-[node name="KeyFragment3" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.21485, 11.1349, 176.163)
+[node name="Key Fragment 3" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("18_hkpkx")]
+transform = Transform3D(0.560986, 0, -0.827825, 0, 1, 0, 0.827825, 0, 0.560986, 8.21485, 10.4875, 176.163)
+id = 2
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
-[node name="Camera3D" type="Camera3D" parent="KeyFragment3"]
+[node name="Camera3D" type="Camera3D" parent="Key Fragment 3"]
 transform = Transform3D(0.842706, 0, 0.538374, 0, 1, 0, -0.538374, 0, 0.842706, 12.1838, 12.2475, 179.707)
 top_level = true
 
-[node name="rock_2" parent="KeyFragment3" instance=ExtResource("16_17xj2")]
-transform = Transform3D(1.18966, 0, 0, 0, 2.93796, 0, 0, 0, 1.18966, -6.33407, -8.10233, -32.138)
-
-[node name="rock_1" parent="KeyFragment3" instance=ExtResource("15_7bd1f")]
-transform = Transform3D(1.23935, 0, 0, 0, 1.71819, -0.670008, 0, 1.02559, 1.12248, -6.99418, -9.1559, -39.8456)
-
-[node name="rock_combined" parent="KeyFragment3" instance=ExtResource("8_4g5p2")]
-transform = Transform3D(-1.27358, 0, 0.218319, 0, 1.48347, 0, -0.231495, 0, -1.20109, -2.22404, -7.51996, -32.3912)
-
-[node name="KeyFragment4" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.0249, 11.0123, 96.4831)
+[node name="Key Fragment 4" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("19_idoby")]
+transform = Transform3D(0.899466, 0, 0.43699, 0, 1, 0, -0.43699, 0, 0.899466, -77.2498, 10.6172, 96.415)
+id = 3
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
-[node name="Camera3D" type="Camera3D" parent="KeyFragment4"]
+[node name="Camera3D" type="Camera3D" parent="Key Fragment 4"]
 transform = Transform3D(-0.979519, 0, 0.201351, 0, 1, 0, -0.201351, 0, -0.979519, -77.7407, 11.483, 91.804)
 top_level = true
 
-[node name="rock_combined" parent="KeyFragment4" instance=ExtResource("8_4g5p2")]
-transform = Transform3D(0.341632, 0.0996171, 2.7558, -0.412472, 2.7829, 0, -1.95444, -0.569899, 0.481707, 16.6541, -9.88331, -27.0262)
-
-[node name="KeyFragment5" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("13_821u0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 72.4217, 55.3909, 24.0637)
+[node name="Key Fragment 5" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("20_o6fax")]
+transform = Transform3D(0.435702, 0, 0.900091, 0, 1, 0, -0.900091, 0, 0.435702, 72.4217, 54.9586, 24.0637)
+id = 4
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("14_mraqe")
 
-[node name="Camera3D" type="Camera3D" parent="KeyFragment5"]
+[node name="Camera3D" type="Camera3D" parent="Key Fragment 5"]
 transform = Transform3D(0.478922, 0, -0.877858, 0, 1, 0, 0.877858, 0, 0.478922, 69.3731, 56.2281, 27.1884)
 top_level = true
 
@@ -762,6 +757,18 @@ transform = Transform3D(2.82016, 0, 0, 0, -1.45452, -2.41613, 0, 2.41613, -1.454
 
 [node name="rock_6" parent="First_Area" instance=ExtResource("15_7bd1f")]
 transform = Transform3D(-0.980196, -1.88039, -2.30284, 2.33192, -1.99038, 0.632675, -1.84421, -1.51732, 2.02395, -60.9223, 74.9114, 43.2864)
+
+[node name="rock_7" parent="First_Area" instance=ExtResource("16_17xj2")]
+transform = Transform3D(1.18966, 0, 0, 0, 2.93796, 0, 0, 0, 1.18966, 1.88078, 3.03257, 144.025)
+
+[node name="rock_8" parent="First_Area" instance=ExtResource("15_7bd1f")]
+transform = Transform3D(1.23935, 0, 0, 0, 1.71819, -0.670008, 0, 1.02559, 1.12248, 1.22067, 1.979, 136.317)
+
+[node name="rock_combined9" parent="First_Area" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(-1.27358, 0, 0.218319, 0, 1.48347, 0, -0.231495, 0, -1.20109, 5.99081, 3.61494, 143.772)
+
+[node name="rock_combined10" parent="First_Area" instance=ExtResource("8_4g5p2")]
+transform = Transform3D(0.341632, 0.0996171, 2.7558, -0.412472, 2.7829, 0, -1.95444, -0.569899, 0.481707, -60.3708, 1.12899, 69.4569)
 
 [node name="Second_Area" type="Node3D" parent="."]
 
@@ -1657,12 +1664,14 @@ transform = Transform3D(-1.77945, -0.401427, -0.774678, -0.169304, 4.21914, -0.0
 transform = Transform3D(-0.521514, 0, -1.93081, 0, 3.5, 0, 1.93081, 0, -0.521514, -30.2829, 3.83983, 114.514)
 activator = NodePath("../TestButton")
 activator_signal_name = "on_pressed"
+rotation_duration = 8.4
 
 [node name="fence_gate2" parent="Second_Area/Right" node_paths=PackedStringArray("activator") instance=ExtResource("26_n8gal")]
 transform = Transform3D(0.521515, 0, 1.93081, 0, 3.5, 0, -1.93081, 0, 0.521515, -25.091, 3.83983, 95.2919)
 activator = NodePath("../TestButton")
 activator_signal_name = "on_pressed"
 angle_addition = -90.0
+rotation_duration = 8.4
 
 [node name="Flora" type="Node3D" parent="Second_Area/Right"]
 

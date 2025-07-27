@@ -1,7 +1,8 @@
-[gd_scene load_steps=7 format=4 uid="uid://djfcxvigeyymr"]
+[gd_scene load_steps=8 format=4 uid="uid://djfcxvigeyymr"]
 
 [ext_resource type="Script" uid="uid://ee8owvaah1tn" path="res://Scripts/key_fragment.gd" id="1_pf5yn"]
 [ext_resource type="Material" uid="uid://cqjmhwqxcej4k" path="res://Materials/key.tres" id="2_olbmg"]
+[ext_resource type="AudioStream" uid="uid://bheg56awl473y" path="res://Audio/success/success.wav" id="3_olbmg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eii2l"]
 
@@ -40,9 +41,10 @@ shadow_mesh = SubResource("ArrayMesh_rgyfu")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_pf5yn"]
 points = PackedVector3Array(-0.4, 0.2, 0.912309, -0.4, -0.2, 0.912309, -0.4, 0.2, 0.791037, -0.707165, 0.2, 0.707093, -0.707165, -0.2, 0.707093, -0.4, -0.2, 0, -0.4, 0.1, 0, -0.89722, 0.2, 0, -0.923884, 0.2, 0.382659, -0.923884, -0.2, 0.382659, -1, -0.2, 0, -1, 0.2, 0)
 
-[node name="Key Fragment 4" type="StaticBody3D" node_paths=PackedStringArray("mesh")]
+[node name="Key Fragment 4" type="StaticBody3D" node_paths=PackedStringArray("collection_audio", "mesh")]
 collision_layer = 8
 script = ExtResource("1_pf5yn")
+collection_audio = NodePath("AudioStreamPlayer3D")
 mesh = NodePath("Cylinder")
 
 [node name="Cylinder" type="MeshInstance3D" parent="."]
@@ -54,3 +56,6 @@ surface_material_override/0 = ExtResource("2_olbmg")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.656436, 0.2, -0.328218)
 shape = SubResource("ConvexPolygonShape3D_pf5yn")
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_olbmg")

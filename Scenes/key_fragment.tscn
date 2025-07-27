@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://ee8owvaah1tn" path="res://Scripts/key_fragment.gd" id="1_40jba"]
 
-[node name="KeyFragment" type="StaticBody3D" node_paths=PackedStringArray("mesh") groups=["Interactable"]]
+[node name="KeyFragment" type="StaticBody3D" groups=["Interactable"]]
 collision_layer = 8
 script = ExtResource("1_40jba")
-mesh = NodePath("")

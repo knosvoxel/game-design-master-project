@@ -18,6 +18,9 @@ glow_enabled = true
 
 [sub_resource type="World3D" id="World3D_mrdsi"]
 
+[sub_resource type="Animation" id="Animation_6y2m6"]
+length = 0.001
+
 [sub_resource type="Animation" id="Animation_6j6du"]
 resource_name = "key_movement"
 length = 30.0
@@ -46,9 +49,6 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(0, 0, 0), Vector3(0, 0.25, 0), Vector3(0, 0, 0), Vector3(0, 0.25, 0)]
 }
-
-[sub_resource type="Animation" id="Animation_6y2m6"]
-length = 0.001
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jk8cb"]
 _data = {

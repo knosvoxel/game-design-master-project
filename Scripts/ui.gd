@@ -15,10 +15,20 @@ extends Control
 @export var key_texture : Texture2D
 
 func _ready():
+	submarine.connect("update_interaction_box", _update_interaction_box)
+	
 	interaction_box.visible = false
 	swap_lenses_hint.visible = false
 	
 	fragment_amount_label.text = ""
+
+func _update_interaction_box(visible :bool, text):
+	if Global.ui_popup_visible:
+		interaction_box.visible = false
+	else:
+		interaction_box.visible = visible
+	interaction_box.get_node("Interactions/Label").set_text(text)
+
 
 func update_keyfragment_amount(amount):
 	fragment_amount_label.text = str(amount) + "/5"

@@ -314,6 +314,7 @@ skeleton = NodePath("../Floor2")
 
 [node name="Floor2" parent="." instance=ExtResource("7_mraqe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 199.336, 3.77729, 0)
+layers = 512
 
 [node name="Floor3" parent="." instance=ExtResource("7_mraqe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.777, -199.991)
@@ -2713,8 +2714,11 @@ reflection_mask = 1048063
 [node name="pillar2" parent="Third_Area/First Part/LightCrystalPuzzle" instance=ExtResource("25_758w3")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 48.6173, 0.990466, 45.0849)
 
-[node name="Prism" type="StaticBody3D" parent="Third_Area/First Part/LightCrystalPuzzle/pillar2" node_paths=PackedStringArray("mesh")]
+[node name="Prism" type="StaticBody3D" parent="Third_Area/First Part/LightCrystalPuzzle/pillar2" node_paths=PackedStringArray("red_ray", "green_ray", "blue_ray", "mesh")]
 script = ExtResource("39_6diql")
+red_ray = NodePath("../RedLaser")
+green_ray = NodePath("../GreenLaser")
+blue_ray = NodePath("../BlueLaser")
 mesh = NodePath("Mesh")
 
 [node name="Mesh" type="MeshInstance3D" parent="Third_Area/First Part/LightCrystalPuzzle/pillar2/Prism"]

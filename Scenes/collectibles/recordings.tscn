@@ -1,0 +1,53 @@
+[gd_scene load_steps=12 format=3 uid="uid://bnb2gpgm8fj17"]
+
+[ext_resource type="Script" uid="uid://dv56bv6nptqqt" path="res://Scripts/examinable_no_remove.gd" id="1_t1t8n"]
+[ext_resource type="Shader" uid="uid://dnfbpt1drc6ar" path="res://Shaders/recordings.gdshader" id="2_b8mok"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_b8mok"]
+frequency = 0.0074
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_b8mok"]
+noise = SubResource("FastNoiseLite_b8mok")
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qjmkn"]
+as_normal_map = true
+bump_strength = 14.5
+noise = SubResource("FastNoiseLite_b8mok")
+
+[sub_resource type="Gradient" id="Gradient_ifbxr"]
+colors = PackedColorArray(0.433505, 0.392829, 0.245637, 1, 0.698085, 0.661016, 0.437676, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_qjmkn"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ifbxr"]
+color_ramp = SubResource("Gradient_ifbxr")
+noise = SubResource("FastNoiseLite_qjmkn")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_qjmkn"]
+render_priority = 0
+shader = ExtResource("2_b8mok")
+shader_parameter/paper_bumps = SubResource("NoiseTexture2D_b8mok")
+shader_parameter/paper_normals = SubResource("NoiseTexture2D_qjmkn")
+shader_parameter/paper_texture = SubResource("NoiseTexture2D_ifbxr")
+shader_parameter/noise_strength = 0.085
+shader_parameter/paper_offset = 0.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_t1t8n"]
+material = SubResource("ShaderMaterial_qjmkn")
+size = Vector3(0.635, 0.05, 1)
+subdivide_depth = 10
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t1t8n"]
+points = PackedVector3Array(-0.257937, -0.0329241, -0.507937, 0.265873, 0.0305431, 0.507937, 0.265873, -0.0329241, 0.507937, 0.265873, 0.0305431, -0.507937, -0.257937, 0.0305431, 0.507937, -0.257937, -0.0329241, 0.507937, 0.265873, -0.0329241, -0.507937, -0.257937, 0.0305431, -0.507937)
+
+[node name="recordings" type="StaticBody3D" node_paths=PackedStringArray("mesh")]
+collision_layer = 8
+collision_mask = 7
+script = ExtResource("1_t1t8n")
+mesh = NodePath("MeshInstance3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_t1t8n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_t1t8n")

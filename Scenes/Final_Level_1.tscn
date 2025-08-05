@@ -299,7 +299,6 @@ mesh = SubResource("QuadMesh_jjvgu")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
 transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
-visible = false
 light_cull_mask = 4294967293
 shadow_enabled = true
 directional_shadow_max_distance = 250.0
@@ -752,6 +751,7 @@ transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201597, 4.143, 0.0018
 
 [node name="WaterStream2" parent="." instance=ExtResource("11_1ew83")]
 transform = Transform3D(4.36782e-08, 1, -1.70314e-09, 0.999241, -4.37114e-08, -0.0389633, -0.0389633, 0, -0.999241, 305.317, 11.3813, 2.03008)
+velocity_bonus = 4000.0
 
 [node name="CollisionShape3D" parent="WaterStream2" index="0"]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
@@ -2710,6 +2710,9 @@ size = Vector3(20, 19.1052, 20)
 box_projection = true
 enable_shadows = true
 reflection_mask = 1048063
+
+[node name="rock_2" parent="Third_Area/First Part/LightCrystalPuzzle/pillar" instance=ExtResource("16_17xj2")]
+transform = Transform3D(2.5373, -1.65043, -4.24111, -2.85794, -4.3567, -0.0143898, -3.54163, 2.33326, -3.02682, 12.4729, 100.391, -133.101)
 
 [node name="pillar2" parent="Third_Area/First Part/LightCrystalPuzzle" instance=ExtResource("25_758w3")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 48.6173, 0.990466, 45.0849)

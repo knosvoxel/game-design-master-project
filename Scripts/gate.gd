@@ -3,6 +3,8 @@ extends Node3D
 @onready var mesh = $fence_gate
 @onready var gate_opening_sound : AudioStreamPlayer3D = $fence_gate/GateOpeningSound
 
+@onready var particles : GPUParticles3D = $fence_gate/GPUParticles3D
+
 ## node that emits a signal to activate the gate
 @export var activator : Node3D
 ## look for activator's emitted signal name at activator: Node -> Signals
@@ -42,10 +44,14 @@ func _process(delta):
 			rotating = false
 			rotation_happened = true
 			
+			particles.emitting = false
+			
 		rotation_progress += delta
 
 func _on_activation():
 	if rotation_happened: return
+	
+	particles.emitting = true
 	
 	rotation_happened = true
 	rotation_progress = 0.0

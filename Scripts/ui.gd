@@ -7,6 +7,7 @@ extends Control
 
 @onready var key_fragments_ui : SubViewportContainer = $KeyFragments/GridContainer/MarginContainer2/KeyFragmentsUI
 @onready var key_fragment_particle : GPUParticles2D = $KeyFragments/GridContainer/MarginContainer2/KeyFragmentsUI/GPUParticles2D
+@onready var key_done_particle : GPUParticles2D = $KeyFragments/GridContainer/MarginContainer2/KeyFragmentsUI/GPUParticles2D2
 
 ## key fragments
 @onready var fragment_amount_label : Label = $KeyFragments/GridContainer/MarginContainer/Label
@@ -39,7 +40,11 @@ func enable_key_fragment(id):
 
 func complete_key():
 	fragment_amount_label.text = ""
+	key_done_particle.emitting = true
 
+func remove_key():
+	key_done_particle.emitting = false
+	key_fragments_ui.visible = false
 
 func _on_start_menu_start():
 	visible = true

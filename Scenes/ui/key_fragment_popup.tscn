@@ -1,5 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://vlckbmnaixcv"]
+[gd_scene load_steps=5 format=3 uid="uid://vlckbmnaixcv"]
 
+[ext_resource type="Script" uid="uid://j8pcsggy2haa" path="res://Scripts/key_fragment_popup.gd" id="1_m6c73"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="1_mcpv1"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nb8ai"]
@@ -8,7 +9,7 @@ font_size = 10
 [sub_resource type="LabelSettings" id="LabelSettings_jbqsw"]
 font_size = 13
 
-[node name="RedLensPopup" type="Control"]
+[node name="Keyfragment_popup" type="Control"]
 layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
@@ -22,6 +23,7 @@ offset_bottom = 20.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 8
+script = ExtResource("1_m6c73")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 2
@@ -56,8 +58,7 @@ theme_override_constants/separation = 10
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 70)
 layout_mode = 2
-text = "Looks like parts of a key to that Door...
-...Maybe I can open the door when I collect all of them..."
+text = "I found a strange piece of metal debris—it feels like it's part of something bigger."
 label_settings = SubResource("LabelSettings_nb8ai")
 autowrap_mode = 3
 

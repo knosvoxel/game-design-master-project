@@ -7,6 +7,11 @@ extends Examinable
 func _ready():
 	super._ready()
 
+func interact():
+	super.interact()
+	
+	popup_nodes_instance.update_text(Global.collected_fragments)
+
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") && popup_visible:
 		collection_audio.play()

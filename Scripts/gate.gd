@@ -35,7 +35,8 @@ func _process(delta):
 		mesh.rotation.y = current_angle
 		
 		# last step
-		if current_angle >= target_angle:
+		if target_angle >= 0.0 && current_angle >= target_angle or \
+			target_angle <= 0.0 && current_angle <= target_angle:
 			mesh.rotation.y = target_angle
 			current_angle = target_angle
 			rotating = false

@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://vlckbmnaixcv"]
+[gd_scene load_steps=4 format=3 uid="uid://dj3sn5knhcmic"]
 
-[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="2_uvewl"]
+[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="1_jsuao"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nb8ai"]
 font_size = 10
@@ -26,9 +26,9 @@ size_flags_horizontal = 8
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 2
 offset_left = 89.0
-offset_top = -59.0
+offset_top = -12.0
 offset_right = 294.0
-offset_bottom = 99.0
+offset_bottom = 55.0
 color = Color(0, 0, 0, 0.196078)
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -39,9 +39,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = 53.0
-offset_top = -71.0
+offset_top = -30.0
 offset_right = 256.0
-offset_bottom = 80.0
+offset_bottom = 35.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/margin_left = 5
@@ -54,10 +54,9 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(150, 70)
+custom_minimum_size = Vector2(150, 20)
 layout_mode = 2
-text = "Looks like parts of a key to that Door...
-...Maybe I can open the door when I collect all of them..."
+text = "I think I need a key to open this door..."
 label_settings = SubResource("LabelSettings_nb8ai")
 autowrap_mode = 3
 
@@ -67,11 +66,11 @@ alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "Pick up key"
+text = "Close"
 label_settings = SubResource("LabelSettings_jbqsw")
 
 [node name="TextureButton" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-texture = ExtResource("2_uvewl")
+texture = ExtResource("1_jsuao")
 expand_mode = 1

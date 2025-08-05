@@ -26,6 +26,8 @@ var flicker_done := false
 @onready var generator_power_up_sound : AudioStreamPlayer3D = $GeneratorPowerUp
 @onready var collision_sound : AudioStreamPlayer3D = $CollisionSound
 
+@onready var equipment_mesh : MeshInstance3D = $Equipment
+
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
 
@@ -306,12 +308,6 @@ func _enable_light():
 	light_cone_mat.set_shader_parameter("alpha", 0.05)
 	light_box.set_emissive_strength(5.0)
 
-
-#func _on_light_cone_area_body_entered(body):
-	#if body is LightCrystal and body.placed_in_area:
-		#body.enable_laser()
-#
-#
-#func _on_light_cone_area_body_exited(body):
-	#if body is LightCrystal and body.placed_in_area:
-		#body.disable_laser()
+func enable_equipment():
+	equipment_mesh.visible = true
+	

@@ -1,6 +1,6 @@
-[gd_scene load_steps=4 format=3 uid="uid://dj3sn5knhcmic"]
+[gd_scene load_steps=4 format=3 uid="uid://hgjcco8kmatj"]
 
-[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="1_ehtyc"]
+[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="1_5x4br"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nb8ai"]
 font_size = 10
@@ -26,9 +26,9 @@ size_flags_horizontal = 8
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 2
 offset_left = 89.0
-offset_top = -12.0
+offset_top = -59.0
 offset_right = 294.0
-offset_bottom = 55.0
+offset_bottom = 99.0
 color = Color(0, 0, 0, 0.196078)
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
@@ -39,9 +39,9 @@ anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
 offset_left = 53.0
-offset_top = -30.0
+offset_top = -71.0
 offset_right = 256.0
-offset_bottom = 35.0
+offset_bottom = 80.0
 grow_horizontal = 0
 grow_vertical = 2
 theme_override_constants/margin_left = 5
@@ -54,9 +54,10 @@ layout_mode = 2
 theme_override_constants/separation = 10
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
-custom_minimum_size = Vector2(150, 20)
+custom_minimum_size = Vector2(150, 70)
 layout_mode = 2
-text = "I think I need a key to open this door..."
+text = "A bag! Full of equipment - looks useful...
+... With this I can finally dive deeper with my submarine!"
 label_settings = SubResource("LabelSettings_nb8ai")
 autowrap_mode = 3
 
@@ -66,11 +67,11 @@ alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "Close"
+text = "Pick up equipment"
 label_settings = SubResource("LabelSettings_jbqsw")
 
 [node name="TextureButton" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(25, 25)
 layout_mode = 2
-texture = ExtResource("1_ehtyc")
+texture = ExtResource("1_5x4br")
 expand_mode = 1

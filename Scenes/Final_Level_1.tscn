@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=77 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -11,11 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://ewp5td4ctxuq" path="res://Scenes/Mesh Scenes/rock_combined.tscn" id="8_4g5p2"]
 [ext_resource type="Material" uid="uid://c2ru0rgprbuh5" path="res://Materials/rock_liftable.tres" id="9_b2ptr"]
 [ext_resource type="Script" uid="uid://er6l0cgt7jcm" path="res://Scripts/liftable.gd" id="9_d4ip7"]
+[ext_resource type="PackedScene" uid="uid://c6dpf1lbvwpde" path="res://Scenes/Mesh Scenes/equipment.tscn" id="9_ug31c"]
+[ext_resource type="PackedScene" uid="uid://hgjcco8kmatj" path="res://Scenes/ui/equipment_popup.tscn" id="10_hfxkj"]
 [ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="11_1ew83"]
 [ext_resource type="PackedScene" uid="uid://b8x81ykiaspis" path="res://Scenes/Mesh Scenes/locked_door.tscn" id="14_jsk15"]
-[ext_resource type="PackedScene" uid="uid://vlckbmnaixcv" path="res://Scenes/key_fragment_popup.tscn" id="14_mraqe"]
+[ext_resource type="PackedScene" uid="uid://vlckbmnaixcv" path="res://Scenes/ui/key_fragment_popup.tscn" id="14_mraqe"]
 [ext_resource type="PackedScene" uid="uid://e1tt0p0mhfa4" path="res://Scenes/Mesh Scenes/rock_1.tscn" id="15_7bd1f"]
-[ext_resource type="PackedScene" uid="uid://dj3sn5knhcmic" path="res://Scenes/key_popup.tscn" id="15_pi7fo"]
+[ext_resource type="PackedScene" uid="uid://dj3sn5knhcmic" path="res://Scenes/ui/key_popup.tscn" id="15_pi7fo"]
 [ext_resource type="PackedScene" uid="uid://ctd7v2x7xcqgj" path="res://Scenes/Mesh Scenes/key_fragment_1.tscn" id="15_x3qkx"]
 [ext_resource type="PackedScene" uid="uid://d14gkk14hqik6" path="res://Scenes/Mesh Scenes/rock_2.tscn" id="16_17xj2"]
 [ext_resource type="PackedScene" uid="uid://i1takwbghjxk" path="res://Scenes/Mesh Scenes/crystal_2.tscn" id="17_nqw8k"]
@@ -324,6 +326,14 @@ skeleton = NodePath("../Floor2")
 [node name="Floor4" parent="." instance=ExtResource("7_mraqe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.777, 199.593)
 skeleton = NodePath("../Floor2")
+
+[node name="equipment" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("9_ug31c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -110.631, 39.0602, 13.0194)
+unlock_camera = NodePath("Camera3D")
+popup_nodes = ExtResource("10_hfxkj")
+
+[node name="Camera3D" type="Camera3D" parent="equipment"]
+transform = Transform3D(0.752392, 0.214435, -0.622836, 0, 0.94553, 0.325535, 0.658715, -0.24493, 0.711409, -1.50345, 1.07077, 1.61671)
 
 [node name="Basic" type="Node3D" parent="."]
 

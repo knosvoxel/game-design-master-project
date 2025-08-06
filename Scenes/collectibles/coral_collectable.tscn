@@ -1,6 +1,6 @@
-[gd_scene load_steps=7 format=4 uid="uid://cvb5qbwwwmnu5"]
+[gd_scene load_steps=10 format=4 uid="uid://cvb5qbwwwmnu5"]
 
-[ext_resource type="Script" uid="uid://dv56bv6nptqqt" path="res://Scripts/examinable_no_remove.gd" id="1_30yd3"]
+[ext_resource type="Script" uid="uid://meoc4p4nnork" path="res://Scripts/collectable.gd" id="1_30yd3"]
 [ext_resource type="Material" uid="uid://b4jfmpqooqxtk" path="res://Materials/coral.tres" id="2_v3qed"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1c16t"]
@@ -45,10 +45,32 @@ shadow_mesh = SubResource("ArrayMesh_3qd5d")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rbjxs"]
 points = PackedVector3Array(0.0727561, -2.65934, -4.12433, -3.62676, -2.56897, -6.77945, 0.206458, 3.56554, -4.80694, 2.49505, 0.193022, -4.61162, -3.18896, 0.498289, -3.82137, -0.66976, -0.925633, -0.207148, -3.29841, 0.388905, -6.99908, 0.425355, -2.0214, -6.4507, 1.19276, 0.388905, -0.207148, -0.231967, 3.67428, -4.36974, 0.753699, -0.925633, -0.207148, 2.37337, -0.548336, -4.43522, -0.450863, 1.26398, -0.207148, -1.10755, -0.0492744, 0.0124779, 0.86378, 0.935825, -0.0973351, -1.98377, -2.34956, -6.88858, -3.73684, -2.45958, -6.67032, 0.425355, 3.45616, -4.58868, 0.0545057, -2.55964, -3.59419, 0.206458, -1.91138, -6.56051, 2.43792, 0.398666, -4.39092, 0.534803, 1.26398, -0.0973351, -3.07888, 0.388905, -6.99908, 0.0669415, -2.4189, -5.78511, 0.25997, -2.5645, -3.90135, -3.12827, -0.118642, -3.90451, -3.45194, -0.0186089, -6.59542, 2.10568, -0.423155, -3.28864, -3.73684, -2.24017, -6.88858, -0.0130707, 3.67428, -4.80694, -0.888656, 0.607029, -0.0973351, 0.3658, -2.16731, -6.26144)
 
-[node name="coral collectible" type="StaticBody3D" node_paths=PackedStringArray("mesh")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_30yd3"]
+lifetime_randomness = 1.0
+emission_shape_offset = Vector3(2.5, 0, 0)
+emission_shape_scale = Vector3(2.5, 2.5, 2.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30yd3"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_v3qed"]
+material = SubResource("StandardMaterial3D_30yd3")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="coral collectible" type="StaticBody3D" node_paths=PackedStringArray("particles", "mesh")]
 collision_layer = 8
 collision_mask = 7
 script = ExtResource("1_30yd3")
+particles = NodePath("Particles")
 mesh = NodePath("ICH HASSE DIESES OBJEKT")
 
 [node name="ICH HASSE DIESES OBJEKT" type="MeshInstance3D" parent="."]
@@ -60,3 +82,11 @@ surface_material_override/0 = ExtResource("2_v3qed")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_rbjxs")
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+amount = 200
+lifetime = 2.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_30yd3")
+draw_pass_1 = SubResource("BoxMesh_v3qed")

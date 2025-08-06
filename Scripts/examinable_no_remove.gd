@@ -1,4 +1,5 @@
 extends Examinable
+class_name ExaminableNoRemove
 
 func _unhandled_input(event):
 	if event.is_action_pressed("interact") && popup_visible:

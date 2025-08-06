@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://bea4d6ehpfjad"]
 
 [ext_resource type="Script" uid="uid://cw0y6lmt3sqim" path="res://Scripts/main.gd" id="1_8gbba"]
-[ext_resource type="PackedScene" uid="uid://dd7jl6jk4qu7j" path="res://Scenes/ui.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://dd7jl6jk4qu7j" path="res://Scenes/ui/ui.tscn" id="2_bo1nx"]
 [ext_resource type="PackedScene" uid="uid://c6mm2sh5n2fcm" path="res://Scenes/Final_Level_1.tscn" id="3_8gbba"]
 
 [node name="Main" type="Node"]

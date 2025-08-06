@@ -66,7 +66,7 @@ alignment = 1
 
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
-text = "Pick up key"
+text = "Close"
 label_settings = SubResource("LabelSettings_jbqsw")
 
 [node name="TextureButton" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]

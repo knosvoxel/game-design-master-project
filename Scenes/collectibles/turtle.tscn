@@ -1,6 +1,6 @@
-[gd_scene load_steps=8 format=4 uid="uid://cs5pm2n7m8o2w"]
+[gd_scene load_steps=11 format=4 uid="uid://cs5pm2n7m8o2w"]
 
-[ext_resource type="Script" uid="uid://dv56bv6nptqqt" path="res://Scripts/examinable_no_remove.gd" id="1_becb3"]
+[ext_resource type="Script" uid="uid://meoc4p4nnork" path="res://Scripts/collectable.gd" id="1_becb3"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qvvhp"]
 resource_name = "Body"
@@ -91,10 +91,32 @@ shadow_mesh = SubResource("ArrayMesh_k5l3x")
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_cvds6"]
 points = PackedVector3Array(10.7695, -4.0808, -9.40686, 22.2947, 13.4322, -2.71256, 22.663, 13.9848, -3.13288, -0.238529, 12.5219, 1.25418, 22.663, -13.7945, -2.15912, 1.22392, -12.8183, 2.22922, 28.0243, -1.60978, -7.51736, 7.11166, 1.66849, -9.52177, 4.63426, 9.10928, 2.22922, -1.61823, -0.606894, -3.17747, 16.9719, 1.65578, -10.3725, 23.1515, 10.5722, -1.66967, 23.1515, -10.8659, -1.66967, 0.249971, -12.8183, 1.25418, 11.1883, 5.2025, -9.01136, 21.686, -13.7945, -3.13288, 4.56951, -4.54392, -7.22161, 28.2787, -0.135639, -5.04656, 17.8615, -5.02925, -9.02693, 1.71242, 12.5219, 2.22922, 4.63426, -8.91897, 2.22922, 27.5388, 1.80009, -7.51736, 4.03954, 3.88399, -7.2485, 10.7309, -5.03559, -9.03273, -1.39022, 0.324761, 0.503813, 17.8275, 5.18051, -8.99129, 14.7162, 1.62591, 0.243333, 17.0018, -1.47855, -10.423, -0.135573, 1.67449, -4.57439, 10.7164, -1.4742, -10.4062, 0.309817, -1.48504, -5.02577, 27.6091, 0.322687, -4.1212)
 
-[node name="Turtle" type="StaticBody3D" node_paths=PackedStringArray("mesh")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cvds6"]
+lifetime_randomness = 1.0
+emission_shape_offset = Vector3(1.5, 0, 0)
+emission_shape_scale = Vector3(1.5, 2.5, 2.5)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wc135"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4mn8k"]
+material = SubResource("StandardMaterial3D_wc135")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="Turtle" type="StaticBody3D" node_paths=PackedStringArray("particles", "mesh")]
 collision_layer = 8
 collision_mask = 7
 script = ExtResource("1_becb3")
+particles = NodePath("Particles")
 mesh = NodePath("Turtle")
 
 [node name="Turtle" type="MeshInstance3D" parent="."]
@@ -105,3 +127,11 @@ skeleton = NodePath("")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(0.124245, 2.87679e-09, -0.0237524, -0.0237524, -9.44355e-12, -0.124245, -2.82739e-09, 0.126495, 5.30908e-10, -1.66809, 0.401072, 0)
 shape = SubResource("ConvexPolygonShape3D_cvds6")
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+amount = 150
+lifetime = 2.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_cvds6")
+draw_pass_1 = SubResource("BoxMesh_4mn8k")

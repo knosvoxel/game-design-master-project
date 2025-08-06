@@ -1,6 +1,6 @@
-[gd_scene load_steps=12 format=3 uid="uid://bnb2gpgm8fj17"]
+[gd_scene load_steps=15 format=3 uid="uid://bnb2gpgm8fj17"]
 
-[ext_resource type="Script" uid="uid://dv56bv6nptqqt" path="res://Scripts/examinable_no_remove.gd" id="1_t1t8n"]
+[ext_resource type="Script" uid="uid://meoc4p4nnork" path="res://Scripts/collectable.gd" id="1_b8mok"]
 [ext_resource type="Shader" uid="uid://dnfbpt1drc6ar" path="res://Shaders/recordings.gdshader" id="2_b8mok"]
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_b8mok"]
@@ -40,10 +40,32 @@ subdivide_depth = 10
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_t1t8n"]
 points = PackedVector3Array(-0.257937, -0.0329241, -0.507937, 0.265873, 0.0305431, 0.507937, 0.265873, -0.0329241, 0.507937, 0.265873, 0.0305431, -0.507937, -0.257937, 0.0305431, 0.507937, -0.257937, -0.0329241, 0.507937, 0.265873, -0.0329241, -0.507937, -0.257937, 0.0305431, -0.507937)
 
-[node name="recordings" type="StaticBody3D" node_paths=PackedStringArray("mesh")]
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qjmkn"]
+lifetime_randomness = 1.0
+emission_shape_offset = Vector3(0.5, 0, 0)
+emission_shape_scale = Vector3(0.5, 1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifbxr"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ishg0"]
+material = SubResource("StandardMaterial3D_ifbxr")
+size = Vector3(0.1, 0.1, 0.1)
+
+[node name="recordings" type="StaticBody3D" node_paths=PackedStringArray("particles", "mesh")]
 collision_layer = 8
 collision_mask = 7
-script = ExtResource("1_t1t8n")
+script = ExtResource("1_b8mok")
+particles = NodePath("Particles")
 mesh = NodePath("MeshInstance3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -51,3 +73,11 @@ mesh = SubResource("BoxMesh_t1t8n")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("ConvexPolygonShape3D_t1t8n")
+
+[node name="Particles" type="GPUParticles3D" parent="."]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+amount = 50
+lifetime = 2.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_qjmkn")
+draw_pass_1 = SubResource("BoxMesh_ishg0")

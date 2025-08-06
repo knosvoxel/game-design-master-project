@@ -307,6 +307,7 @@ shadow_mesh = SubResource("ArrayMesh_4vqk2")
 script = ExtResource("1_bo56x")
 
 [node name="MenuCam" type="Camera3D" parent="."]
+transform = Transform3D(-0.172548, 0, -0.985001, 0, 1, 0, 0.985001, 0, -0.172548, -117.443, 45.3597, 4.69703)
 current = true
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]

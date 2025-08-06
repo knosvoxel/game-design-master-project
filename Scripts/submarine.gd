@@ -69,7 +69,7 @@ var lift_progress := 0.0
 
 @onready var rotation_last_frame = global_rotation
 
-var sprinting := false
+#var sprinting := false
 
 var stream_addition := Vector3.ZERO
 
@@ -135,10 +135,10 @@ func _unhandled_input(event : InputEvent) -> void:
 	if event.is_action_pressed("interact"):
 		_interact()
 	
-	if event.is_action_pressed("sprint"):
-		sprinting = true
-	if event.is_action_released("sprint"):
-		sprinting = false
+	#if event.is_action_pressed("sprint"):
+		#sprinting = true
+	#if event.is_action_released("sprint"):
+		#sprinting = false
 
 
 func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
@@ -171,8 +171,8 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	if movement_dir.length() > 0.0 or abs(vertical_input) > 0.0:
 		var vertical_force = Vector3.UP * vertical_input
 		force = (movement_dir + vertical_force) * acell
-		if sprinting:
-			force *= sprinting_bonus
+		#if sprinting:
+		force *= sprinting_bonus
 		
 	state.apply_central_force(force + stream_addition)
 	
@@ -181,12 +181,13 @@ func _integrate_forces(state : PhysicsDirectBodyState3D) -> void:
 	var current_velocity = state.get_linear_velocity()
 	current_velocity *= damp_factor
 	
-	if sprinting:
-		current_velocity.y *= damp_factor
+	#if sprinting:
+	current_velocity.y *= damp_factor
 
 	state.set_linear_velocity(current_velocity)
 	
-	var target_sprint_addition = sprinting_rotation_divide if sprinting else 1.0
+	var target_sprint_addition = sprinting_rotation_divide 
+	#if sprinting else 1.0
 	current_speed_addition = lerp(current_speed_addition, target_sprint_addition, 5.0 * get_process_delta_time())
 	
 	propeller_1.rotation_degrees.z = fmod((propeller_1.rotation_degrees.z + Vector2(current_velocity.x, current_velocity.z).length_squared() \

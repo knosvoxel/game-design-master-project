@@ -19,7 +19,7 @@ radius = 1.6159
 height = 6.40594
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wqqa5"]
-radius = 3.66874
+radius = 5.60988
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_ue3ij"]
 bottom_radius = 0.05
@@ -191,7 +191,7 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="InteractionBox"]
-transform = Transform3D(1, -2.07632e-09, -1.76951e-08, 2.11617e-09, 1, -3.16068e-08, 2.10421e-08, 4.51109e-08, 0.999993, -7.87923e-09, 1.29808, 4.53249e-08)
+transform = Transform3D(1, -2.0809e-09, -1.77242e-08, 2.11924e-09, 1, -3.15486e-08, 2.10712e-08, 4.51691e-08, 0.999993, 0.001, 3, 0.001)
 shape = SubResource("SphereShape3D_wqqa5")
 
 [node name="TractorBeam" type="Node3D" parent="."]
@@ -245,7 +245,7 @@ light_mat = ExtResource("8_he876")
 start_enabled = true
 
 [node name="HoldingPosition" type="Marker3D" parent="."]
-transform = Transform3D(-4.38065e-08, -1, 0, 1, -4.36213e-08, 2.91038e-11, 0, 0, 1, 8.49363, -0.00134361, 0.000836932)
+transform = Transform3D(-4.38647e-08, -1, 0, 1, -4.35631e-08, 2.91038e-11, 0, 0, 1, 20, -0.004, 0.003)
 
 [node name="PropellerParticles" type="GPUParticles3D" parent="." node_paths=PackedStringArray("parent")]
 transform = Transform3D(0.999999, 0.000806612, -0.000501871, -0.000806386, 0.999999, 0.0004408, 0.000502234, -0.000440386, 1, -4.03075, 0.00325035, -0.00202438)

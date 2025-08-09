@@ -529,6 +529,27 @@ surface_material_override/0 = ExtResource("9_b2ptr")
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
 shape = SubResource("ConvexPolygonShape3D_j435c")
 
+[node name="Liftable4" type="RigidBody3D" parent="Basic/First_Part" node_paths=PackedStringArray("mesh")]
+transform = Transform3D(0.179886, 0.95584, 0.232404, -0.38363, 0.285719, -0.878176, -0.905798, 0.0688145, 0.418086, -64.0403, 2.05933, -64.5827)
+collision_layer = 8
+collision_mask = 7
+mass = 0.75
+gravity_scale = 0.05
+freeze_mode = 1
+script = ExtResource("9_d4ip7")
+mesh = NodePath("Mesh")
+start_frozen = true
+
+[node name="Mesh" type="MeshInstance3D" parent="Basic/First_Part/Liftable4"]
+transform = Transform3D(2.5, 2.23517e-08, 0, 1.49012e-08, 2.5, -1.11759e-08, 5.96046e-08, 1.11759e-08, 2.5, -0.584293, -0.0731316, 0.320141)
+mesh = SubResource("ArrayMesh_bo56x")
+skeleton = NodePath("")
+surface_material_override/0 = ExtResource("9_b2ptr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Basic/First_Part/Liftable4"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_j435c")
+
 [node name="Second_Part" type="Node3D" parent="Basic"]
 
 [node name="rock_combined" parent="Basic/Second_Part" instance=ExtResource("8_4g5p2")]
@@ -926,7 +947,7 @@ unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("15_pi7fo")
 
 [node name="Camera3D" type="Camera3D" parent="locked_door"]
-transform = Transform3D(0.0535106, 0, -0.132457, 0, 0.142857, 0, 0.132457, 0, 0.0535106, -3.8543, 1.58789, 0.933947)
+transform = Transform3D(0.0829534, 0, -0.116305, 0, 0.142857, 0, 0.116305, 0, 0.0829534, -3.79574, 1.58789, 1.57412)
 
 [node name="WaterStream" type="Area3D" parent="."]
 transform = Transform3D(-0.999263, 0, 0.0383878, 0, 1, 0, -0.0383878, 0, -0.999263, 42.0562, 12.371, 17.1792)
@@ -953,7 +974,7 @@ gravity = Vector3(-7, 0.5, 0)
 
 [node name="WaterStream2" parent="." instance=ExtResource("11_1ew83")]
 transform = Transform3D(4.71177e-08, 1, 8.73564e-08, 0.999241, -4.36782e-08, -0.0389633, -0.0389633, 8.91259e-08, -0.999241, 305.317, 15.6559, 2.03008)
-velocity_bonus = 600.0
+velocity_bonus = 4000.0
 
 [node name="CollisionShape3D" parent="WaterStream2" index="0"]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)

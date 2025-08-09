@@ -10,6 +10,8 @@ func _ready():
 func interact():
 	super.interact()
 	
+	set_collision_layer_value(4, false)
+	
 	popup_nodes_instance.update_text(Global.collected_fragments)
 
 func _unhandled_input(event):

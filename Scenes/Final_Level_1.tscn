@@ -296,6 +296,69 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4vqk2")
 
+[sub_resource type="Animation" id="Animation_ij3ns"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Path3D/PathFollow3D2:progress_ratio")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.148211]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Path3D2/PathFollow3D2:progress_ratio")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.359481]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Path3D3/PathFollow3D:progress_ratio")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Path3D4/PathFollow3D2:progress_ratio")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.275433]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Path3D5/PathFollow3D2:progress_ratio")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.275433]
+}
+
 [sub_resource type="Animation" id="Animation_sdkm8"]
 resource_name = "fish_travel"
 length = 60.0
@@ -359,69 +422,6 @@ tracks/4/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 1.0]
-}
-
-[sub_resource type="Animation" id="Animation_ij3ns"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Path3D/PathFollow3D2:progress_ratio")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.148211]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Path3D2/PathFollow3D2:progress_ratio")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.359481]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Path3D3/PathFollow3D:progress_ratio")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.0]
-}
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath("Path3D4/PathFollow3D2:progress_ratio")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.275433]
-}
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath("Path3D5/PathFollow3D2:progress_ratio")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [0.275433]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ywofw"]
@@ -2475,7 +2475,7 @@ transform = Transform3D(3.73797, 0, 0, 0, 1.4605, 0, 0, 0, 4.16037, -71.3381, 40
 transform = Transform3D(2.33565, 0, 0, 0, 8.22491, 0, 0, 0, 2.72199, -68.6657, 1.0122, 95.2856)
 
 [node name="pillar" parent="Second_Area/Right" instance=ExtResource("25_758w3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.4826, 3.41776, 116.644)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.78798, 3.17532, 139.118)
 
 [node name="vase_button" parent="Second_Area/Right/pillar" instance=ExtResource("46_ktqe4")]
 transform = Transform3D(0.9, 0, 0, 0, -3.93403e-08, -0.9, 0, 0.9, -3.93403e-08, 0, 9.5831, 0)
@@ -3350,8 +3350,8 @@ transform = Transform3D(0.994522, 0.000912171, -0.104525, 0, 0.999962, 0.0087265
 curve = SubResource("Curve3D_tas4v")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(-0.994721, -0.0461439, -0.0909041, -0.047743, 0.998662, 0.0154892, 0.0900742, 0.0197485, -0.995676, 39.275, 0.0762092, -30.0221)
-progress = 32.3175
+transform = Transform3D(-0.994721, -0.0461446, -0.0909001, -0.0477437, 0.998662, 0.0154898, 0.0900701, 0.019749, -0.995676, 39.2751, 0.076208, -30.0221)
+progress = 32.3176
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D/PathFollow3D2"]
@@ -3367,8 +3367,8 @@ transform = Transform3D(0.996126, 0.0879381, 0, -0.0879381, 0.996126, 0, 0, 0, 1
 curve = SubResource("Curve3D_hsxov")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(-0.280749, 0.000362832, -0.959713, -0.0132502, 0.999707, 0.00425429, 0.95961, 0.01391, -0.280721, -12.0347, -0.00525571, -48.5292)
-progress = 54.3318
+transform = Transform3D(-0.280747, 0.000362848, -0.959714, -0.0132501, 0.999707, 0.00425426, 0.95961, 0.01391, -0.280719, -12.0346, -0.00525615, -48.5291)
+progress = 54.3319
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D2/PathFollow3D2"]
@@ -3384,7 +3384,7 @@ transform = Transform3D(0.99863, 0.052336, 0, -0.052336, 0.99863, 0, 0, 0, 1, 2.
 curve = SubResource("Curve3D_8dvll")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.0139395, -0.0238808, -0.999543, 1.86252e-09, 0.999641, -0.0238831, 0.999838, 0.000332939, 0.0139354, 4.2234, -0.017911, -30.7074)
+transform = Transform3D(0.0139395, -0.0238808, -0.999543, 9.31262e-10, 0.999641, -0.0238831, 0.999838, 0.00033294, 0.0139354, 4.2234, -0.017911, -30.7074)
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
@@ -3399,7 +3399,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.28353, 0.952691, -0.10
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.969588, 0.191402, -0.151934, 0.202651, 0.977174, -0.0622217, 0.136566, -0.0911242, -0.986366, 17.8957, -4.84108, 4.35634)
+transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911239, -0.986366, 17.8956, -4.84108, 4.3563)
 progress = 43.9811
 script = ExtResource("61_ij3ns")
 
@@ -3416,7 +3416,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.280954, 0.928679, -0.2
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(-0.969588, 0.191402, -0.151934, 0.202651, 0.977174, -0.0622217, 0.136566, -0.0911242, -0.986366, 17.8957, -4.84108, 4.35634)
+transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911239, -0.986366, 17.8956, -4.84108, 4.3563)
 progress = 43.9811
 script = ExtResource("61_ij3ns")
 

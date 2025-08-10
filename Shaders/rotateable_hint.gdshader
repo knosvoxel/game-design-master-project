@@ -9,7 +9,7 @@ uniform float roughness = 1.0;
 
 void fragment() {
 	ALBEDO = albedo;
-	
+
 	ROUGHNESS = roughness;
 	EMISSION = emission_strength * emissive_color;
 }

@@ -7,8 +7,8 @@ signal update_interaction_box(visible : bool, text : String)
 @onready var beam = $TractorBeam
 @onready var holding_position = $HoldingPosition
 
-@onready var propeller_1 = $Mesh/Sphere_001
-@onready var propeller_2 = $Mesh/Sphere_002
+@onready var propeller_1 = $Mesh/Propeller_001
+@onready var propeller_2 = $Mesh/Propeller_002
 @onready var propeller_particles : GPUParticles3D = $PropellerParticles
 
 @onready var camera : Camera3D = $"Camera Pivot/Camera3D"
@@ -26,7 +26,7 @@ var flicker_done := false
 @onready var generator_power_up_sound : AudioStreamPlayer3D = $GeneratorPowerUp
 @onready var collision_sound : AudioStreamPlayer3D = $CollisionSound
 
-@onready var equipment_mesh : MeshInstance3D = $Equipment
+@onready var equipment : Node3D = $Equipment
 
 var propeller_speed := 0.0
 @export var propeller_speed_scale := 1.0
@@ -310,5 +310,5 @@ func _enable_light():
 	light_box.set_emissive_strength(5.0)
 
 func enable_equipment():
-	equipment_mesh.visible = true
+	equipment.visible = true
 	

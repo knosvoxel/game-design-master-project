@@ -57,17 +57,17 @@ seamless = true
 color_ramp = SubResource("Gradient_ah0or")
 noise = SubResource("FastNoiseLite_8ymeu")
 
-[sub_resource type="Gradient" id="Gradient_pg0t5"]
+[sub_resource type="Gradient" id="Gradient_dr5el"]
 offsets = PackedFloat32Array(0.00352113, 1)
 colors = PackedColorArray(0.799869, 0.333856, 0.328167, 1, 0.620137, 0.229543, 0.23045, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_jien0"]
 frequency = 0.0178
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dr5el"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_dph0g"]
 seamless = true
 normalize = false
-color_ramp = SubResource("Gradient_pg0t5")
+color_ramp = SubResource("Gradient_dr5el")
 noise = SubResource("FastNoiseLite_jien0")
 
 [sub_resource type="Gradient" id="Gradient_j5oom"]
@@ -92,7 +92,7 @@ seamless = true
 color_ramp = SubResource("Gradient_bdvj6")
 noise = SubResource("FastNoiseLite_ir874")
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_dph0g"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_bsrll"]
 render_priority = 0
 shader = ExtResource("3_bsrll")
 shader_parameter/albedo = Color(1, 1, 1, 1)
@@ -100,7 +100,7 @@ shader_parameter/texture_albedo = SubResource("NoiseTexture2D_vqvve")
 shader_parameter/point_size = 0.0
 shader_parameter/ring_color = Color(1, 1, 1, 1)
 shader_parameter/ring_noise = SubResource("NoiseTexture2D_jien0")
-shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_dr5el")
+shader_parameter/ring_noise_2 = SubResource("NoiseTexture2D_dph0g")
 shader_parameter/roughness = 1.0
 shader_parameter/texture_normal = SubResource("NoiseTexture2D_37wue")
 shader_parameter/normal_scale = 0.0
@@ -137,4 +137,4 @@ detail_color_2 = Color(0.620137, 0.229543, 0.23045, 1)
 [node name="vase combined" type="MeshInstance3D" parent="vase"]
 mesh = SubResource("ArrayMesh_l7if8")
 skeleton = NodePath("")
-surface_material_override/0 = SubResource("ShaderMaterial_dph0g")
+surface_material_override/0 = SubResource("ShaderMaterial_bsrll")

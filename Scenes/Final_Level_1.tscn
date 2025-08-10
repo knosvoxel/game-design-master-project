@@ -34,7 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://byl1poy5qklcc" path="res://Scenes/Mesh Scenes/crystal_1.tscn" id="18_vtvvd"]
 [ext_resource type="PackedScene" uid="uid://ciuwj2siets5q" path="res://Scenes/Mesh Scenes/anemone.tscn" id="19_3aoob"]
 [ext_resource type="PackedScene" uid="uid://djfcxvigeyymr" path="res://Scenes/Mesh Scenes/key_fragment_4.tscn" id="19_idoby"]
-[ext_resource type="PackedScene" uid="uid://famxykg6ppsm" path="res://Scenes/Mesh Scenes/submarine_mesh.tscn" id="19_j435c"]
+[ext_resource type="PackedScene" uid="uid://cvmhoa0ryveo7" path="res://Scenes/Mesh Scenes/submarine_2_mesh.tscn" id="19_ij3ns"]
 [ext_resource type="PackedScene" uid="uid://bwkutyhc7dvwf" path="res://Scenes/Mesh Scenes/coral.tscn" id="20_8fva4"]
 [ext_resource type="PackedScene" uid="uid://bs7fcqmm60f5r" path="res://Scenes/Mesh Scenes/key_fragment_5.tscn" id="20_o6fax"]
 [ext_resource type="PackedScene" uid="uid://dwnndxu4e62l0" path="res://Scenes/godray.tscn" id="21_17xj2"]
@@ -723,14 +723,14 @@ popup_nodes = ExtResource("16_ktqe4")
 transform = Transform3D(0.640565, 0.0400421, -0.766859, -7.45058e-09, 0.99864, 0.052144, 0.767904, -0.0334017, 0.639694, -5.57575, 5.05048, 5.64931)
 
 [node name="equipment" parent="." node_paths=PackedStringArray("unlock_camera") instance=ExtResource("9_ug31c")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.672, 3.66626, -40.7187)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 160.672, 3.91842, -40.7187)
 unlock_camera = NodePath("Camera3D")
 popup_nodes = ExtResource("10_hfxkj")
 
 [node name="Camera3D" type="Camera3D" parent="equipment"]
 transform = Transform3D(0.752392, 0.214435, -0.622836, 0, 0.94553, 0.325535, 0.658715, -0.24493, 0.711409, -1.4362, 1.16783, 2.05026)
 
-[node name="SubmarineMesh" parent="." instance=ExtResource("19_j435c")]
+[node name="Submarine_2_Mesh" parent="." instance=ExtResource("19_ij3ns")]
 transform = Transform3D(0.307622, 0.623995, -0.718331, 1.49012e-08, 0.754939, 0.655796, 0.951509, -0.201737, 0.232236, 156.458, 4.88096, -45.2634)
 
 [node name="Basic" type="Node3D" parent="."]
@@ -3350,7 +3350,7 @@ transform = Transform3D(0.994522, 0.000912171, -0.104525, 0, 0.999962, 0.0087265
 curve = SubResource("Curve3D_tas4v")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(-0.994721, -0.0461446, -0.0909001, -0.0477437, 0.998662, 0.0154898, 0.0900701, 0.019749, -0.995676, 39.2751, 0.076208, -30.0221)
+transform = Transform3D(-0.99472, -0.0461446, -0.0909001, -0.0477436, 0.998662, 0.0154898, 0.09007, 0.019749, -0.995676, 39.2751, 0.076208, -30.0221)
 progress = 32.3176
 script = ExtResource("61_ij3ns")
 
@@ -3367,7 +3367,7 @@ transform = Transform3D(0.996126, 0.0879381, 0, -0.0879381, 0.996126, 0, 0, 0, 1
 curve = SubResource("Curve3D_hsxov")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(-0.280747, 0.000362848, -0.959714, -0.0132501, 0.999707, 0.00425426, 0.95961, 0.01391, -0.280719, -12.0346, -0.00525615, -48.5291)
+transform = Transform3D(-0.280747, 0.000362848, -0.959714, -0.0132501, 0.999706, 0.00425426, 0.959609, 0.0139099, -0.280719, -12.0346, -0.00525615, -48.5291)
 progress = 54.3319
 script = ExtResource("61_ij3ns")
 
@@ -3399,7 +3399,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.28353, 0.952691, -0.10
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911239, -0.986366, 17.8956, -4.84108, 4.3563)
+transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911238, -0.986366, 17.8956, -4.84108, 4.3563)
 progress = 43.9811
 script = ExtResource("61_ij3ns")
 
@@ -3416,7 +3416,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.280954, 0.928679, -0.2
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911239, -0.986366, 17.8956, -4.84108, 4.3563)
+transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911238, -0.986366, 17.8956, -4.84108, 4.3563)
 progress = 43.9811
 script = ExtResource("61_ij3ns")
 

@@ -1,0 +1,71 @@
+[gd_scene load_steps=15 format=3 uid="uid://cvmhoa0ryveo7"]
+
+[ext_resource type="PackedScene" uid="uid://cr03qfenbfc3q" path="res://Meshes/Submarine_2.blend" id="1_8bdna"]
+
+[sub_resource type="Gradient" id="Gradient_8bdna"]
+offsets = PackedFloat32Array(0.199005, 0.716418, 0.875622, 1)
+colors = PackedColorArray(1, 0.760784, 0, 1, 0.909804, 0.580392, 0.396078, 1, 0.573636, 0.310224, 0.234612, 1, 0.384027, 0.19599, 0.142039, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3swq6"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_0ng2b"]
+seamless = true
+color_ramp = SubResource("Gradient_8bdna")
+noise = SubResource("FastNoiseLite_3swq6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_st68v"]
+albedo_texture = SubResource("NoiseTexture2D_0ng2b")
+uv1_scale = Vector3(0.165, 0.165, 0.165)
+uv1_triplanar = true
+
+[sub_resource type="Gradient" id="Gradient_8gq53"]
+offsets = PackedFloat32Array(0, 0.78607, 1)
+colors = PackedColorArray(0.207843, 0.6, 0.905882, 1, 0.58, 0.36772, 0.2262, 1, 0.464569, 0.243526, 0.109532, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_582uk"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_ve176"]
+seamless = true
+color_ramp = SubResource("Gradient_8gq53")
+noise = SubResource("FastNoiseLite_582uk")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shk63"]
+albedo_texture = SubResource("NoiseTexture2D_ve176")
+uv1_scale = Vector3(0.165, 0.165, 0.165)
+uv1_triplanar = true
+
+[sub_resource type="Gradient" id="Gradient_05r8b"]
+offsets = PackedFloat32Array(0.199005, 0.716418, 0.875622, 1)
+colors = PackedColorArray(1, 0.109804, 0.109804, 1, 0.909804, 0.580392, 0.396078, 1, 0.573636, 0.310224, 0.234612, 1, 0.384027, 0.19599, 0.142039, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dj6s7"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_555sg"]
+seamless = true
+color_ramp = SubResource("Gradient_05r8b")
+noise = SubResource("FastNoiseLite_dj6s7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o0fq8"]
+albedo_texture = SubResource("NoiseTexture2D_555sg")
+uv1_scale = Vector3(0.165, 0.165, 0.165)
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6rrh2"]
+albedo_texture = SubResource("NoiseTexture2D_555sg")
+uv1_scale = Vector3(0.165, 0.165, 0.165)
+uv1_triplanar = true
+
+[node name="Submarine_2_Mesh" instance=ExtResource("1_8bdna")]
+
+[node name="Sphere" parent="." index="0"]
+lod_bias = 128.0
+surface_material_override/0 = SubResource("StandardMaterial3D_st68v")
+surface_material_override/1 = SubResource("StandardMaterial3D_shk63")
+
+[node name="Sphere_001" parent="." index="1"]
+lod_bias = 128.0
+surface_material_override/0 = SubResource("StandardMaterial3D_o0fq8")
+
+[node name="Sphere_002" parent="." index="2"]
+lod_bias = 128.0
+surface_material_override/0 = SubResource("StandardMaterial3D_6rrh2")

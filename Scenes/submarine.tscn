@@ -283,6 +283,7 @@ stream = SubResource("AudioStreamRandomizer_6jape")
 pitch_scale = 0.5
 
 [node name="Equipment" type="Node3D" parent="."]
+visible = false
 
 [node name="Equipment" type="MeshInstance3D" parent="Equipment"]
 transform = Transform3D(3.25759e-07, 0.000183111, -0.5, 0.000623497, 0.5, 0.000183111, 0.5, -0.000623497, 9.73232e-08, 0.328, -1.61, 0.3)

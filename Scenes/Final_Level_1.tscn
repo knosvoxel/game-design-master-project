@@ -1,4 +1,4 @@
-[gd_scene load_steps=117 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=126 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://c6dpf1lbvwpde" path="res://Scenes/Mesh Scenes/equipment.tscn" id="9_ug31c"]
 [ext_resource type="PackedScene" uid="uid://hgjcco8kmatj" path="res://Scenes/ui/equipment_popup.tscn" id="10_hfxkj"]
 [ext_resource type="PackedScene" uid="uid://w5sgsb2jwho8" path="res://Scenes/ui/turtle_popup.tscn" id="10_yibiu"]
-[ext_resource type="PackedScene" uid="uid://clacne4batrx8" path="res://Scenes/water_stream.tscn" id="11_1ew83"]
 [ext_resource type="PackedScene" uid="uid://cyv8wjsbbbmdm" path="res://Scenes/collectibles/vase_collectable.tscn" id="11_e1d10"]
 [ext_resource type="PackedScene" uid="uid://dg2y8u05bemre" path="res://Scenes/ui/vase_collectable_popup.tscn" id="12_j435c"]
 [ext_resource type="PackedScene" uid="uid://bnb2gpgm8fj17" path="res://Scenes/collectibles/recordings.tscn" id="13_kr11l"]
@@ -44,9 +43,11 @@
 [ext_resource type="PackedScene" uid="uid://cu2fd5r0ow4t0" path="res://Scenes/Mesh Scenes/pillar.tscn" id="25_758w3"]
 [ext_resource type="PackedScene" uid="uid://bxvmt0nfhsia7" path="res://Scenes/Mesh Scenes/fence_gate.tscn" id="26_n8gal"]
 [ext_resource type="Script" uid="uid://2nfu2wxbfhsf" path="res://Scripts/water_stream.gd" id="27_j3p1s"]
+[ext_resource type="Script" uid="uid://de4f6fcjggbna" path="res://Scripts/end.gd" id="28_jx1io"]
 [ext_resource type="Script" uid="uid://dmgg6pc881fv5" path="res://Scripts/particles.gd" id="28_ktqe4"]
 [ext_resource type="PackedScene" uid="uid://d4kpuhoifk46r" path="res://Scenes/Mesh Scenes/crystal_octagon.tscn" id="28_u27qc"]
 [ext_resource type="PackedScene" uid="uid://cbu8avbs6fqom" path="res://Scenes/Mesh Scenes/crystal_quad.tscn" id="29_04cxj"]
+[ext_resource type="PackedScene" uid="uid://ckvx62ediobsw" path="res://Scenes/ui/end_ui.tscn" id="30_2mb8o"]
 [ext_resource type="Script" uid="uid://cpq684pmq8sv4" path="res://Scripts/laser.gd" id="34_ytm3q"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="35_jsk15"]
 [ext_resource type="PackedScene" uid="uid://6ftv0xpl10a6" path="res://Scenes/crystal_ghost.tscn" id="36_pi7fo"]
@@ -183,6 +184,47 @@ height = 0.2
 radial_segments = 8
 rings = 8
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_ij3ns"]
+size = Vector3(4.67519, 8.66626, 7.82935)
+
+[sub_resource type="Curve" id="Curve_2mb8o"]
+_data = [Vector2(0, -1), 0.0, 0.0, 0, 0, Vector2(1, 1), 4.86392, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_e6o15"]
+curve = SubResource("Curve_2mb8o")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_vxlcu"]
+emission_shape_scale = Vector3(1, 1, 1.735)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1.5, 1.5)
+gravity = Vector3(0.5, -6.99469, 0.272743)
+scale_min = 0.5
+hue_variation_curve = SubResource("CurveTexture_e6o15")
+
+[sub_resource type="Gradient" id="Gradient_tas4v"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0.0717574, 0.461645, 0.434239, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_ij6ml"]
+gradient = SubResource("Gradient_tas4v")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75gnl"]
+transparency = 1
+albedo_color = Color(1, 1, 1, 0.588235)
+albedo_texture = SubResource("GradientTexture1D_ij6ml")
+roughness = 0.5
+emission_enabled = true
+emission = Color(0.248606, 0.502115, 0.433398, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="SphereMesh" id="SphereMesh_li8rn"]
+material = SubResource("StandardMaterial3D_75gnl")
+radius = 0.1
+height = 0.2
+radial_segments = 8
+rings = 8
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cd1fn"]
 emission_enabled = true
 emission = Color(1, 1, 1, 1)
@@ -297,7 +339,7 @@ blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_4vqk2")
 
 [sub_resource type="Animation" id="Animation_ij3ns"]
-length = 0.001
+length = 60.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -305,10 +347,10 @@ tracks/0/path = NodePath("Path3D/PathFollow3D2:progress_ratio")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.148211]
+"values": [0.0, 1.0]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
@@ -317,22 +359,22 @@ tracks/1/path = NodePath("Path3D2/PathFollow3D2:progress_ratio")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.359481]
+"values": [0.0, 1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Path3D3/PathFollow3D:progress_ratio")
+tracks/2/path = NodePath("Path3D3/PathFollow3D2:progress_ratio")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.0]
+"values": [0.0, 1.0]
 }
 tracks/3/type = "value"
 tracks/3/imported = false
@@ -341,10 +383,10 @@ tracks/3/path = NodePath("Path3D4/PathFollow3D2:progress_ratio")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.275433]
+"values": [0.0, 1.0]
 }
 tracks/4/type = "value"
 tracks/4/imported = false
@@ -353,10 +395,10 @@ tracks/4/path = NodePath("Path3D5/PathFollow3D2:progress_ratio")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
+"times": PackedFloat32Array(0, 60),
+"transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [0.275433]
+"values": [0.0, 1.0]
 }
 
 [sub_resource type="Animation" id="Animation_sdkm8"]
@@ -390,7 +432,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("Path3D3/PathFollow3D:progress_ratio")
+tracks/2/path = NodePath("Path3D3/PathFollow3D2:progress_ratio")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -854,7 +896,6 @@ start_frozen = true
 transform = Transform3D(2.5, 2.23517e-08, 0, 1.49012e-08, 2.5, -1.11759e-08, 5.96046e-08, 1.11759e-08, 2.5, -0.584293, -0.0731316, 0.320141)
 mesh = SubResource("ArrayMesh_bo56x")
 skeleton = NodePath("")
-surface_material_override/0 = ExtResource("9_b2ptr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Basic/First_Part/Liftable4"]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
@@ -1283,15 +1324,26 @@ script = ExtResource("28_ktqe4")
 parent = NodePath("..")
 gravity = Vector3(-7, 0.5, 0)
 
-[node name="WaterStream2" parent="." instance=ExtResource("11_1ew83")]
-transform = Transform3D(4.71177e-08, 1, 8.73564e-08, 0.999241, -4.36782e-08, -0.0389633, -0.0389633, 8.91259e-08, -0.999241, 305.317, 15.6559, 2.03008)
-velocity_bonus = 4000.0
+[node name="End" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 305.317, 15.6559, 2.03008)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("28_jx1io")
+end_ui = ExtResource("30_2mb8o")
 
-[node name="CollisionShape3D" parent="WaterStream2" index="0"]
-transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, -1.51422, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="End"]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0.337616, -0.824828, -0.976257)
+shape = SubResource("BoxShape3D_ij3ns")
 
-[node name="Particles" parent="WaterStream2" index="1"]
-transform = Transform3D(2.5, 0.00334179, -0.00209435, -0.00201598, 4.143, 0.00183943, 0.00125559, -0.00182453, 4.173, 4.48245, -1.5093, -0.00202438)
+[node name="Particles" type="GPUParticles3D" parent="End"]
+transform = Transform3D(-0.00201586, 4.143, 0.00184006, 2.49805, 0.00341016, -0.164687, -0.0986629, 0.00169357, -4.16975, 303.808, 24.3817, 0.196773)
+top_level = true
+amount = 200
+lifetime = 4.0
+preprocess = 1.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_vxlcu")
+draw_pass_1 = SubResource("SphereMesh_li8rn")
 
 [node name="Key Fragment 1" parent="." node_paths=PackedStringArray("unlock_camera") groups=["Interactable"] instance=ExtResource("15_x3qkx")]
 transform = Transform3D(0.571315, 0, -0.820731, 0, 1, 0, 0.820731, 0, 0.571315, 8.5499, 10.6252, 13.1108)
@@ -3350,8 +3402,7 @@ transform = Transform3D(0.994522, 0.000912171, -0.104525, 0, 0.999962, 0.0087265
 curve = SubResource("Curve3D_tas4v")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D"]
-transform = Transform3D(-0.99472, -0.0461446, -0.0909001, -0.0477436, 0.998662, 0.0154898, 0.09007, 0.019749, -0.995676, 39.2751, 0.076208, -30.0221)
-progress = 32.3176
+transform = Transform3D(0.346697, -0.0779579, -0.934663, -3.72502e-09, 0.996462, -0.0831148, 0.937901, 0.0288173, 0.3455, 16.6634, 3.8147e-06, -44.0138)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D/PathFollow3D2"]
@@ -3367,8 +3418,7 @@ transform = Transform3D(0.996126, 0.0879381, 0, -0.0879381, 0.996126, 0, 0, 0, 1
 curve = SubResource("Curve3D_hsxov")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D2"]
-transform = Transform3D(-0.280747, 0.000362848, -0.959714, -0.0132501, 0.999706, 0.00425426, 0.959609, 0.0139099, -0.280719, -12.0346, -0.00525615, -48.5291)
-progress = 54.3319
+transform = Transform3D(0.977753, -0.00213612, 0.209382, 0, 0.999749, 0.0102022, -0.20939, -0.00997467, 0.977715, -55.5821, -0.144722, -32.1725)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D2/PathFollow3D2"]
@@ -3383,10 +3433,10 @@ radius_distribution_curve = SubResource("Curve_li8rn")
 transform = Transform3D(0.99863, 0.052336, 0, -0.052336, 0.99863, 0, 0, 0, 1, 2.44183, 12.3202, 116.089)
 curve = SubResource("Curve3D_8dvll")
 
-[node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.0139395, -0.0238808, -0.999543, 9.31262e-10, 0.999641, -0.0238831, 0.999838, 0.00033294, 0.0139354, 4.2234, -0.017911, -30.7074)
+[node name="PathFollow3D2" type="PathFollow3D" parent="Path3D3"]
+transform = Transform3D(0.0139395, -0.0238808, -0.999542, 9.31262e-10, 0.999641, -0.0238831, 0.999838, 0.00033294, 0.0139354, 4.2234, -0.017911, -30.7074)
 
-[node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D"]
+[node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D2"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)
 multimesh = SubResource("MultiMesh_i6dte")
 script = ExtResource("63_e6o15")
@@ -3399,8 +3449,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.28353, 0.952691, -0.10
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911238, -0.986366, 17.8956, -4.84108, 4.3563)
-progress = 43.9811
+transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D4/PathFollow3D2"]
@@ -3416,8 +3465,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.280954, 0.928679, -0.2
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(-0.969588, 0.191402, -0.151931, 0.202651, 0.977174, -0.0622219, 0.136563, -0.0911238, -0.986366, 17.8956, -4.84108, 4.3563)
-progress = 43.9811
+transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D5/PathFollow3D2"]
@@ -3430,6 +3478,7 @@ radius_distribution_curve = SubResource("Curve_li8rn")
 
 [connection signal="body_entered" from="WaterStream" to="WaterStream" method="_on_body_entered"]
 [connection signal="body_exited" from="WaterStream" to="WaterStream" method="_on_body_exited"]
+[connection signal="body_entered" from="End" to="End" method="_on_body_entered"]
 [connection signal="laser_hit_this_frame" from="Third_Area/First Part/LightCrystalPuzzle/CrystalDestinationRed" to="Third_Area/First Part/LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_hit_this_frame"]
 [connection signal="laser_miss_this_frame" from="Third_Area/First Part/LightCrystalPuzzle/CrystalDestinationRed" to="Third_Area/First Part/LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_red_laser_miss_this_frame"]
 [connection signal="laser_hit_this_frame" from="Third_Area/First Part/LightCrystalPuzzle/CrystalDestinationGreen" to="Third_Area/First Part/LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_green_laser_hit_this_frame"]
@@ -3438,4 +3487,3 @@ radius_distribution_curve = SubResource("Curve_li8rn")
 [connection signal="laser_miss_this_frame" from="Third_Area/First Part/LightCrystalPuzzle/CrystalDestinationBlue" to="Third_Area/First Part/LightCrystalPuzzle/CrystalHitsManager" method="_on_crystal_destination_blue_laser_miss_this_frame"]
 
 [editable path="Submarine"]
-[editable path="WaterStream2"]

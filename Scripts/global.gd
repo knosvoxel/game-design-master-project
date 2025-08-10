@@ -7,7 +7,7 @@ var collected_fragments := 0
 
 var ui_popup_visible := false
 
-var key_completed := true
+var key_completed := false
 
 func key_fragment_added(id):
 	collected_fragments += 1

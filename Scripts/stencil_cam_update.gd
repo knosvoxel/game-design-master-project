@@ -7,6 +7,9 @@ extends Node3D
 @onready var base_width = ProjectSettings.get_setting("display/window/size/viewport_width")
 @onready var base_height = ProjectSettings.get_setting("display/window/size/viewport_height")
 
+func _ready():
+	$UnderwaterFog.visible = true
+
 func _process(_delta : float) -> void:
 	var viewport := get_viewport()
 	var current_camera := viewport.get_camera_3d()
@@ -22,3 +25,10 @@ func _process(_delta : float) -> void:
 	if current_camera:
 		stencil_camera.fov = current_camera.fov
 		stencil_camera.global_transform = current_camera.global_transform
+
+
+func _on_ui_start_game():
+	$WobblePixelation.visible = true
+
+func _on_ui_start_prologue():
+	$WobblePixelation.visible = false

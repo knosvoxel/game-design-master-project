@@ -10,3 +10,6 @@ script = ExtResource("1_8gbba")
 [node name="FinalLevel1" parent="." instance=ExtResource("3_8gbba")]
 
 [node name="UI" parent="." instance=ExtResource("2_bo1nx")]
+
+[connection signal="start_game" from="UI" to="FinalLevel1" method="_on_ui_start_game"]
+[connection signal="start_prologue" from="UI" to="FinalLevel1" method="_on_ui_start_prologue"]

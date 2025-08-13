@@ -81,7 +81,7 @@ noise_type = 2
 frequency = 0.0019
 cellular_distance_function = 1
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_bcq1p"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2mb8o"]
 seamless = true
 noise = SubResource("FastNoiseLite_k5rfj")
 
@@ -99,7 +99,7 @@ shader_parameter/use_overlay = true
 shader_parameter/use_lens_distortion = false
 shader_parameter/overlay_color = Color(1, 1, 1, 10)
 shader_parameter/lens_distortion_strength = 0.05
-shader_parameter/wobble_texture = SubResource("NoiseTexture2D_bcq1p")
+shader_parameter/wobble_texture = SubResource("NoiseTexture2D_2mb8o")
 shader_parameter/wobble_amount = 0.02
 
 [sub_resource type="QuadMesh" id="QuadMesh_jjvgu"]

@@ -1,8 +1,35 @@
-[gd_scene load_steps=6 format=3 uid="uid://v4jgdpucnmx7"]
+[gd_scene load_steps=10 format=3 uid="uid://v4jgdpucnmx7"]
 
-[ext_resource type="Script" uid="uid://j8pcsggy2haa" path="res://Scripts/key_fragment_popup.gd" id="1_k3bx3"]
 [ext_resource type="Texture2D" uid="uid://b76fkkjofx3hm" path="res://Textures/prologue/Scene_8.png" id="2_k3bx3"]
 [ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="3_fjo35"]
+[ext_resource type="Shader" uid="uid://bxbdi11ox2203" path="res://Shaders/wobble_pixelation.gdshader" id="4_fjo35"]
+[ext_resource type="Script" uid="uid://oligqo5ioq45" path="res://Scripts/wobble.gd" id="5_qvnps"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_74uay"]
+noise_type = 2
+frequency = 0.0019
+cellular_distance_function = 1
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_1qxnn"]
+seamless = true
+noise = SubResource("FastNoiseLite_74uay")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w876f"]
+resource_local_to_scene = true
+shader = ExtResource("4_fjo35")
+shader_parameter/shake = 0.015
+shader_parameter/noiseQuality = 0.1
+shader_parameter/noiseIntensity = 0.001
+shader_parameter/offsetIntensity = 0.0
+shader_parameter/colorOffsetIntensity = 0.1
+shader_parameter/pixelSize = 640.0
+shader_parameter/grainIntensity = 0.03
+shader_parameter/use_overlay = true
+shader_parameter/use_lens_distortion = false
+shader_parameter/overlay_color = Color(1, 1, 1, 10)
+shader_parameter/lens_distortion_strength = 0.05
+shader_parameter/wobble_texture = SubResource("NoiseTexture2D_1qxnn")
+shader_parameter/wobble_amount = 0.0
 
 [sub_resource type="LabelSettings" id="LabelSettings_k4b8j"]
 
@@ -20,7 +47,6 @@ offset_bottom = 0.0399475
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 8
-script = ExtResource("1_k3bx3")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 1
@@ -34,6 +60,16 @@ grow_vertical = 2
 texture = ExtResource("2_k3bx3")
 expand_mode = 2
 stretch_mode = 5
+
+[node name="WobblePixelation" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_w876f")
+offset_right = 640.0
+offset_bottom = 480.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("5_qvnps")
+metadata/_edit_use_anchors_ = true
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 1

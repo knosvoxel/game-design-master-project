@@ -1,5 +1,7 @@
 extends Control
 
+signal start_prologue
+
 @onready var prologue = $"../Prologue"
 
 func _ready():
@@ -15,3 +17,5 @@ func _on_start_button_pressed():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
 	prologue.start_prologue()
+	
+	emit_signal("start_prologue")

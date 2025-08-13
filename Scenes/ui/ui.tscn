@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://dd7jl6jk4qu7j"]
+[gd_scene load_steps=13 format=3 uid="uid://dd7jl6jk4qu7j"]
 
-[ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ui.gd" id="1_2246s"]
+[ext_resource type="Script" uid="uid://ck3t46817t3so" path="res://Scripts/ui.gd" id="1_2246s"]
 [ext_resource type="PackedScene" uid="uid://cbk87jk3yxr3m" path="res://Scenes/main_menu.tscn" id="1_m78vo"]
+[ext_resource type="Script" uid="uid://dc0oi4wvikryw" path="res://Scripts/ingame_ui.gd" id="3_v5ogq"]
 [ext_resource type="PackedScene" uid="uid://m1wrvlfk6leq" path="res://Scenes/ui/prologue.tscn" id="7_cou77"]
 [ext_resource type="PackedScene" uid="uid://c8b2cp8ocvbxn" path="res://Scenes/ui/key_fragments_ui.tscn" id="7_smcll"]
 [ext_resource type="Texture2D" uid="uid://cry8464wcoc7r" path="res://Textures/InputPrompts/keyboard_tab_icon.png" id="9_nt8jn"]
@@ -33,6 +34,7 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
+script = ExtResource("1_2246s")
 
 [node name="Start Menu" parent="." instance=ExtResource("1_m78vo")]
 layout_mode = 1
@@ -49,7 +51,7 @@ offset_bottom = -3.05176e-05
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-script = ExtResource("1_2246s")
+script = ExtResource("3_v5ogq")
 
 [node name="KeyFragments" type="MarginContainer" parent="Ingame UI"]
 layout_mode = 1
@@ -221,4 +223,6 @@ anchor_right = 16.0
 anchor_bottom = 12.0
 offset_bottom = -3.05176e-05
 
+[connection signal="start_prologue" from="Start Menu" to="." method="_on_start_menu_start_prologue"]
+[connection signal="start" from="Prologue" to="." method="_on_prologue_start"]
 [connection signal="start" from="Prologue" to="Ingame UI" method="_on_prologue_start"]

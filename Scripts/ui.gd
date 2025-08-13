@@ -46,7 +46,6 @@ func remove_key():
 	key_done_particle.emitting = false
 	key_fragments_ui.visible = false
 
-func _on_start_menu_start():
+func _on_prologue_start():
 	visible = true
-	
 	submarine.camera.current = true

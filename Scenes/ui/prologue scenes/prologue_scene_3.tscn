@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3 uid="uid://cq1i5q7yxphj4"]
+
+[ext_resource type="Script" uid="uid://j8pcsggy2haa" path="res://Scripts/key_fragment_popup.gd" id="1_ws2f7"]
+[ext_resource type="Texture2D" uid="uid://di5kocexuiybt" path="res://Textures/prologue/Scene_3.png" id="2_ws2f7"]
+[ext_resource type="Texture2D" uid="uid://bym3fkhayd40c" path="res://Textures/InputPrompts/keyboard_e.png" id="3_rvwss"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k4b8j"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_jbqsw"]
+font_size = 13
+
+[node name="Prologue Scene 3" type="Control"]
+layout_mode = 3
+anchor_left = 0.006
+anchor_right = 0.992
+anchor_bottom = 1.002
+offset_left = -4.84
+offset_right = 5.12
+offset_bottom = 0.0399475
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+script = ExtResource("1_ws2f7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -72.595
+offset_right = 67.405
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_ws2f7")
+expand_mode = 2
+stretch_mode = 5
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.5
+offset_top = -106.0
+offset_right = 320.5
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0, 0, 0, 0.196078)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -105.0
+offset_right = 641.0
+grow_vertical = 0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(150, 50)
+layout_mode = 2
+text = "I reported her missing – but no one took me seriously."
+label_settings = SubResource("LabelSettings_k4b8j")
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Continue"
+label_settings = SubResource("LabelSettings_jbqsw")
+
+[node name="TextureButton" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(25, 25)
+layout_mode = 2
+texture = ExtResource("3_rvwss")
+expand_mode = 1

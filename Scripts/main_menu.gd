@@ -1,6 +1,6 @@
 extends Control
 
-signal Start
+@onready var prologue = $"../Prologue"
 
 func _ready():
 	Global.ui_popup_visible = true
@@ -14,6 +14,4 @@ func _on_start_button_pressed():
 	
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
-	Global.ui_popup_visible = false
-	
-	emit_signal("Start")
+	prologue.start_prologue()

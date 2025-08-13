@@ -3449,7 +3449,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.28353, 0.952691, -0.10
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
+transform = Transform3D(0.0914862, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D4/PathFollow3D2"]
@@ -3465,7 +3465,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.280954, 0.928679, -0.2
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
+transform = Transform3D(0.0914862, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D5/PathFollow3D2"]

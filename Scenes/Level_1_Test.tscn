@@ -42,7 +42,7 @@
 [ext_resource type="PackedScene" uid="uid://bvfq0m27hcqw1" path="res://Scenes/Mesh Scenes/socket.tscn" id="34_asb1d"]
 [ext_resource type="PackedScene" uid="uid://13x7eofiu4tg" path="res://Scenes/statue_rotateable_static_stoneplate.tscn" id="39_asb1d"]
 [ext_resource type="PackedScene" uid="uid://btc1vw78yob1y" path="res://Scenes/control panels/control_panel_interact.tscn" id="39_sniom"]
-[ext_resource type="Shader" uid="uid://bk0q4r6owkmnn" path="res://Shaders/no_hit_laser.gdshader" id="39_syoqf"]
+[ext_resource type="Shader" uid="uid://bk0q4r6owkmnn" path="res://shaders/no_hit_laser.gdshader" id="39_syoqf"]
 [ext_resource type="Script" uid="uid://de7c4cyla7dlf" path="res://Scripts/placement_area.gd" id="41_4kb1c"]
 [ext_resource type="Material" uid="uid://dx68cy05ywgnr" path="res://Materials/fish.tres" id="41_4u2t4"]
 [ext_resource type="PackedScene" uid="uid://y57fvryj6n73" path="res://Scenes/control panels/control_panel_movement.tscn" id="41_dwuk5"]
@@ -3022,7 +3022,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.5135, 9.55329, 24.1992)
 curve = SubResource("Curve3D_sfhu0")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D3"]
-transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45015e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
+transform = Transform3D(0.439314, -0.139426, -0.887386, 7.45016e-09, 0.987811, -0.155209, 0.89827, 0.0681884, 0.433991, -3.35647, 1.3176, -5.67276)
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D3/PathFollow3D"]
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, 0, 0, 0)

@@ -1,4 +1,4 @@
-### Powerup/success.wav
+### Success sound
 
 © 2018 GabrielAraujo
 

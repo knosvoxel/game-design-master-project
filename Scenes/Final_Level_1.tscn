@@ -3373,8 +3373,6 @@ radius_distribution_curve = SubResource("Curve_li8rn")
 
 [node name="Background Music" type="AudioStreamPlayer3D" parent="."]
 stream = ExtResource("66_e6o15")
-autoplay = true
-parameters/looping = false
 
 [connection signal="body_entered" from="WaterStream" to="WaterStream" method="_on_body_entered"]
 [connection signal="body_exited" from="WaterStream" to="WaterStream" method="_on_body_exited"]

@@ -56,8 +56,7 @@ theme_override_constants/separation = 10
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 70)
 layout_mode = 2
-text = "A bag! Full of equipment - looks useful...
-... With this I can finally dive deeper with my submarine!"
+text = "Is this equipment? Maybe it can help me to dive deeper with my submarine to finally find my sister!"
 label_settings = SubResource("LabelSettings_nb8ai")
 autowrap_mode = 3
 

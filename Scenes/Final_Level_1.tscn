@@ -1,4 +1,4 @@
-[gd_scene load_steps=124 format=4 uid="uid://c6mm2sh5n2fcm"]
+[gd_scene load_steps=127 format=4 uid="uid://c6mm2sh5n2fcm"]
 
 [ext_resource type="Environment" uid="uid://wbler2f3fb3b" path="res://environment.tres" id="1_00vc3"]
 [ext_resource type="Script" uid="uid://c4a5dxqh7k0bg" path="res://Scripts/stencil_cam_update.gd" id="1_bo56x"]
@@ -240,6 +240,27 @@ size = Vector3(1.75934, 0.153068, 2.25971)
 
 [sub_resource type="BoxMesh" id="BoxMesh_kr11l"]
 size = Vector3(1, 0.1, 1)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_e6o15"]
+lifetime_randomness = 1.0
+emission_shape_offset = Vector3(0.5, 0, 0)
+emission_shape_scale = Vector3(0.5, 1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+spread = 180.0
+initial_velocity_min = 0.5
+initial_velocity_max = 3.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ifbxr"]
+metallic = 1.0
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxlcu"]
+material = SubResource("StandardMaterial3D_ifbxr")
+size = Vector3(0.1, 0.1, 0.1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k4owh"]
 transparency = 1
@@ -763,6 +784,7 @@ start_frozen = true
 transform = Transform3D(2.5, 2.23517e-08, 0, 1.49012e-08, 2.5, -1.11759e-08, 5.96046e-08, 1.11759e-08, 2.5, -0.584293, -0.0731316, 0.320141)
 mesh = SubResource("ArrayMesh_bo56x")
 skeleton = NodePath("")
+surface_material_override/0 = ExtResource("9_b2ptr")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Basic/First_Part/Liftable4"]
 transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
@@ -3103,8 +3125,10 @@ crystal_ghost = NodePath("../PlacementArea/PlacementPosition/crystal_ghost")
 [node name="pillar" parent="Third_Area/First Part/LightCrystalPuzzle" instance=ExtResource("25_758w3")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 36.76, 0.990466, 45.0849)
 
-[node name="Rotateable3" parent="Third_Area/First Part/LightCrystalPuzzle/pillar" instance=ExtResource("38_hfxkj")]
+[node name="Rotateable3" parent="Third_Area/First Part/LightCrystalPuzzle/pillar" node_paths=PackedStringArray("particles") instance=ExtResource("38_hfxkj")]
 transform = Transform3D(1.41421, 0, -1.41421, 0, 2, 0, 1.41421, 0, 1.41421, 0, 9.49035, 0)
+particles = NodePath("../Particles")
+expected_rotation_state = 1
 
 [node name="ReflectionProbe" type="ReflectionProbe" parent="Third_Area/First Part/LightCrystalPuzzle/pillar/Rotateable3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.09691, 0)
@@ -3117,6 +3141,14 @@ reflection_mask = 1048063
 
 [node name="rock_2" parent="Third_Area/First Part/LightCrystalPuzzle/pillar" instance=ExtResource("16_17xj2")]
 transform = Transform3D(2.5373, -1.65043, -4.24111, -2.85794, -4.3567, -0.0143898, -3.54163, 2.33326, -3.02682, 12.4729, 100.391, -133.101)
+
+[node name="Particles" type="GPUParticles3D" parent="Third_Area/First Part/LightCrystalPuzzle/pillar"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, -1.77636e-15, 0, 1, 0, 12.0208, 0)
+amount = 50
+lifetime = 2.0
+randomness = 0.5
+process_material = SubResource("ParticleProcessMaterial_e6o15")
+draw_pass_1 = SubResource("BoxMesh_vxlcu")
 
 [node name="pillar2" parent="Third_Area/First Part/LightCrystalPuzzle" instance=ExtResource("25_758w3")]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 48.6173, 0.990466, 45.0849)
@@ -3312,7 +3344,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.28353, 0.952691, -0.10
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D4"]
-transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
+transform = Transform3D(0.0914862, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D4/PathFollow3D2"]
@@ -3328,7 +3360,7 @@ transform = Transform3D(0.958963, -0.281675, 0.0323767, 0.280954, 0.928679, -0.2
 curve = SubResource("Curve3D_jm77b")
 
 [node name="PathFollow3D2" type="PathFollow3D" parent="Path3D5"]
-transform = Transform3D(0.0914863, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
+transform = Transform3D(0.0914862, 0.353443, -0.930899, 2.97996e-08, 0.934789, 0.354943, 0.995714, -0.0324744, 0.085531, -12.4767, 1.73975, -18.8864)
 script = ExtResource("61_ij3ns")
 
 [node name="School" type="MultiMeshInstance3D" parent="Path3D5/PathFollow3D2"]

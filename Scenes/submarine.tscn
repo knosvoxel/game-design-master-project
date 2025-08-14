@@ -280,6 +280,7 @@ stream = ExtResource("12_he876")
 
 [node name="CollisionSound" type="AudioStreamPlayer3D" parent="."]
 stream = SubResource("AudioStreamRandomizer_6jape")
+volume_db = -7.5
 pitch_scale = 0.5
 
 [node name="Equipment" type="Node3D" parent="."]

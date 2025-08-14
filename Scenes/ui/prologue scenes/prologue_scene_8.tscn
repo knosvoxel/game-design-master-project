@@ -63,6 +63,7 @@ stretch_mode = 5
 
 [node name="WobblePixelation" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_w876f")
+layout_mode = 0
 offset_right = 640.0
 offset_bottom = 480.0
 size_flags_horizontal = 3
@@ -105,7 +106,7 @@ theme_override_constants/separation = 10
 [node name="Label" type="Label" parent="MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 2
-text = "With everything I had, I bought an old research submarine—it had to suffice."
+text = "With everything I had, I bought an old research submarine, it had to suffice."
 label_settings = SubResource("LabelSettings_k4b8j")
 autowrap_mode = 3
 

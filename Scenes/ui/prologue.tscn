@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://m1wrvlfk6leq"]
+[gd_scene load_steps=13 format=3 uid="uid://m1wrvlfk6leq"]
 
 [ext_resource type="Script" uid="uid://kdudlkyscq6j" path="res://Scripts/prologue.gd" id="1_1k4l5"]
 [ext_resource type="PackedScene" uid="uid://dydvpsd0bax63" path="res://Scenes/ui/prologue scenes/prologue_scene_1.tscn" id="2_ul4ka"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://v4jgdpucnmx7" path="res://Scenes/ui/prologue scenes/prologue_scene_8.tscn" id="9_s1noo"]
 [ext_resource type="PackedScene" uid="uid://ctj6s41pee18w" path="res://Scenes/ui/prologue scenes/prologue_scene_9.tscn" id="10_t1hq5"]
 [ext_resource type="AudioStream" uid="uid://ce7v74fsiyeok" path="res://Audio/cave_collapse/cave_collapse.wav" id="11_5do46"]
+[ext_resource type="PackedScene" uid="uid://clvv8n4tuyshg" path="res://Scenes/ui/prologue scenes/prologue_scene_10.tscn" id="11_woi74"]
 
 [node name="Prologue" type="Control" node_paths=PackedStringArray("cave_collapse_sound")]
 layout_mode = 3
@@ -20,8 +21,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1k4l5")
-intro_scenes = Array[PackedScene]([ExtResource("2_ul4ka"), ExtResource("3_5do46"), ExtResource("4_woi74"), ExtResource("5_xcrdq"), ExtResource("6_73hog"), ExtResource("7_djk4l"), ExtResource("8_7bcke"), ExtResource("9_s1noo"), ExtResource("10_t1hq5")])
+intro_scenes = Array[PackedScene]([ExtResource("2_ul4ka"), ExtResource("3_5do46"), ExtResource("4_woi74"), ExtResource("5_xcrdq"), ExtResource("6_73hog"), ExtResource("7_djk4l"), ExtResource("8_7bcke"), ExtResource("9_s1noo"), ExtResource("10_t1hq5"), ExtResource("11_woi74")])
 cave_collapse_sound = NodePath("AudioStreamPlayer2D")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
 stream = ExtResource("11_5do46")
+volume_db = -5.0

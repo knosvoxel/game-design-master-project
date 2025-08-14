@@ -19,7 +19,7 @@ resource_local_to_scene = true
 shader = ExtResource("4_0dbqh")
 shader_parameter/shake = 0.015
 shader_parameter/noiseQuality = 0.1
-shader_parameter/noiseIntensity = 0.01
+shader_parameter/noiseIntensity = 0.001
 shader_parameter/offsetIntensity = 0.0
 shader_parameter/colorOffsetIntensity = 0.1
 shader_parameter/pixelSize = 640.0
@@ -63,6 +63,7 @@ stretch_mode = 5
 
 [node name="WobblePixelation" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_l5ow1")
+layout_mode = 0
 offset_right = 640.0
 offset_bottom = 480.0
 size_flags_horizontal = 3

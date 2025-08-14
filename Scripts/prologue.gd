@@ -30,12 +30,14 @@ func _next_scene():
 		get_child(current_scene).visible = true
 		if current_scene == intro_scenes.size():
 			cave_collapse_sound.play()
-	else:
-		_start_game()
+			await wait(2)
+			_start_game()
 		
 func _start_game():
-	#cave_collapse_sound.play()
 	visible = false
 	Global.ui_popup_visible = false
 	
 	emit_signal("start")
+
+func wait(seconds: float) -> void:
+	await get_tree().create_timer(seconds).timeout

@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://clvv8n4tuyshg"]
+
+[node name="Prologue Scene 10" type="Control"]
+layout_mode = 3
+anchor_left = 0.006
+anchor_right = 0.992
+anchor_bottom = 1.002
+offset_left = -4.84
+offset_right = 5.12
+offset_bottom = 0.0399475
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -320.5
+offset_top = -481.0
+offset_right = 320.5
+offset_bottom = 6.10352e-05
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.0252129, 0.0252073, 0.0806636, 1)

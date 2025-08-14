@@ -63,6 +63,7 @@ stretch_mode = 5
 
 [node name="WobblePixelation" type="ColorRect" parent="."]
 material = SubResource("ShaderMaterial_o6xar")
+layout_mode = 0
 offset_right = 640.0
 offset_bottom = 480.0
 size_flags_horizontal = 3
